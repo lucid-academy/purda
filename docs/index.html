@@ -889,10 +889,6 @@ p.finisz__wynik{
   </div>
 </section>
 
-<!-- Dokładnie ta sama ścieżka, która leci w intro: strumień AAC skopiowany z intro.mp4
-     bez przekodowania i bez żadnych przejść. Gra dalej na mapie, sterowana głośnikiem w HUD. -->
-<audio id="muzyka" src="media/muzyka.m4a" loop preload="none"></audio>
-
 <!-- ============================ GRA ============================ -->
 <div id="gra" class="is-hidden">
 
@@ -1498,33 +1494,31 @@ function gwiazdki(n, max=5){
 }
 
 /* ============================================================
-   MUZYKA — ścieżka z intro, grana w pętli także na mapie.
-   Jeden przełącznik (`stan.dzwiek`) rządzi muzyką, efektami i filmem intro.
+   ŚCIEŻKA DŹWIĘKOWA — wyłącznie intro. Mapa jest cicha: słychać na niej
+   tylko krótkie efekty quizu i film odsłuchany z karty miejsca.
+   Jeden przełącznik (`stan.dzwiek`) rządzi efektami i filmem intro.
    ============================================================ */
-const muzyka = $('#muzyka');
-// 1.0 = ten sam poziom, na którym ścieżka gra w intro; ciszej brzmiałaby jak inny utwór
-const GLOSNOSC_MUZYKI = 1;
 
-/* Ścieżka mapy to ten sam nagranie, które leci w intro. Dopóki intro jest na
-   ekranie, gra je film — puszczenie tu drugiej kopii dawało dwa nałożone na
-   siebie strumienie. Dlatego muzyka tła rusza dopiero po zejściu intro. */
-let mapaAktywna = false;
-
-function wlaczMuzyke(){
-  if(!muzyka || !stan.dzwiek || !mapaAktywna) return;
-  muzyka.volume = GLOSNOSC_MUZYKI;
-  const p = muzyka.play();
-  // Odmowa jest normalna, dopóki użytkownik w nic nie kliknął — wtedy po prostu cisza.
-  if(p && p.catch) p.catch(()=>{});
+/* Ścisza element w tym samym tempie, w jakim gaśnie obraz. Bez tego dźwięk
+   intro leciał przez całe przejście na pełnej głośności i urywał się w pół
+   frazy, już nad pustym ekranem. */
+function wyciszStopniowo(el, ms){
+  const poczatek = el.volume;
+  if(!poczatek) return;
+  const t0 = performance.now();
+  const krok = ()=>{
+    const p = Math.min(1, (performance.now() - t0) / ms);
+    el.volume = poczatek * (1 - p);
+    if(p < 1) requestAnimationFrame(krok);
+  };
+  requestAnimationFrame(krok);
 }
-
-function zatrzymajMuzyke(){ if(muzyka) muzyka.pause(); }
 
 /** Jedyne miejsce, które zmienia ustawienie dźwięku — stąd spójne przyciski. */
 function ustawDzwiek(wl){
   stan.dzwiek = wl;
   zapisz();
-  if(wl){ ctx(); wlaczMuzyke(); } else { zatrzymajMuzyke(); }
+  if(wl) ctx();
   odswiezPrzyciskiDzwieku();
 }
 
@@ -1534,7 +1528,7 @@ function odswiezPrzyciskiDzwieku(){
   const hud = $('#btn-dzwiek');
   if(hud){
     hud.setAttribute('aria-pressed', String(wl));
-    hud.setAttribute('aria-label', wl ? 'Wycisz muzykę i dźwięki' : 'Włącz muzykę i dźwięki');
+    hud.setAttribute('aria-label', wl ? 'Wycisz dźwięki gry' : 'Włącz dźwięki gry');
     hud.innerHTML = `<span aria-hidden="true">${wl ? '🔊' : '🔇'}</span>`;
   }
 
@@ -1687,7 +1681,6 @@ function otworzModal(mediaHtml, trescHtml){
 function zamknijModal(){
   const v = modalMedia.querySelector('video');
   if(v){ v.pause(); v.removeAttribute('src'); v.load(); }
-  wlaczMuzyke();   // film ucichł, muzyka wraca (bez efektu, jeśli już gra)
   modal.classList.add('is-hidden');
   modalMedia.innerHTML = '';
   modalTresc.innerHTML = '';
@@ -2023,6 +2016,7 @@ function startIntro(gotowe){
     zakonczone = true;
     if(timerKoniec) clearTimeout(timerKoniec);
     sekcja.classList.add('zanika');
+    wyciszStopniowo(video, 1200);   // 1200 ms = tyle samo, ile trwa zanikanie obrazu
     setTimeout(()=>{
       sekcja.classList.add('is-hidden');
       video.pause();
@@ -2087,9 +2081,6 @@ function startGry(){
   zbudujPostac();
   ustawTryb(stan.tryb);
   odswiezHud();
-  // muzyka gra dalej po zejściu intro — do mapy wchodzi się bez ciszy
-  mapaAktywna = true;
-  wlaczMuzyke();
 }
 
 document.addEventListener('DOMContentLoaded', ()=>{
@@ -2115,8 +2106,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
         d.setAttribute('aria-pressed', String(!v.muted));
         d.innerHTML = `<span aria-hidden="true">${v.muted ? '🔇' : '🔊'}</span>`;
         d.setAttribute('aria-label', v.muted ? 'Włącz dźwięk filmu' : 'Wycisz film');
-        // dwie ścieżki naraz robią kakofonię — muzyka ustępuje filmowi
-        if(v.muted) wlaczMuzyke(); else zatrzymajMuzyke();
       }
     }
   });
