@@ -1,0 +1,7 @@
+# Do repo trafia wyłącznie gotowa strona z docs/.
+# Materiały robocze (b.zip 308 MB, rozpakowana strona B, strona A, inwentarz)
+# zostają lokalnie — b.zip i tak przekracza limit 100 MB na plik w GitHubie.
+/*
+!/.gitignore
+!/README.md
+!/docs/
