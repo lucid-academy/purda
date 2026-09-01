@@ -9,7 +9,7 @@ Podstawowej w Klebarku Wielkim, złożona w jedną stronę przez Lucid Academy.
 ## Co tu leży
 
     docs/index.html   cała strona — style, skrypt i dane w jednym pliku
-    docs/media/       10 filmów, postery, zdjęcia miejscowości, mapa, muzyka
+    docs/media/       10 filmów, postery, zdjęcia miejscowości, mapa
 
 Bez budowania i bez zależności. Otwiera się też lokalnie, wystarczy
 `docs/index.html` w przeglądarce. GitHub Pages serwuje katalog `docs/`
