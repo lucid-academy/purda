@@ -3,27 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glosariusz Olsztyna — wędrówki po gminie Purda</title>
-<meta name="description" content="Interaktywna mapa gminy Purda: dziesięć miejscowości z quizem historycznym i bestiariusz warmińskich stworów. Gra wymyślona przez uczennice ze Szkoły Podstawowej w Klebarku Wielkim.">
+<title>Wędrówki po gminie Purda — interaktywna mapa, legendy i trakty</title>
+<meta name="description" content="Interaktywna mapa gminy Purda: dziesięć miejsc z historią i quizem, bestiariusz warmińskich legend oraz pięć traktów do przejścia i przejechania. Na podstawie gry uczennic ze Szkoły Podstawowej w Klebarku Wielkim.">
 <meta name="theme-color" content="#0a0a0c">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:site_name" content="Glosariusz Olsztyna">
-<meta property="og:title" content="Glosariusz Olsztyna — wędrówki po gminie Purda">
-<meta property="og:description" content="Interaktywna mapa gminy Purda: dziesięć miejscowości z quizem historycznym i bestiariusz warmińskich stworów.">
-<meta property="og:image" content="media/intro-poster.jpg">
-<meta property="og:image:alt" content="Mroczny las nad Warmią — kadr z filmowego intro gry.">
+<meta property="og:site_name" content="Wędrówki po gminie Purda">
+<meta property="og:title" content="Wędrówki po gminie Purda — interaktywna mapa, legendy i trakty">
+<meta property="og:description" content="Dziesięć miejsc gminy Purda: historia, legendy, quiz i pięć traktów z mapą i plikiem GPX.">
+<meta property="og:image" content="https://lucid-academy.github.io/olsztyn/media/intro-poster-purda.jpg">
+<meta property="og:image:alt" content="Nocny las i mokradła — kadr z filmowego intro „Wędrówek po gminie Purda”.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Glosariusz Olsztyna — wędrówki po gminie Purda">
-<meta name="twitter:description" content="Interaktywna mapa gminy Purda: quiz historyczny i bestiariusz warmińskich stworów.">
-<meta name="twitter:image" content="media/intro-poster.jpg">
+<meta name="twitter:title" content="Wędrówki po gminie Purda — interaktywna mapa, legendy i trakty">
+<meta name="twitter:description" content="Historia, legendy i trakty dziesięciu miejsc gminy Purda.">
+<meta name="twitter:image" content="https://lucid-academy.github.io/olsztyn/media/intro-poster-purda.jpg">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Cpath d='M16 5 L16 27 M16 11 L10 6 M16 11 L22 6 M16 19 L10 14 M16 19 L22 14' stroke='%23c6a664' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;500;600;700&display=swap">
+<link rel="preload" href="media/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
 /* ============================================================
@@ -158,7 +157,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
    proporcjach, żeby film pokazany w całości nie pływał na czarnym polu. */
 .intro__tlo{
   position:absolute;inset:0;
-  background:url('media/intro-poster.jpg') center/cover no-repeat;
+  background:url('media/intro-poster-purda.jpg') center/cover no-repeat;
   filter:blur(30px) brightness(.4) saturate(.75);
   transform:scale(1.15);
 }
@@ -307,26 +306,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 .hud__narzedzia{display:flex;align-items:center;gap:var(--sp-2)}
 
-/* przełącznik trybu */
-.tryb{
-  display:flex;
-  border:1px solid var(--line);
-  border-radius:var(--r-pill);
-  overflow:hidden;
-}
-.tryb button{
-  padding:7px 14px;
-  font-size:.78rem;font-weight:500;
-  color:var(--ink-mut);
-  transition:background var(--t),color var(--t);
-  white-space:nowrap;
-}
-.tryb button[aria-pressed="true"]{
-  background:var(--gold);
-  color:#1a1408;
-  font-weight:600;
-}
-
 @media (min-width:640px){
   .hud{padding:var(--sp-2) var(--sp-5);gap:var(--sp-4)}
   .hud__brand{font-size:1.1rem}
@@ -422,8 +401,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
      przez co mapy zostawało jeszcze mniej — i tak w kółko. Jedna linia zrywa
      to sprzężenie i sprawia, że pomiar wysokości jest powtarzalny. */
   .mapa-legenda{flex-wrap:nowrap;white-space:nowrap}
-  /* zrównanie górnej krawędzi panelu z górną krawędzią mapy (pod legendą) */
-  .postac{align-self:start;margin-top:31px}
+  /* Panel boczny (postać + trakty) zajmuje wysokość mapy i przewija się sam,
+     zamiast wypychać cokolwiek poza okno. Górny odstęp zrównuje go z mapą. */
+  .bok{align-self:stretch;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+       padding:31px 2px var(--sp-2) 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 }
 
 /* ============================================================
@@ -467,7 +448,13 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .pin.zaliczony .pin__znak{background:var(--mech)}
 .pin.zaliczony .pin__puls{display:none}
 
+/* Etykieta wisi pod kropką poza obrysem przycisku. Gdy siedziała w nim,
+   szeroki napis (np. „Smutna Góra") rozpychał przycisk na boki i zakrywał
+   sąsiedni pin — Patryckiego Młyna nie dało się kliknąć na komputerze. */
 .pin__etykieta{
+  position:absolute;top:100%;left:50%;
+  transform:translateX(-50%);
+  margin-top:4px;
   font-size:.62rem;font-weight:600;
   letter-spacing:.02em;
   color:var(--ink);
@@ -839,6 +826,233 @@ p.finisz__wynik{
 }
 
 /* ============================================================
+   TRAKTY — trasy tematyczne po mapie
+   ============================================================ */
+.bok{display:grid;gap:var(--sp-3);align-content:start;width:100%;max-width:520px;margin-inline:auto}
+.bok .postac{max-width:none}
+
+.trakty{
+  padding:var(--sp-3);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--r-m);
+}
+.trakty__tytul{
+  display:flex;align-items:center;gap:var(--sp-2);
+  font-size:.7rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.22em;
+  color:var(--gold);
+  margin-bottom:var(--sp-2);
+}
+.trakty__tytul::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+.trakty__lista{display:grid;gap:6px}
+.trakt{
+  display:grid;grid-template-columns:28px minmax(0,1fr) auto;
+  align-items:center;gap:var(--sp-2);
+  width:100%;
+  padding:7px 10px;
+  text-align:left;
+  border-radius:var(--r-s);
+  border:1px solid var(--line-soft);
+  background:rgba(246,223,176,.03);
+  transition:background var(--t),border-color var(--t),box-shadow var(--t);
+}
+.trakt:hover{border-color:var(--line);background:var(--line-soft)}
+.trakt__znak{
+  width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid var(--line);
+  color:var(--gold);
+  font-family:var(--font-nag);font-size:.9rem;line-height:1;
+  transition:background var(--t),color var(--t);
+}
+.trakt__nazwa{display:block;font-family:var(--font-nag);font-size:.8rem;font-weight:600;line-height:1.2}
+.trakt__temat{display:block;font-size:.66rem;color:var(--ink-mut);line-height:1.3}
+.trakt__licznik{font-size:.68rem;font-weight:600;color:var(--ink-mut);font-variant-numeric:tabular-nums}
+.trakt[aria-pressed="true"]{
+  border-color:var(--gold);
+  background:rgba(198,166,100,.12);
+  box-shadow:inset 3px 0 0 var(--gold);
+}
+.trakt[aria-pressed="true"] .trakt__znak{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.trakt.ukonczony .trakt__licznik{color:var(--mech)}
+
+.trakty__karta{margin-top:var(--sp-3);animation:modal-wjazd .32s cubic-bezier(.2,.8,.3,1)}
+.trakty__cytat{
+  font-family:var(--font-nag);font-style:italic;
+  font-size:.74rem;line-height:1.45;
+  color:var(--gold-hi);
+  border-left:2px solid var(--gold);
+  padding-left:var(--sp-2);
+  margin-bottom:var(--sp-2);
+}
+.przystanki{list-style:none;display:grid;gap:2px;position:relative}
+/* przerywany „trakt" łączący numery przystanków — echo linii na mapie */
+.przystanki::before{
+  content:'';position:absolute;left:15px;top:14px;bottom:14px;
+  border-left:1px dashed var(--trasa);opacity:.55;
+}
+.przystanek{
+  display:grid;grid-template-columns:22px minmax(0,1fr);
+  gap:var(--sp-2);align-items:start;
+  width:100%;padding:5px 4px;
+  text-align:left;
+  border-radius:var(--r-s);
+  transition:background var(--t);
+}
+.przystanek:hover{background:var(--line-soft)}
+.przystanek__nr{
+  position:relative;z-index:1;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--cegla);border:1.5px solid var(--ink);
+  display:grid;place-items:center;
+  font-size:.6rem;font-weight:700;color:#fff;
+}
+.przystanek.odkryty .przystanek__nr{background:var(--mech)}
+.przystanek__nazwa{display:block;font-size:.78rem;font-weight:500;line-height:1.3}
+.przystanek__notka{display:block;font-size:.66rem;color:var(--ink-mut);line-height:1.35;margin-top:1px}
+.trakty__nagroda{
+  margin-top:var(--sp-2);
+  font-size:.7rem;font-weight:600;letter-spacing:.06em;
+  color:var(--gold);text-align:center;
+}
+.trakty__nagroda.zdobyta{color:var(--mech)}
+
+/* linia trasy na mapie: poświata + przerywany trakt, który „maszeruje" */
+.mapa__trasa .poswiata{
+  stroke:var(--gold-hi);stroke-width:1.8;
+  stroke-dasharray:none;
+  stroke-linejoin:round;
+  opacity:0;
+  filter:blur(.7px);
+  transition:opacity .6s ease;
+}
+.mapa__trasa.tematyczna .poswiata{opacity:.22}
+.mapa__trasa.tematyczna #trasa-linia{
+  stroke:var(--gold-hi);
+  stroke-width:.8;
+  opacity:.95;
+  animation:trakt-marsz 1.6s linear infinite;
+}
+@keyframes trakt-marsz{to{stroke-dashoffset:-8.8}}
+.mapa__trasa.rysuj{animation:trakt-pojaw .7s ease}
+@keyframes trakt-pojaw{from{opacity:0}to{opacity:1}}
+
+/* piny spoza wybranej trasy przygasają, ale dalej da się je kliknąć */
+.pin{transition:opacity var(--t),filter var(--t)}
+.pin.poza-trasa{opacity:.38;filter:grayscale(.6)}
+.pin.poza-trasa .pin__puls{display:none}
+.pin.poza-trasa:hover,.pin.poza-trasa:focus-visible{opacity:1;filter:none}
+
+/* ============================================================
+   ARENA — spotkanie przed kartą miejsca
+   ============================================================ */
+.modal--arena{padding:0;background:#020809}
+.modal--arena .modal__panel{width:100%;max-width:none;height:100%;max-height:100%;min-height:0;display:block;overflow:hidden;border:0;border-radius:0;animation:none;background:transparent}
+.modal--arena #modal-media,.modal--arena .modal__zamknij{display:none}
+.modal--arena #modal-tresc{height:100%;padding:0;overflow:hidden}
+.arena{
+  --blask:#9fcef0;--blask-rgb:159,206,240;--niebo:#102537;--dal:#234653;--las:#102d37;--przod:#06171c;--ziemia:#1e3030;
+  position:relative;isolation:isolate;height:100%;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 35%,var(--las),#020708 75%);
+}
+.arena--woda{--blask:#7ee4d5;--blask-rgb:126,228,213;--niebo:#10353d;--dal:#245653;--las:#113d3c;--przod:#071e21;--ziemia:#123833}
+.arena--lesny{--blask:#b7d98a;--blask-rgb:183,217,138;--niebo:#142d26;--dal:#365443;--las:#153d2c;--przod:#061e16;--ziemia:#203b25}
+.arena--poludnie{--blask:#ffdc85;--blask-rgb:255,220,133;--niebo:#95805a;--dal:#a38c45;--las:#6c572d;--przod:#493b21;--ziemia:#7d6237}
+.arena--zmierzch{--blask:#dabb8d;--blask-rgb:218,187,141;--niebo:#3e3746;--dal:#514952;--las:#28363b;--przod:#101e22;--ziemia:#353c32}
+.arena__boki{position:absolute;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(var(--niebo),#132729 56%,var(--ziemia))}
+/* Światełka i mgła w głębi są nieruchome — nie zwiększają budżetu animacji. */
+.arena__boki::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 57%,var(--blask) 0 1px,transparent 3px),radial-gradient(circle at 24% 68%,var(--blask) 0 1px,transparent 3px),radial-gradient(circle at 77% 61%,var(--blask) 0 1px,transparent 3px),radial-gradient(circle at 88% 73%,var(--blask) 0 1px,transparent 3px);opacity:.45}
+.arena__boki::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 77%,rgba(var(--blask-rgb),.12),transparent 35%),radial-gradient(ellipse at 85% 77%,rgba(var(--blask-rgb),.12),transparent 35%),linear-gradient(90deg,#010606b3 0%,transparent 40%,transparent 60%,#010606b3 100%)}
+.arena__rama{position:relative;isolation:isolate;width:min(100%,1280px);height:100%;margin:auto;overflow:hidden;display:grid;grid-template-rows:60px minmax(0,1fr)}
+.arena__krajobraz{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(var(--blask-rgb),.22),transparent 55%),linear-gradient(var(--niebo),#172a30 58%,var(--ziemia));pointer-events:none}
+.arena__tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--kadr-tla,50% 50%);filter:brightness(.88) saturate(.85)}
+.arena__krajobraz::after{content:'';position:absolute;inset:0;background:linear-gradient(#02080b66,transparent 28%,transparent 70%,#07110e55),radial-gradient(ellipse at 50% 55%,transparent 40%,#02080855);pointer-events:none}
+/* Światło dopasowuje istniejące ryciny do ilustracji, bez zmiany plików stworów. */
+.arena[data-miejsce="klewki"]{--kadr-tla:52% 50%;--swiatlo-stwora:sepia(.35) hue-rotate(125deg) saturate(.65) brightness(.85)}
+.arena[data-miejsce="patrycki-mlyn"]{--kadr-tla:43% 50%;--swiatlo-stwora:sepia(.3) hue-rotate(125deg) saturate(.6) brightness(.88)}
+.arena[data-miejsce="purda"]{--kadr-tla:32% 50%;--swiatlo-stwora:sepia(.45) hue-rotate(155deg) saturate(.6) brightness(.91)}
+.arena[data-miejsce="gilawy"]{--swiatlo-stwora:sepia(.3) hue-rotate(55deg) saturate(.65) brightness(.8)}
+.arena[data-miejsce="smutna-gora"]{--swiatlo-stwora:sepia(.25) saturate(.85) brightness(1.06)}
+.arena[data-miejsce="butryny"]{--swiatlo-stwora:sepia(.4) hue-rotate(155deg) saturate(.55) brightness(.88)}
+.arena[data-miejsce="klebark-wielki"]{--kadr-tla:57% 50%}
+.arena[data-miejsce="baldy"]{--kadr-tla:44% 50%}
+.arena[data-miejsce="zgnilocha"]{--kadr-tla:55% 50%}
+.arena__mgla{position:absolute;z-index:4;pointer-events:none;left:-20%;right:-20%;bottom:0;height:24%;background:radial-gradient(ellipse at 35% 40%,rgba(var(--blask-rgb),.18),transparent 60%),radial-gradient(ellipse at 70% 70%,#d7e1c51c,transparent 55%);filter:blur(12px);animation:arena-mgla 14s ease-in-out infinite alternate}
+@keyframes arena-mgla{to{transform:translateX(8%) scale(1.1)}}
+.arena__swietlik{position:absolute;z-index:2;pointer-events:none;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:var(--blask);box-shadow:0 0 8px 3px rgba(var(--blask-rgb),.6);animation:arena-swietlik 6s var(--delay) ease-in-out infinite alternate}
+@keyframes arena-swietlik{0%{opacity:.2;transform:translate(0,0)}100%{opacity:.9;transform:translate(12px,-16px)}}
+.arena__hud{position:relative;z-index:7;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:12px;background:linear-gradient(#020a0bd9,transparent)}
+.arena__powrot{padding:7px 13px;border:1px solid rgba(var(--blask-rgb),.3);border-radius:999px;background:#071216cf;font-size:.78rem}
+.arena__liczniki{padding:3px 10px;background:#071216a8;border-radius:12px;color:var(--gold-hi);font-size:.8rem;text-align:center}
+.arena__seria{display:block;min-height:12px;font-size:.58rem;color:var(--ink-mut)}
+.arena__hud .btn--icon{width:36px;height:36px;background:#061416cc}
+.arena__przewijanie{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.arena__wnetrze{height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;padding:12px 24px 24px}
+.arena__spotkanie{position:relative;isolation:isolate;min-height:0;height:100%;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);border-radius:20px;text-align:center;box-shadow:0 0 0 1px #c6a66422}
+.arena__naglowek{position:relative;z-index:4;padding:18px 20px 8px;text-shadow:0 2px 12px #000}
+.arena__etykieta{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:#e1dec9;margin-bottom:6px}
+.arena__nazwa{font-size:clamp(1.2rem,2.1vw,1.8rem);color:#f3e9cf;text-wrap:balance}
+.arena--poludnie .arena__naglowek{background:linear-gradient(#302518b3,transparent)}
+.arena__scena{position:relative;min-height:0;isolation:isolate}
+.arena__materializacja{position:absolute;inset:0 0 20px;z-index:3;display:flex;align-items:flex-end;justify-content:center}
+.arena__widmo{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 85%;animation:arena-idle 5s ease-in-out infinite}
+.arena--miejsce .arena__widmo{animation:none}
+.arena__stwor{width:auto;max-width:100%;height:min(58svh,100%);object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,#000 53%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at center,#000 53%,transparent 100%);filter:var(--swiatlo-stwora,sepia(.1) saturate(.8) brightness(.92)) drop-shadow(0 0 12px rgba(var(--blask-rgb),.1))}
+@keyframes arena-idle{0%,100%{transform:rotate(-.6deg) scale(1)}50%{transform:rotate(.6deg) scale(1.018)}}
+.arena--wejscie .arena__materializacja{animation:arena-wejscie 1.5s ease-out both}
+@keyframes arena-wejscie{from{opacity:0;filter:blur(18px);transform:translateY(18px) scale(.92)}to{opacity:1;filter:blur(0);transform:none}}
+.arena__cien{position:absolute;z-index:1;bottom:35px;left:50%;width:170px;height:24px;transform:translateX(-50%);border-radius:50%;background:#000b;filter:blur(9px)}
+.arena__krag{position:absolute;z-index:2;left:50%;bottom:18px;width:min(82%,340px);height:90px;transform:translateX(-50%);border:1px solid rgba(var(--blask-rgb),.55);border-radius:50%;box-shadow:0 0 18px rgba(var(--blask-rgb),.12),inset 0 0 12px rgba(var(--blask-rgb),.08)}
+.arena__krag span{position:absolute;color:var(--blask);font-family:Georgia,serif;font-size:1.3rem;text-shadow:0 0 12px var(--blask)}
+.arena__krag span:nth-child(1){left:14%;top:18%}.arena__krag span:nth-child(2){right:14%;top:18%}.arena__krag span:nth-child(3){left:48%;bottom:-3px}
+.arena--blad .arena__materializacja{animation:arena-drgniecie .4s ease-in-out}
+@keyframes arena-drgniecie{25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+.arena--sukces .arena__materializacja{animation:arena-rozblysk .6s ease-out}
+@keyframes arena-rozblysk{0%,100%{filter:brightness(1)}35%{filter:brightness(1.7) drop-shadow(0 0 18px var(--blask))}}
+.arena__pomin{position:absolute;z-index:5;bottom:8px;left:50%;transform:translateX(-50%);padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#071317db;font-size:.68rem;color:var(--ink-mut)}
+.arena__dzialania{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px;border:1px solid var(--line);border-radius:20px;background:repeating-linear-gradient(94deg,#0000 0 5px,#e4c28504 6px 7px),linear-gradient(#17251ff2,#101b18fa);scrollbar-width:thin}
+.arena__sekcja + .arena__sekcja{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.arena__sekcja-tytul{font-family:var(--font-txt);font-size:.67rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:10px}
+.arena__miejscowosc{font-size:1.4rem;margin-bottom:12px}
+.arena__dzialania .tresc-tekst{font-size:.87rem}
+.arena__dzialania .blok{font-size:.82rem;background:#0a171766}
+.arena__foto{margin:12px 0;padding:0;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:#091412}
+.arena__foto img{width:100%;height:144px;object-fit:cover}
+.arena__foto figcaption{padding:8px 10px;font-size:.65rem;color:var(--ink-mut);line-height:1.4}
+.arena__trakty{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 18px}
+.arena__trakty li{font-size:.68rem;color:var(--gold-hi);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+.arena__quiz{margin-top:18px}
+.arena__dzialania .quiz__pytanie{font-size:.95rem}
+.arena__dzialania .quiz__opcje .btn{padding:11px 14px;background:#081713d9;font-size:.84rem;border-color:#a58b5855}
+.arena__dzialania .quiz__opcje .btn.dobra{background:#54734b66}.arena__dzialania .quiz__opcje .btn.zla{background:#8f382e55}
+.arena__dzialania .btn:disabled{cursor:default;opacity:.65}
+.arena__dzialania .naglowek-lore{margin-bottom:12px}.arena__dzialania .szkic{display:none}
+.arena__dzialania .modal__tytul{font-size:1.2rem}
+.arena__dzialania .cytat{font-size:.86rem}
+.arena__runy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.arena__runa{min-width:0;padding-top:8px;border-top:1px solid var(--line)}
+.arena__runa h3{font-family:var(--font-txt);font-size:.73rem;color:var(--gold-hi);line-height:1.4}
+.arena__runa h3 span{margin-right:4px}.arena__runa .lista-cech{margin-top:8px}
+.arena__runa .lista-cech li{font-size:.74rem;padding-left:10px;overflow-wrap:anywhere}.arena__runa--odpornosc{opacity:.75}
+.arena__akcje{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.arena__akcje .btn{font-size:.76rem;padding:10px 14px}
+.arena__iskra{position:fixed;left:0;top:0;z-index:15;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff0bb;box-shadow:0 0 12px 5px var(--gold),0 0 35px 12px #e2c98d66}
+@media (max-width:899px){
+  .arena__wnetrze{height:auto;grid-template-columns:minmax(0,1fr);gap:16px;padding:10px 12px 24px}
+  .arena__spotkanie{height:58svh;min-height:380px;max-height:640px}
+  .arena__naglowek{padding-top:16px}.arena__stwor{height:min(46svh,100%)}
+  .arena__dzialania{overflow:visible;padding:18px}.arena__runy{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .arena *,.arena *::before,.arena *::after{animation:none !important;transition:none !important}
+  .arena__mgla,.arena__swietlik,.arena__iskra{display:none !important}
+  .arena__boki::before{display:none}.arena__boki::after{background:linear-gradient(90deg,#010606b3 0%,transparent 40%,transparent 60%,#010606b3 100%)}
+}
+
+
+/* ============================================================
    OGRANICZENIE RUCHU
    ============================================================ */
 @media (prefers-reduced-motion:reduce){
@@ -850,6 +1064,206 @@ p.finisz__wynik{
   }
   .pin__puls{display:none}
 }
+
+/* --- fonty z własnego serwera (Cinzel, Outfit — licencja SIL OFL; pliki w media/fonts) --- */
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:400 900;src:url('media/fonts/cinzel-latin-ext-wght-normal.woff2') format('woff2-variations'),url('media/fonts/cinzel-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:400 900;src:url('media/fonts/cinzel-latin-wght-normal.woff2') format('woff2-variations'),url('media/fonts/cinzel-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:100 900;src:url('media/fonts/outfit-latin-ext-wght-normal.woff2') format('woff2-variations'),url('media/fonts/outfit-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:100 900;src:url('media/fonts/outfit-latin-wght-normal.woff2') format('woff2-variations'),url('media/fonts/outfit-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ============================================================
+   WERSJA 1.0 — dodatki: zdjęcia, trakty w terenie, dane gminy, muzyka
+   ============================================================ */
+
+/* --- przyciski --- */
+a.btn{text-decoration:none}
+.btn--maly{padding:7px 13px;font-size:.74rem;gap:6px}
+.btn--zloty{border-color:rgba(198,166,100,.55);color:var(--gold-hi)}
+.btn--hud{height:40px;padding:0 14px;font-size:.78rem;gap:8px;flex:0 0 auto}
+.ikona{width:16px;height:16px;fill:currentColor;flex:0 0 auto}
+.btn--hud .ikona{color:var(--gold)}
+@media (max-width:719px){
+  .btn--hud{width:40px;padding:0;border-radius:50%}
+  .btn--hud .btn__tekst{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+#btn-muzyka{position:relative;font-size:1.1rem;line-height:1}
+#btn-muzyka.wyl{color:var(--ink-mut)}
+#btn-muzyka.wyl::after{
+  content:"";position:absolute;left:10px;right:10px;top:50%;height:2px;
+  background:currentColor;border-radius:2px;transform:rotate(-45deg);
+}
+#btn-muzyka:disabled{opacity:.35;cursor:not-allowed}
+
+/* --- etykiety pinów: strona dobrana tak, żeby sąsiednie napisy się nie nakładały
+   (na telefonie etykiety są widoczne cały czas) --- */
+.pin[data-etykieta="gora"] .pin__etykieta{top:auto;bottom:100%;margin:0 0 4px}
+.pin[data-etykieta="prawo"] .pin__etykieta{top:50%;left:100%;transform:translateY(-50%);margin:0 0 0 5px}
+.pin[data-etykieta="lewo"] .pin__etykieta{top:50%;left:auto;right:100%;transform:translateY(-50%);margin:0 5px 0 0}
+.pin[data-etykieta="dol-lewo"] .pin__etykieta{left:auto;right:50%;transform:translateX(8px)}
+
+/* --- napis jeziora na mapie (w miejscu usuniętego, zniekształconego napisu) --- */
+.mapa{container-type:inline-size}
+.mapa__napis{
+  position:absolute;z-index:2;transform:translate(-50%,-50%);
+  font-family:Georgia,'Times New Roman',serif;font-style:italic;
+  font-size:clamp(.55rem,1.4vw,.8rem);font-size:1.9cqw;
+  letter-spacing:.14em;white-space:nowrap;
+  color:rgba(214,228,236,.8);text-shadow:0 1px 4px rgba(0,0,0,.85);
+  pointer-events:none;user-select:none;
+}
+
+/* --- zdjęcie miejsca w arenie: stały kadr 3:2, powiększenie po kliknięciu --- */
+.foto{margin:12px 0;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:#0d0b09}
+.foto__ramka{display:block;position:relative;width:100%;aspect-ratio:3/2;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:0}
+.foto__ramka img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.foto__ramka:hover img{transform:scale(1.03)}
+.foto__ramka:focus-visible{outline-offset:-3px}
+.foto__lupa{
+  position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:.9rem;color:var(--ink);
+  background:rgba(10,10,12,.66);border:1px solid var(--line);
+}
+.foto figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-size:.66rem;color:var(--ink-mut);line-height:1.4}
+.foto__nast{flex:0 0 auto;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:.66rem;font-weight:600;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.foto__nast:hover{border-color:var(--gold)}
+.foto__brak{
+  display:flex;align-items:center;gap:10px;min-height:64px;
+  padding:12px 14px;font-size:.74rem;line-height:1.4;color:var(--ink-mut);
+  background:repeating-linear-gradient(45deg,rgba(246,223,176,.035) 0 8px,transparent 8px 16px);
+}
+.foto__brak-znak{font-size:1.3rem;color:var(--gold)}
+
+/* --- zdjęcie w karcie: rozmyta kopia wypełnia puste pola przy innych proporcjach --- */
+.media--foto{isolation:isolate}
+.media--foto img.media__tlo{
+  position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);max-height:none;
+  object-fit:cover;filter:blur(24px) brightness(.45) saturate(.8);z-index:0;
+}
+.media--foto img.media__obraz{position:relative;z-index:1;object-fit:contain}
+.media--foto::after{z-index:1}
+
+/* --- powiększenie zdjęcia --- */
+.powiekszenie{
+  position:fixed;inset:0;z-index:300;
+  display:grid;place-items:center;padding:60px 16px 24px;
+  background:rgba(4,4,6,.93);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  cursor:zoom-out;animation:powieksz-wjazd .25s ease;
+}
+.powiekszenie figure{margin:0;display:grid;justify-items:center;gap:10px;max-width:min(1280px,96vw)}
+.powiekszenie img{max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);object-fit:contain;border-radius:8px;box-shadow:var(--cien)}
+.powiekszenie figcaption{font-size:.8rem;color:var(--ink-mut);text-align:center;cursor:auto}
+.powiekszenie__zamknij{
+  position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;font-size:1.1rem;
+  background:rgba(10,10,12,.7);border:1px solid var(--line);
+}
+.powiekszenie__zamknij:hover{background:var(--czerwien)}
+@keyframes powieksz-wjazd{from{opacity:0}to{opacity:1}}
+
+/* --- dojazd, dawna nazwa, odznaka z terenu --- */
+.praktycznie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 4px}
+.praktycznie__dawna{font-size:.7rem;color:var(--ink-mut)}
+.odznaka-teren{
+  display:inline-flex;align-items:center;gap:6px;margin:-4px 0 10px;padding:4px 11px;
+  border:1px solid var(--mech);border-radius:999px;background:rgba(125,143,92,.2);
+  font-size:.7rem;font-weight:600;color:#dbe6c8;
+}
+
+/* --- trakty w panelu bocznym --- */
+.trakty__metka{margin:-4px 0 8px;font-size:.68rem;color:var(--ink-mut);font-variant-numeric:tabular-nums}
+.trakty__akcje{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.trakty__akcje .btn{padding:6px 11px;font-size:.7rem}
+.przystanek__teren{margin-left:5px;font-size:.68rem;color:var(--mech)}
+.arena__trakty li{padding:0;border:0}
+.arena__trakty button{
+  padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;
+  font-size:.68rem;color:var(--gold-hi);transition:border-color var(--t),background var(--t);
+}
+.arena__trakty button:hover{border-color:var(--gold);background:var(--line-soft)}
+.arena__trakty button::after{content:" ›";color:var(--gold)}
+
+/* --- historia traktu --- */
+.przystanki--karta .przystanek__nazwa{font-size:.86rem}
+.przystanki--karta .przystanek__notka{font-size:.74rem;margin-top:2px}
+.przystanki--karta .przystanek{padding-top:6px;padding-bottom:6px}
+.sekcja-tytul{margin:18px 0 8px;font-family:var(--font-txt);font-size:.67rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
+.praktyczny p{margin-bottom:4px;line-height:1.5}
+.praktyczny .lista-cech{margin-top:6px}
+.zrodla{margin:14px 0 4px;font-size:.7rem;line-height:1.55;color:var(--ink-mut)}
+.zrodla strong{color:var(--ink);font-weight:600}
+
+/* --- skrót danych gminy w panelu bocznym --- */
+.liczby-skrot{padding:var(--sp-3);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m)}
+.liczby-skrot__siatka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.liczby-skrot__siatka div{display:grid;gap:2px;padding:8px 4px;border-radius:10px;background:var(--line-soft);text-align:center}
+.liczby-skrot__siatka b{font-family:var(--font-nag);font-size:1.02rem;font-weight:600;line-height:1.15;color:var(--gold-hi)}
+.liczby-skrot__siatka span{font-size:.6rem;line-height:1.25;color:var(--ink-mut)}
+.liczby-skrot .btn{width:100%;padding:8px 14px;font-size:.76rem}
+
+/* --- panel „Gmina Purda w liczbach” --- */
+.liczby{max-width:940px;margin-inline:auto}
+.kafle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+@media (min-width:760px){.kafle{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kafel{display:grid;align-content:start;gap:3px;padding:12px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(246,223,176,.04)}
+.kafel__liczba{font-family:var(--font-nag);font-size:1.45rem;font-weight:600;line-height:1.1;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.kafel__liczba small{font-family:var(--font-txt);font-size:.72rem;font-weight:500;color:var(--ink-mut)}
+.kafel__opis{font-size:.76rem;line-height:1.35;color:var(--ink)}
+.kafel__zrodlo{font-size:.6rem;letter-spacing:.04em;color:var(--ink-mut)}
+.wykresy{display:grid;gap:4px 28px}
+@media (min-width:760px){.wykresy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wykres{margin:0}
+.wykres svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
+.wykres__os{stroke:var(--line);stroke-width:1}
+.slupek{cursor:default}
+.slupek__znak{fill:var(--gold);transition:fill var(--t)}
+.slupek:hover .slupek__znak,.slupek:focus-visible .slupek__znak{fill:var(--gold-hi)}
+.slupek__wartosc{font-family:var(--font-txt);font-size:12.5px;font-weight:600;fill:var(--ink)}
+.slupek__etykieta{font-family:var(--font-txt);font-size:12px;fill:var(--ink-mut)}
+.wykres__tabela{margin-top:4px;font-size:.74rem}
+.wykres__tabela summary{width:max-content;cursor:pointer;font-size:.72rem;color:var(--gold-hi)}
+.wykres__tabela table{width:100%;margin-top:6px;border-collapse:collapse}
+.wykres__tabela th,.wykres__tabela td{padding:5px 8px;text-align:left;border-bottom:1px solid var(--line-soft)}
+.wykres__tabela th{font-size:.68rem;font-weight:500;color:var(--ink-mut)}
+.wykres__tabela td:nth-child(2){font-variant-numeric:tabular-nums}
+.wykres__komentarz{margin:8px 0 12px;font-size:.8rem;line-height:1.5;color:var(--ink-mut)}
+.dymek{
+  position:fixed;z-index:260;max-width:260px;padding:7px 10px;pointer-events:none;
+  border:1px solid var(--line);border-radius:8px;background:rgba(10,10,12,.95);box-shadow:var(--cien-s);
+  font-size:.76rem;line-height:1.4;color:var(--ink);
+}
+.dymek span{font-size:.66rem;color:var(--ink-mut)}
+
+.os-czasu{list-style:none;margin:4px 0 6px;padding:0}
+.os-czasu li{display:grid;grid-template-columns:78px 14px minmax(0,1fr);gap:10px;align-items:start;padding:5px 0;font-size:.8rem;line-height:1.4}
+.os-czasu__rok{text-align:right;font-family:var(--font-nag);font-size:.78rem;font-weight:600;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.os-czasu__kropka{position:relative;align-self:stretch}
+.os-czasu__kropka::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--line);transform:translateX(-50%)}
+.os-czasu__kropka::after{content:"";position:absolute;left:50%;top:.42em;width:9px;height:9px;border-radius:50%;background:var(--panel-solid);border:2px solid var(--gold);transform:translateX(-50%)}
+.os-czasu li:first-child .os-czasu__kropka::before{top:.6em}
+.os-czasu li:last-child .os-czasu__kropka::before{bottom:auto;height:calc(.6em + 5px)}
+.os-czasu strong{font-weight:600;color:var(--ink)}
+@media (min-width:760px){
+  .os-czasu{display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:28px}
+  .os-czasu li:nth-child(6) .os-czasu__kropka::before{bottom:auto;height:calc(.6em + 5px)}
+  .os-czasu li:nth-child(7) .os-czasu__kropka::before{top:.6em}
+}
+
+/* --- krótki komunikat (np. odznaka z kodu QR) --- */
+.komunikat{
+  position:fixed;left:50%;bottom:24px;z-index:320;transform:translate(-50%,16px);
+  max-width:min(92vw,460px);padding:12px 18px;pointer-events:none;
+  border:1px solid var(--mech);border-radius:14px;background:rgba(22,19,15,.97);box-shadow:var(--cien);
+  font-size:.84rem;line-height:1.45;color:var(--ink);
+  opacity:0;transition:opacity .35s ease,transform .35s ease;
+}
+.komunikat.widoczny{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  .foto__ramka img,.komunikat{transition:none}
+  .foto__ramka:hover img{transform:none}
+  .powiekszenie{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -861,18 +1275,18 @@ p.finisz__wynik{
   <div class="intro__tlo" aria-hidden="true"></div>
   <video class="intro__video" id="intro-video"
          muted playsinline preload="metadata"
-         poster="media/intro-poster.jpg"
+         poster="media/intro-poster-purda.jpg"
          aria-describedby="intro-video-opis"></video>
   <p id="intro-video-opis" class="sr-only">
-    Filmowe intro: nocna wędrówka przez mglisty warmiński las, ujęcia starych traktów,
-    jeziora i zarysów wsi w oddali. Film nie zawiera treści niezbędnych do korzystania z gry
+    Filmowe intro: nocny las i mokradła, postacie z warmińskich legend we mgle.
+    Film nie zawiera treści niezbędnych do korzystania z gry
     i można go pominąć przyciskiem „Pomiń intro”.
   </p>
 
   <div class="intro__overlay" id="intro-overlay">
     <p class="intro__kicker">Gmina Purda · Warmia</p>
-    <h1 class="intro__title" id="intro-title">Glosariusz Olsztyna</h1>
-    <p class="intro__sub" id="intro-sub">Odkryj historię i dawne ścieżki…</p>
+    <h1 class="intro__title" id="intro-title">Wędrówki po gminie Purda</h1>
+    <p class="intro__sub" id="intro-sub">Historia, legendy i trakty dziesięciu miejsc</p>
     <div class="intro__actions">
       <button class="btn btn--primary" id="intro-start" type="button">Rozpocznij podróż</button>
     </div>
@@ -893,7 +1307,7 @@ p.finisz__wynik{
 <div id="gra" class="is-hidden">
 
   <header class="hud">
-    <div class="hud__brand"><span>Glosariusz</span> Olsztyna</div>
+    <div class="hud__brand"><span>Wędrówki</span> po gminie Purda</div>
 
     <div class="hud__xp">
       <span class="sr-only">Zdobyte doświadczenie:</span>
@@ -902,14 +1316,18 @@ p.finisz__wynik{
         <div class="xp-wypelnienie" id="xp-wypelnienie"></div>
       </div>
       <span id="xp-etykieta"><b id="xp-liczba">0</b> XP</span>
-      <span class="combo is-hidden" id="combo">SERIA ×<span id="combo-mnoznik">2</span></span>
+      <span class="combo is-hidden" id="combo">SERIA <span id="combo-mnoznik">2</span> · ×2 XP</span>
     </div>
 
     <div class="hud__narzedzia">
-      <div class="tryb" role="group" aria-label="Tryb zwiedzania">
-        <button type="button" id="tryb-wedrowka" aria-pressed="true">Wędrówka</button>
-        <button type="button" id="tryb-bestiariusz" aria-pressed="false">Bestiariusz</button>
-      </div>
+      <button class="btn btn--hud" id="btn-liczby" type="button" aria-label="Gmina Purda w liczbach">
+        <svg class="ikona" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="8" width="3" height="6" rx="1"/><rect x="6.5" y="4" width="3" height="10" rx="1"/><rect x="11" y="1.5" width="3" height="12.5" rx="1"/></svg>
+        <span class="btn__tekst">Gmina w liczbach</span>
+      </button>
+      <button class="btn btn--icon" id="btn-muzyka" type="button"
+              aria-pressed="true" title="Muzyka" aria-label="Wycisz muzykę">
+        <span aria-hidden="true">♪</span>
+      </button>
       <button class="btn btn--icon" id="btn-dzwiek" type="button"
               aria-pressed="true" title="Dźwięk" aria-label="Wycisz dźwięki gry">
         <span aria-hidden="true">🔊</span>
@@ -926,26 +1344,31 @@ p.finisz__wynik{
       <p class="mapa-legenda">
         <span><i class="kropka kropka--miejsce" aria-hidden="true"></i>Do odkrycia</span>
         <span><i class="kropka kropka--zaliczone" aria-hidden="true"></i>Odkryte</span>
-        <span><i class="kreska" aria-hidden="true"></i>Trakt</span>
+        <span><i class="kreska" aria-hidden="true"></i><span id="legenda-trasa">Trakt Wędrowca</span></span>
       </p>
 
       <div class="mapa">
-        <img class="mapa__obraz" src="media/mapa.jpg"
-             alt="Stylizowana, mroczna mapa gminy Purda i okolic Olsztyna: lasy, jeziora i drogi między wsiami."
+        <img class="mapa__obraz" src="media/mapa-purda.jpg"
+             alt="Stylizowana mapa gminy Purda: lasy, jeziora i drogi między wsiami, plansza od pola START do pola META."
              width="1024" height="1024" draggable="false">
         <svg class="mapa__trasa" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="poswiata" id="trasa-poswiata" points=""></polyline>
           <polyline id="trasa-linia" points=""></polyline>
         </svg>
+        <span class="mapa__napis" style="left:67%;top:60.5%" aria-hidden="true">Jezioro Kośno</span>
         <div class="mapa__piny" id="piny"></div>
       </div>
 
       <p class="sr-only" id="mapa-opis">
         Mapa zawiera dziesięć punktów odpowiadających miejscowościom gminy Purda.
-        Każdy punkt jest przyciskiem — otwiera kartę miejsca z pytaniem, a w trybie
-        Bestiariusz kartę stwora lub opowieści związanej z tym miejscem.
+        Każdy punkt jest przyciskiem — otwiera arenę ze stworem albo sceną z drogi.
+        Zaklęcie wiedzy otwiera quiz. Dobra odpowiedź odsłania wpis o stworze albo opowieść z wyborami.
+        Poznane stwory znajdziesz w Notatniku łowcy w panelu postaci.
+        Obok mapy można wybrać trakt — trasę tematyczną, która podświetla swoje przystanki.
       </p>
     </div>
 
+    <aside class="bok" id="bok">
     <!-- panel postaci przeniesiony ze strony A -->
     <section class="postac" aria-label="Twoja postać">
       <button class="postac__avatar" id="postac-avatar" type="button"
@@ -957,14 +1380,35 @@ p.finisz__wynik{
         <div class="postac__tytul">Łowca z Warmii</div>
         <div class="staty" id="staty-postaci"></div>
         <p class="postac__ekwipunek">⚔ Topór okuty żelazem · 🛡 Tarcza ze świętego dębu · ᚱ Runiczne amulety</p>
+        <button class="btn btn--cichy" id="btn-notatnik" type="button">Notatnik łowcy</button>
       </div>
     </section>
+
+    <!-- trakty: trasy tematyczne po gminie -->
+    <section class="trakty" aria-labelledby="trakty-tytul">
+      <h2 class="trakty__tytul" id="trakty-tytul">Trakty</h2>
+      <div class="trakty__lista" id="trakty-lista" role="group" aria-label="Wybór traktu"></div>
+      <div class="trakty__karta" id="trakty-karta"></div>
+    </section>
+
+    <!-- skrót danych gminy — pełny panel otwiera przycisk -->
+    <section class="liczby-skrot" aria-labelledby="liczby-skrot-tytul">
+      <h2 class="trakty__tytul" id="liczby-skrot-tytul">Gmina w liczbach</h2>
+      <div class="liczby-skrot__siatka">
+        <div><b>318</b><span>km² powierzchni</span></div>
+        <div><b>9 tys.</b><span>mieszkańców (2024)</span></div>
+        <div><b>50%+</b><span>terenu to lasy</span></div>
+      </div>
+      <button class="btn" type="button" data-liczby>Zobacz dane gminy</button>
+    </section>
+    </aside>
   </main>
 
   <footer class="stopka">
-    <p>Demo vibe codingu · Lucid Academy</p>
-    <p>Mapa i pytania: gra „Wędrówki po gminie Purda”, Szkoła Podstawowa w Klebarku Wielkim.</p>
-    <p>Zdjęcia: J. Laskowski, W. Katarzyński, P. Czułowski oraz domena publiczna.</p>
+    <p>Wędrówki po gminie Purda · wersja demonstracyjna 1.0 (listopad 2026) · Lucid Academy</p>
+    <p>Pomysł gry, plansza i pytania: uczennice Szkoły Podstawowej w Klebarku Wielkim.</p>
+    <p>Fotografie: J. Laskowski, W. Katarzyński, P. Czułowski (z monografii gminy Purda); mapa K. Hennenbergera — domena publiczna. Ilustracje i filmy wygenerowano z pomocą AI. Muzyka: kompozycja własna Lucid Academy.</p>
+    <p>Dane: purda.pl, GUS · <a href="media/druk/tabliczki-qr.pdf">Tabliczki z kodami QR (PDF)</a> · <a href="old/">Poprzednia wersja demo</a></p>
   </footer>
 </div>
 
@@ -980,10 +1424,19 @@ p.finisz__wynik{
   </div>
 </div>
 
+<!-- ============================ POWIĘKSZENIE ZDJĘCIA ============================ -->
+<div class="powiekszenie is-hidden" id="powiekszenie" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie">
+  <button class="powiekszenie__zamknij" type="button" data-powiekszenie-zamknij aria-label="Zamknij powiększenie">
+    <span aria-hidden="true">✕</span>
+  </button>
+  <figure><img id="powiekszenie-img" alt=""><figcaption id="powiekszenie-podpis"></figcaption></figure>
+</div>
+
 <script>
 "use strict";
 /* ============================================================
-   GLOSARIUSZ OLSZTYNA — scalenie stron A i B
+   WĘDRÓWKI PO GMINIE PURDA — wersja 1.0 (Lucid Academy)
+   Podstawa: scalenie stron A i B (Glosariusz Olsztyna)
    Jeden punkt startu, jedno źródło danych, jeden stan.
    Bez frameworków, bez build stepu, bez zależności.
    ============================================================ */
@@ -1148,9 +1601,565 @@ const HERO = {
   ekwipunek:"⚔ Topór okuty żelazem · 🛡 Tarcza ze świętego dębu · ᚱ Runiczne amulety",
 };
 
-/* ---------- Kolejność trasy (ze strony B) ---------- */
-const TRASA = ['klebark-wielki','klewki','patrycki-mlyn','smutna-gora','purda',
-               'gilawy','nowa-wies','butryny','baldy','zgnilocha'];
+/* ---------- DANE TERENOWE — współrzędne (orientacyjne centra wsi), zdjęcia, dawne nazwy ---------- */
+const DANE_TERENOWE = {
+ "klewki": {
+  "wsp": [
+   53.7336,
+   20.5822
+  ],
+  "dawna": "Klaukendorf",
+  "zdjecia": [
+   {
+    "src": "media/foto/klewki.jpg",
+    "podpis": "Pałac w Klewkach",
+    "autor": "fot. W. Katarzyński",
+    "kadr": "50% 45%"
+   },
+   {
+    "src": "media/foto/klewki-kosciol.jpg",
+    "podpis": "Kościół w Klewkach",
+    "autor": "fot. J. Laskowski",
+    "kadr": "45% 60%"
+   }
+  ]
+ },
+ "klebark-wielki": {
+  "wsp": [
+   53.7676,
+   20.6121
+  ],
+  "dawna": "Groß Kleeberg",
+  "zdjecia": [],
+  "brakZdjecia": "Fotografia sanktuarium w Klebarku Wielkim — do uzupełnienia"
+ },
+ "patrycki-mlyn": {
+  "wsp": [
+   53.7433,
+   20.6706
+  ],
+  "dawna": "Patricken",
+  "zdjecia": [
+   {
+    "src": "media/foto/patrycki-mlyn.jpg",
+    "podpis": "Młyn w Patrykach przed przebudową",
+    "autor": "fot. J. Laskowski",
+    "kadr": "62% 50%"
+   }
+  ]
+ },
+ "purda": {
+  "wsp": [
+   53.7083,
+   20.7025
+  ],
+  "dawna": "Groß Purden",
+  "zdjecia": [
+   {
+    "src": "media/foto/purda.jpg",
+    "podpis": "Kościół św. Michała Archanioła w Purdzie",
+    "autor": "fot. J. Laskowski",
+    "kadr": "50% 22%"
+   }
+  ]
+ },
+ "gilawy": {
+  "wsp": [
+   53.722,
+   20.8
+  ],
+  "dawna": "Gillau",
+  "zdjecia": [
+   {
+    "src": "media/foto/gilawy.jpg",
+    "podpis": "Kościół w Giławach",
+    "autor": "fot. J. Laskowski",
+    "kadr": "50% 45%"
+   }
+  ]
+ },
+ "smutna-gora": {
+  "wsp": [
+   53.7177,
+   20.6898
+  ],
+  "nawigacja": [
+   53.7269,
+   20.6771
+  ],
+  "dawna": "Pathaunenmühle (Pajtuński Młyn)",
+  "zdjecia": [
+   {
+    "src": "media/foto/smutna-gora.jpg",
+    "podpis": "Warmińska kapliczka przydrożna",
+    "autor": "fot. J. Laskowski",
+    "kadr": "40% 40%"
+   }
+  ]
+ },
+ "nowa-wies": {
+  "wsp": [
+   53.65,
+   20.6
+  ],
+  "dawna": "Neu Bartelsdorf",
+  "zdjecia": [
+   {
+    "src": "media/foto/nowa-wies.jpg",
+    "podpis": "Krzyżówki na rozlewisku Dzika Korsakówka",
+    "autor": "fot. P. Czułowski",
+    "kadr": "50% 55%"
+   }
+  ]
+ },
+ "butryny": {
+  "wsp": [
+   53.6058,
+   20.5828
+  ],
+  "dawna": "Wuttrienen",
+  "zdjecia": [
+   {
+    "src": "media/foto/butryny.jpg",
+    "podpis": "Dawny budynek GRN w Butrynach",
+    "autor": "fot. J. Laskowski",
+    "kadr": "45% 50%"
+   }
+  ]
+ },
+ "baldy": {
+  "wsp": [
+   53.6003,
+   20.6039
+  ],
+  "dawna": "Balden",
+  "zdjecia": [
+   {
+    "src": "media/foto/baldy.jpg",
+    "podpis": "Leśna droga w okolicy Bałd",
+    "autor": "fot. J. Laskowski",
+    "kadr": "50% 60%"
+   }
+  ]
+ },
+ "zgnilocha": {
+  "wsp": [
+   53.5631,
+   20.5628
+  ],
+  "dawna": "Gimmendorf",
+  "zdjecia": [
+   {
+    "src": "media/foto/zgnilocha.jpg",
+    "podpis": "Prusy na mapie Kaspra Hennenbergera (wyd. XVII w.)",
+    "autor": "domena publiczna",
+    "kadr": "50% 30%"
+   }
+  ]
+ }
+};
+
+/* ---------- Kolejność Traktu Wędrowca (od START do META na planszy) ---------- */
+const TRASA = ["zgnilocha", "baldy", "butryny", "nowa-wies", "gilawy", "purda", "smutna-gora", "patrycki-mlyn", "klewki", "klebark-wielki"];
+
+/* ---------- TRAKTY — historie, przystanki, informacje praktyczne ----------
+   Fakty sprawdzone w źródłach podanych w polu `zrodla`. `bonus` = jednorazowe XP
+   za odkrycie wszystkich przystanków traktu. */
+const TRASY = [
+ {
+  "id": "wedrowca",
+  "nazwa": "Trakt Wędrowca",
+  "temat": "Cała gmina · od Zgniłochy po Klebark",
+  "znak": "ᚱ",
+  "cytat": "Od pogranicza z Mazurami aż pod klebarskie sanktuarium — dziesięć przystanków, jedna droga.",
+  "opowiesc": [
+   "Trakt Wędrowca prowadzi przez całą gminę: od Zgniłochy, która do 1954 r. należała do mazurskiego powiatu nidzickiego, po Klebark Wielki pod samym Olsztynem. Po drodze mija się prawie siedem wieków historii — wsie lokowane przez kapitułę warmińską w XIV wieku, ślady wojen, które je paliły, i osady leśne założone przez pruską administrację.",
+   "Tym samym traktem idzie w grze Borzysław, łowca z Warmii. W dawnych opowieściach drogi między wsiami nie były puste: nad wodą czyhał utopiec, w borze rządził leszy, a w samo południe po polach chodziła południca. Przy każdym przystanku część „Miejsce” opisuje prawdziwą historię, a „Stwór” i „Opowieść z drogi” — legendę.",
+   "Kolejność przystanków odpowiada planszy z gry uczennic Szkoły Podstawowej w Klebarku Wielkim — od pola START do pola META."
+  ],
+  "notatki": {
+   "zgnilocha": "Osada leśna z 1696 r.; do 1954 r. w powiecie nidzickim — tu zaczynały się Mazury.",
+   "baldy": "Wrota Warmii: tędy wjeżdżali na Warmię biskupi jadący z Warszawy.",
+   "butryny": "Lokacja z 1412 r.; w kościele witano nowych biskupów warmińskich.",
+   "nowa-wies": "Osada z lat 1801–1802 na leśnej polanie; nieopodal rezerwat „Jezioro Kośno”.",
+   "gilawy": "Kościół z 1898 r., zbudowany z inicjatywy miejscowej ludności polskiej.",
+   "purda": "Siedziba gminy; wieś lokowana „w głębi puszczy” w 1384 r.",
+   "smutna-gora": "Wzgórze przy Pajtuńskim Młynie — młyn nad Kośną istnieje od XV w.",
+   "patrycki-mlyn": "Pięciometrowe koło podsiębierne z ok. 1880 r.",
+   "klewki": "Przywilej z 1352 r. — o rok starszy niż lokacja Olsztyna.",
+   "klebark-wielki": "Tu Mikołaj Kopernik osadzał polskich kolonistów w 1517 i 1521 r."
+  },
+  "praktycznie": {
+   "km": "ok. 60 km",
+   "auto": "ok. 1,5 h jazdy",
+   "rower": "cały dzień albo 2–3 etapy"
+  },
+  "oficjalne": [
+   "Rowerem z Olsztyna: szlak nr 37 (żółty) do Zgniłochy — 24 km, łatwy.",
+   "Szlak nr 38 (niebieski) Olsztyn – Butryny — 27 km, średni."
+  ],
+  "zrodla": [
+   "purda.pl — historia sołectw i szlaki rowerowe",
+   "Gra „Wędrówki po gminie Purda”, Szkoła Podstawowa w Klebarku Wielkim"
+  ],
+  "bonus": 0,
+  "przystanki": [
+   "zgnilocha",
+   "baldy",
+   "butryny",
+   "nowa-wies",
+   "gilawy",
+   "purda",
+   "smutna-gora",
+   "patrycki-mlyn",
+   "klewki",
+   "klebark-wielki"
+  ]
+ },
+ {
+  "id": "kapitula",
+  "nazwa": "Szlak Kapituły",
+  "temat": "Najstarsze wsie i ślad Kopernika",
+  "znak": "✒",
+  "cytat": "Najpierw był przywilej, potem zasadźca z siekierą, a dopiero na końcu wieś.",
+  "opowiesc": [
+   "W XIV wieku kapituła warmińska — kolegium kanoników z Fromborka — zasiedlała puszczę na południe od Olsztyna. Każda wieś zaczynała się od przywileju lokacyjnego: kapituła nadawała zasadźcy łany ziemi na prawie chełmińskim, a on sprowadzał osadników i karczował las. Tak powstały Patryki (ok. 1350), Klewki (1352), Klebark (1357), Purda (1384), Giławy (1407) i Butryny (1412).",
+   "Wojny wielokrotnie niweczyły tę pracę. W 1455 r. Purdę spalił dowódca zaciężnych krzyżackich Georg von Schlieben, a w 1479 r. Giławy zniszczono doszczętnie w czasie wojny króla z biskupem Mikołajem Tungenem. Jeszcze w 1519 r. obsadzone były tam tylko cztery łany.",
+   "W listopadzie 1516 r. administratorem dóbr kapituły w Olsztynie został Mikołaj Kopernik. Jednym z jego zadań było obsadzanie opuszczonych łanów nowymi gospodarzami. W Klebarku osadzał polskich kolonistów w 1517 i 1521 r.; według badaczy bywał tu dwa, a może i trzy razy."
+  ],
+  "notatki": {
+   "patrycki-mlyn": "Ok. 1350: kapituła nadaje Prusowi Petrikowi 10 łanów za konną służbę przy zamku olsztyńskim.",
+   "klewki": "1352: Klauko Hohneberg dostaje 40 łanów na prawie chełmińskim; od jego imienia wieś nazwano Klaukendorf.",
+   "klebark-wielki": "1357: zasadźcą jest Prus Johannes; w latach 1517 i 1521 osadników sprowadza Kopernik.",
+   "purda": "1384: lokacja „w głębi puszczy”, 70 łanów lasu do wykarczowania; w 1455 r. wieś spłonęła.",
+   "gilawy": "1407 i ponownie 1441: lokacja w lesie Gillaw; w 1479 r. wieś zniszczono.",
+   "butryny": "1412: ostatnia z większych lokacji kapituły w komornictwie olsztyńskim."
+  },
+  "praktycznie": {
+   "km": "ok. 60 km",
+   "auto": "ok. 1,5 h jazdy",
+   "rower": "cały dzień"
+  },
+  "oficjalne": [
+   "Rowerem: szlak nr 42 (niebieski) Patryki – Purda – Giławy — 13,5 km, trudny."
+  ],
+  "zrodla": [
+   "purda.pl — historia sołectw",
+   "J. Hochleitner, „Mikołaj Kopernik a polscy osadnicy w komornictwie olsztyńskim”, Komunikaty Mazursko-Warmińskie 2014, nr 3"
+  ],
+  "bonus": 150,
+  "przystanki": [
+   "patrycki-mlyn",
+   "klewki",
+   "klebark-wielki",
+   "purda",
+   "gilawy",
+   "butryny"
+  ]
+ },
+ {
+  "id": "dzwony",
+  "nazwa": "Szlak Dzwonów",
+  "temat": "Kościoły i kapliczki Warmii",
+  "znak": "✠",
+  "cytat": "Gdzie bije dzwon, tam strzyga nie przekroczy progu. Prawie zawsze.",
+  "opowiesc": [
+   "Warmia przez wieki była państwem biskupów warmińskich i pozostała katolicka, a sąsiednie Mazury — część Prus Książęcych — przyjęły luteranizm. Różnicę widać do dziś: przy warmińskich drogach stoją murowane kapliczki ze świętymi patronami, a na Mazurach na rozstajach częściej spotyka się proste krzyże.",
+   "Szlak łączy pięć kościołów gminy. Trzy z nich — w Purdzie (1580), Klebarku i Klewkach (oba 1581) — konsekrował w ciągu dwóch lat biskup Marcin Kromer. W Butrynach witano nowych biskupów przybywających z Korony, a kościół w Giławach zbudowano w 1898 r. z inicjatywy miejscowej ludności polskiej.",
+   "W grze dzwony mają jeszcze jedno zadanie: chronią przed nocnymi stworami. Strzyga z purdzkiej dzwonnicy słabnie dopiero o świcie."
+  ],
+  "notatki": {
+   "butryny": "Neogotycki kościół św. Jakuba, odbudowany po pożarze z 1886 r.; obok zabytkowe kapliczki.",
+   "klewki": "Kościół z XVI w., konsekrowany w 1581 r.; od 1720 r. pod wezwaniem św. Walentego i Rocha.",
+   "klebark-wielki": "Sanktuarium Krzyża Świętego w neogotyckim kościele z końca XIX w.",
+   "purda": "Gotycki kościół św. Michała Archanioła z ołtarzem św. Huberta i kolekcją trofeów.",
+   "gilawy": "Kościół konsekrowany w 1903 r.; parafię erygowano dopiero w 1921 r."
+  },
+  "praktycznie": {
+   "km": "ok. 45 km",
+   "auto": "ok. 1 h jazdy",
+   "rower": "ok. 3–4 h jazdy"
+  },
+  "oficjalne": [
+   "Rowerem: szlak nr 42 (niebieski) Patryki – Purda – Giławy — 13,5 km, trudny.",
+   "Szlak nr 39 (zielony) — pętla wokół Butryn, 11 km, średni."
+  ],
+  "zrodla": [
+   "purda.pl — historia sołectw i turystyka",
+   "PAP / dzieje.pl — o warmińskich kapliczkach i mazurskich krzyżach"
+  ],
+  "bonus": 150,
+  "przystanki": [
+   "butryny",
+   "klewki",
+   "klebark-wielki",
+   "purda",
+   "gilawy"
+  ]
+ },
+ {
+  "id": "wody",
+  "nazwa": "Szlak Wód i Młynów",
+  "temat": "Jeziora, młyny i kajaki",
+  "znak": "≈",
+  "cytat": "Woda w gminie Purda pamięta wszystkich, którzy weszli za głęboko.",
+  "opowiesc": [
+   "Krajobraz gminy tworzą rynny jezior: Kośno, Serwent, Linowskie, Gim i dziesiątki mniejszych — w promieniu 10 km od Patryk jest ich aż 47. Z jeziora Kośno wypływa rzeka Kośna, nad którą od średniowiecza pracowały młyny; ten w Pajtunach istniał już w XV wieku.",
+   "W XIX wieku zaczęto wodę przestawiać. W 1842 r. przekopano kanał, który obniżył Jezioro Klebarskie o metr i zmniejszył jego powierzchnię o jedną trzecią, a kanał Kiermas osuszył dawne Jezioro Patryckie. Około 1880 r. w Patrykach stanął młyn z pięciometrowym kołem podsiębiernym, które obracało się do 1967 r.",
+   "Dziś te same wody przepływa się kajakiem. Szlak Kośna–Łyna zaczyna się w Łajsie i prowadzi przez Jezioro Kośno, rzekę Kośnę oraz kanały Elżbiety, Kiermas i Wiktorii, a szlak Linowskiej Strugi — z Klewek przez jeziora Linowskie i Klebarskie do Bogdańskiego. W Silicach Kanał Elżbiety krzyżuje się z Kanałem Wiktorii w akwedukcie, który gmina opisuje jako unikatowy zabytek hydrotechniczny."
+  ],
+  "notatki": {
+   "klewki": "Wieś na przesmyku między jeziorami Klebarskim i Linowskim; start szlaku kajakowego Linowskiej Strugi.",
+   "patrycki-mlyn": "Koło podsiębierne o średnicy 5 m; młyn jest dziś domem prywatnym — oglądaj z drogi.",
+   "smutna-gora": "Pajtuński Młyn nad Kośną: młyn z XV w., odbudowany po wojnie szwedzkiej w 1660 r.",
+   "nowa-wies": "Rezerwat „Jezioro Kośno” — 1247,84 ha, od 1982 r. ostoja ptactwa wodnego i drapieżnego."
+  },
+  "praktycznie": {
+   "km": "ok. 25 km",
+   "auto": "ok. 40 min jazdy",
+   "rower": "ok. 2 h jazdy"
+  },
+  "oficjalne": [
+   "Kajakiem: szlak Kośna–Łyna (start w Łajsie) i szlak Linowskiej Strugi (start w Klewkach); wypożyczalnia kajaków koło Patryk.",
+   "Rowerem: szlak nr 43 (niebieski) — pętla wokół Jeziora Kośno z Łajsu, 22 km."
+  ],
+  "zrodla": [
+   "purda.pl — turystyka i historia sołectw",
+   "zabytek.pl — zespół młyna w Pajtunach",
+   "Architektura & Biznes, Murator — o młynie w Patrykach"
+  ],
+  "bonus": 150,
+  "przystanki": [
+   "klewki",
+   "patrycki-mlyn",
+   "smutna-gora",
+   "nowa-wies"
+  ]
+ },
+ {
+  "id": "biskupi",
+  "nazwa": "Trakt Biskupi",
+  "temat": "Wrota Warmii i pogranicze",
+  "znak": "⚑",
+  "cytat": "Za tą bramą zaczynała się Warmia.",
+  "opowiesc": [
+   "Południowa granica biskupiej Warmii biegła tuż za Butrynami. Po drugiej stronie leżały ziemie zakonu krzyżackiego, a później Prusy Książęce — dzisiejsze Mazury. Zgniłocha, założona w 1696 r. przez pruską administrację leśną, należała do tamtej strony aż do 1954 r.",
+   "Każdy nowy biskup warmiński jechał z Warszawy do Lidzbarka przez Bałdy, gdzie przekraczał bramę zwaną Wrotami Warmii. W latach 1523–1767 czekali tu na niego przedstawiciele wszystkich warmińskich stanów, a wójt witał go w języku, który był biskupowi najbliższy. Kolejne postoje wypadały w karczmie w Przykopie, „na granicy diecezji”, i w kościele w Butrynach.",
+   "Tradycję przywrócono w 2006 r.: przy odtworzonym trakcie powstała Aleja Biskupów z głazami poświęconymi biskupom warmińskim, a podczas corocznego Warmińskiego Kiermasu odsłania się kolejny głaz. Z Bałd startuje też Szlak Świętej Warmii, który łączy 16 obiektów sakralnych regionu, aż po Frombork."
+  ],
+  "notatki": {
+   "zgnilocha": "Wieś po mazurskiej stronie granicy; do powiatu olsztyńskiego trafiła w 1954 r.",
+   "baldy": "Wrota Warmii i Aleja Biskupów — trakt odtworzony w 2006 r.; start Szlaku Świętej Warmii.",
+   "butryny": "W kościele witano nowych biskupów; w 1767 i 1779 r. gościł tu Ignacy Krasicki."
+  },
+  "praktycznie": {
+   "km": "ok. 9 km",
+   "auto": "ok. 15 min jazdy",
+   "rower": "ok. 40 min",
+   "pieszo": "ok. 2,5 h"
+  },
+  "oficjalne": [
+   "Rowerem: szlak nr 39 (zielony) — pętla wokół Butryn, 11 km, średni.",
+   "Z Olsztyna: szlak nr 38 (niebieski) do Butryn (27 km) i nr 37 (żółty) do Zgniłochy (24 km).",
+   "Pieszo: Aleja Biskupów w Bałdach i Szlak Świętej Warmii."
+  ],
+  "zrodla": [
+   "purda.pl — historia sołectw",
+   "PAP / dzieje.pl — Wrota Warmii i Szlak Świętej Warmii",
+   "Gość Olsztyński — Warmiński Kiermas w Bałdach"
+  ],
+  "bonus": 150,
+  "przystanki": [
+   "zgnilocha",
+   "baldy",
+   "butryny"
+  ]
+ }
+];
+const TRASY_WG_ID = new Map(TRASY.map(t=>[t.id, t]));
+
+/* ---------- GMINA PURDA W LICZBACH — wyłącznie dane z podanych źródeł ---------- */
+const LICZBY = {
+ "kafelki": [
+  {
+   "w": 318,
+   "f": "318",
+   "j": "km²",
+   "o": "powierzchnia gminy",
+   "z": "purda.pl"
+  },
+  {
+   "w": 9026,
+   "f": "9026",
+   "j": "",
+   "o": "mieszkańców (stan na 31.12.2024)",
+   "z": "GUS, Bank Danych Lokalnych"
+  },
+  {
+   "w": 28,
+   "f": "28",
+   "j": "os./km²",
+   "o": "gęstość zaludnienia (2024)",
+   "z": "GUS"
+  },
+  {
+   "w": 24,
+   "f": "24",
+   "j": "",
+   "o": "sołectwa i 45 miejscowości",
+   "z": "purda.pl"
+  },
+  {
+   "w": 50,
+   "f": "ponad 50",
+   "j": "%",
+   "o": "powierzchni gminy zajmują lasy",
+   "z": "purda.pl"
+  },
+  {
+   "w": 1247.84,
+   "f": "1247,84",
+   "j": "ha",
+   "o": "rezerwat „Jezioro Kośno” (od 1982 r.)",
+   "z": "purda.pl"
+  },
+  {
+   "w": 47,
+   "f": "47",
+   "j": "",
+   "o": "jezior w promieniu 10 km od Patryk",
+   "z": "purda.pl"
+  },
+  {
+   "w": 187.5,
+   "f": "187,5",
+   "j": "km",
+   "o": "łączna długość 10 szlaków rowerowych opisanych przez gminę",
+   "z": "purda.pl"
+  }
+ ],
+ "ludnosc": {
+  "tytul": "Liczba mieszkańców gminy",
+  "jednostka": "osób",
+  "dane": [
+   {
+    "r": "1999",
+    "v": 6819,
+    "z": "GUS, Bank Danych Lokalnych"
+   },
+   {
+    "r": "2006",
+    "v": 7268,
+    "z": "Wikipedia (dane GUS)"
+   },
+   {
+    "r": "2011",
+    "v": 8157,
+    "z": "GUS, NSP 2011"
+   },
+   {
+    "r": "2024",
+    "v": 9026,
+    "z": "GUS, Bank Danych Lokalnych, stan na 31.12.2024"
+   }
+  ],
+  "komentarz": "Od 1999 r. liczba mieszkańców wzrosła o ok. 32%, a od 2006 r. — o ok. 24%. Najszybciej przybywa ich we wsiach pod Olsztynem: w Klebarku Małym liczba mieszkańców podwoiła się między 1998 a 2021 r. i doszła do 646 osób (GUS, NSP 2021)."
+ },
+ "purda": {
+  "tytul": "Mieszkańcy wsi Purda na przestrzeni wieków",
+  "jednostka": "osób",
+  "dane": [
+   {
+    "r": "1870",
+    "v": 486,
+    "z": "purda.pl"
+   },
+   {
+    "r": "1894",
+    "v": 833,
+    "z": "purda.pl"
+   },
+   {
+    "r": "1939",
+    "v": 820,
+    "z": "purda.pl"
+   },
+   {
+    "r": "2021",
+    "v": 762,
+    "z": "GUS, NSP 2021"
+   }
+  ]
+ },
+ "os": [
+  {
+   "r": "ok. 1350",
+   "w": "Patryki",
+   "o": "kapituła nadaje dobra Prusowi Petrikowi"
+  },
+  {
+   "r": "1352",
+   "w": "Klewki",
+   "o": "przywilej dla Klauka Hohneberga"
+  },
+  {
+   "r": "1357",
+   "w": "Klebark",
+   "o": "lokacja na prawie chełmińskim"
+  },
+  {
+   "r": "1374",
+   "w": "Pajtuny",
+   "o": "nadanie dla Prusa Peuthune"
+  },
+  {
+   "r": "1380",
+   "w": "Marcinkowo",
+   "o": "nadanie kapituły z 21 sierpnia"
+  },
+  {
+   "r": "1384",
+   "w": "Purda",
+   "o": "lokacja „w głębi puszczy”"
+  },
+  {
+   "r": "1407",
+   "w": "Giławy",
+   "o": "pierwsza lokacja (ponowiona w 1441 r.)"
+  },
+  {
+   "r": "1412",
+   "w": "Butryny",
+   "o": "ostatnia z większych lokacji kapituły"
+  },
+  {
+   "r": "1418",
+   "w": "Bałdy",
+   "o": "pierwsza wzmianka — nadanie wielkiego mistrza"
+  },
+  {
+   "r": "1575",
+   "w": "Przykop",
+   "o": "przywilej dla osadników z Mazowsza"
+  },
+  {
+   "r": "1696",
+   "w": "Zgniłocha",
+   "o": "osada leśna administracji pruskiej"
+  },
+  {
+   "r": "1801–1802",
+   "w": "Nowa Wieś",
+   "o": "osada na leśnej polanie"
+  }
+ ],
+ "zrodla": [
+  "purda.pl — strony „O gminie”, „Turystyka” i historie sołectw",
+  "GUS — Bank Danych Lokalnych, stan na 31 grudnia (za: poland.gg); NSP 2011 i NSP 2021 (za: polskawliczbach.pl, citypopulation.de)",
+  "Wikipedia — dane za 2006 r."
+ ]
+};
+
 
 /* ---------- JEDNO ŹRÓDŁO DANYCH ----------
    Scalenie PRZYSTANKI (A) + HISTORICAL_NODES (B) — teksty były identyczne,
@@ -1159,12 +2168,11 @@ const TRASA = ['klebark-wielki','klewki','patrycki-mlyn','smutna-gora','purda',
 const MIEJSCA = [
 {
   id:'klewki', x:33, y:17, nazwa:"Klewki",
-  ciekawostka:"Klewki są starsze od Olsztyna — przywilej lokacyjny wystawiono 13 kwietnia 1352 roku, rok przed założeniem stolicy regionu. Latem 2009 na „Malinowym Wzgórzu” Juliusz Machulski kręcił sceny do filmu „Kołysanka”.",
+  ciekawostka:"Klewki należą do najstarszych wsi w okolicy: w 1352 r. kapituła warmińska nadała Prusowi Klaukowi Hohnebergowi 40 łanów na prawie chełmińskim — rok przed lokacją Olsztyna. Od jego imienia wieś nazwano Klaukendorf. Klauko zbudował osadę na przesmyku między jeziorami Klebarskim i Linowskim, a na łączącej je strudze postawił młyn.",
   pytanie:"W jakiej miejscowości odbywały się mistrzostwa Polski w brydżu sportowym, warcabach i wędkarstwie podlodowym?",
   odp:["Klebark Wielki","Klewki","Butryny"], dobra:1,
   wyj:"To Klewki — wieś z bogatą historią i legendą „O złotym koniu” spisaną przez Marię Zientarę-Malewską.",
-  zobacz:"Neorenesansowy pałac Lousów otoczony parkiem z 200-letnimi drzewami oraz kościół z barokowym ołtarzem. Latem — kąpiel w jeziorze Linowskim.",
-  foto:"media/klewki.jpg", podpis:"Pałac w Klewkach", autor:"Fot. W. Katarzyński",
+  zobacz:"Kościół z XVI w., konsekrowany w 1581 r. przez biskupa Marcina Kromera (od 1720 r. pod wezwaniem św. Walentego i Rocha), oraz pałac wzniesiony po 1867 r. w parku z rodzinnym cmentarzem. Linia kolejowa Olsztyn–Szczytno z 1883 r. przecięła park na dwie części. Latem — kąpiel w Jeziorze Linowskim.",
   lore:{
     typ:"bestia", szkic:"utopiec",
     nazwa:"Utopiec znad Linowskiego",
@@ -1181,12 +2189,11 @@ const MIEJSCA = [
 },
 {
   id:'klebark-wielki', x:26, y:15, nazwa:"Klebark Wielki",
-  ciekawostka:"To w zapisach lokacyjnych Mikołaja Kopernika z 1517 roku po raz pierwszy rozdzielono Klebark na Wielki i Mały. Kopernik, jako administrator dóbr kapituły, bywał tu trzykrotnie. We wsi urodził się też Jan Liszewski, założyciel „Gazety Olsztyńskiej”.",
+  ciekawostka:"Wieś lokowała kapituła warmińska 27 maja 1357 r. — zasadźcą był Prus Johannes, a osada miała liczyć 60 łanów. Jako administrator dóbr kapituły Mikołaj Kopernik osadzał tu polskich kolonistów w 1517 i 1521 r. W 1587 r. kapituła podzieliła osadę na dwie wsie: Klebark Wielki i Klebark Mały. Tu urodził się Jan Liszewski (1852–1894), założyciel „Gazety Olsztyńskiej”.",
   pytanie:"Który z wielkich Polaków przebywał w Klebarku Wielkim?",
   odp:["Mikołaj Kopernik","Jan Matejko","Adam Mickiewicz"], dobra:0,
-  wyj:"Mikołaj Kopernik — prowadził tu rekolonizację po wojnie polsko-krzyżackiej.",
-  zobacz:"Neogotyckie Sanktuarium Krzyża Świętego z relikwiami podarowanymi przez Jana Pawła II (2002) i granitową chrzcielnicą z XIV wieku. Przy świątyni pomnik papieża.",
-  foto:"media/klebark-wielki.jpg", podpis:"Kościół w Klewkach", autor:"Fot. J. Laskowski",
+  wyj:"Mikołaj Kopernik — jako administrator dóbr kapituły osadzał tu polskich kolonistów w 1517 i 1521 r.",
+  zobacz:"Sanktuarium Krzyża Świętego w neogotyckim kościele z końca XIX w. W 1881 r. powstała tu polska biblioteka — jedna z pierwszych w okolicy.",
   lore:{
     typ:"miejsce", szkic:"szlak", dobra:0,
     nazwa:"Zapomniany szlak pielgrzymi",
@@ -1206,12 +2213,11 @@ const MIEJSCA = [
 },
 {
   id:'patrycki-mlyn', x:41, y:25, nazwa:"Patrycki Młyn",
-  ciekawostka:"Najmłodszy młyn w gminie, a zarazem jedyny zabytkowy młyn z kołem podsiębiernym na Warmii i Mazurach. Żeliwne koło o średnicy 5 m i szerokości 2,2 m odlano w 1880 roku — tak duże, by zrekompensować mniejszą wydajność tej konstrukcji.",
+  ciekawostka:"Młyn w Patrykach nad Kośną ma obecny kształt od ok. 1880 r. Pracował do 1983 r., a jego koło — do 1967 r. Stalowe koło podsiębierne o średnicy 5 m, na które woda napiera od dołu, to najpewniej ostatnie tak duże koło tego typu w województwie. Samą wieś kapituła nadała ok. 1350 r. Prusowi Petrikowi; od jego imienia pochodzi nazwa.",
   pytanie:"Z czego słynie Patrycki Młyn?",
-  odp:["Największe jezioro w gminie","Jedyne koło podsiębierne na Warmii i Mazurach","Najstarszy kościół"], dobra:1,
+  odp:["Największe jezioro w gminie","Pięciometrowe koło podsiębierne nad Kośną","Najstarszy kościół"], dobra:1,
   wyj:"W kole podsiębiernym woda uderza w łopatki od dołu — stąd nie trzeba spiętrzać rzeki.",
-  zobacz:"Drewniany budynek młyna na podpiwniczeniu z głazów polnych, malowniczo położony nad wodą. Dojście od strony Patryk.",
-  foto:"media/patrycki-mlyn.jpg", podpis:"Patrycki Młyn przed modernizacją", autor:"Fot. J. Laskowski",
+  zobacz:"Koło młyńskie zawieszone nad nurtem Kośny. Młyn jest dziś domem prywatnym z pokojami gościnnymi — warto oglądać go z drogi i uszanować prywatność właścicieli. W pobliżu działa wypożyczalnia kajaków.",
   lore:{
     typ:"bestia", szkic:"topielica",
     nazwa:"Topielica młyńska",
@@ -1229,12 +2235,11 @@ const MIEJSCA = [
 },
 {
   id:'purda', x:55, y:32, nazwa:"Purda",
-  ciekawostka:"Purda została założona przez kapitułę warmińską w 1384 roku, a jej przywilej lokacyjny obejmował aż 70 łanów — więcej niż jakakolwiek wieś w okolicy. To najstarsza wieś w sąsiedztwie.",
+  ciekawostka:"Purdę założyła kapituła warmińska „w głębi puszczy” przywilejem z 21 stycznia 1384 r.; zasadźcą był Johannes von Rozergenaw, a wieś dostała 70 łanów lasu do wykarczowania. W 1455 r., w czasie wojny trzynastoletniej, spalił ją dowódca zaciężnych krzyżackich Georg von Schlieben. Nazwa pochodzi od dawnego jeziora i oznacza „zamulone jezioro”.",
   pytanie:"Gdzie mieści się siedziba Urzędu Gminy?",
   odp:["Klewki","Purda","Butryny"], dobra:1,
   wyj:"W Purdzie — siedzibie władz gminy od jej powstania w 1973 roku.",
-  zobacz:"Gotycki kościół św. Michała Archanioła z 1503 roku z barokowym wnętrzem i unikalnym ołtarzem myśliwskim z trofeów. W centrum także drewniana wieżyczka zabytkowej remizy.",
-  foto:"media/purda.jpg", podpis:"Kościół w Purdzie", autor:"Fot. J. Laskowski",
+  zobacz:"Gotycki kościół św. Michała Archanioła, konsekrowany w 1580 r. przez biskupa Marcina Kromera. Wewnątrz ołtarz św. Huberta z kolekcją myśliwskich trofeów. Przy drodze — zabytkowa warmińska kapliczka.",
   lore:{
     typ:"bestia", szkic:"strzyga",
     nazwa:"Strzyga z purdzkiej dzwonnicy",
@@ -1252,12 +2257,11 @@ const MIEJSCA = [
 },
 {
   id:'gilawy', x:69, y:28, nazwa:"Giławy",
-  ciekawostka:"Mieszkańcy długo marzyli o własnej świątyni — w 1895 roku wieś liczyła aż 471 osób. Parafię w Giławach utworzono dopiero w 1921 roku, a pierwszym proboszczem został ks. Andrzej Barczewski.",
+  ciekawostka:"Kapituła lokowała tu wieś w 1407 r. pod nazwą Sirwithen, w lesie Gillaw. Lokacja się nie udała, więc ponowiono ją w 1441 r. — i wtedy wieś przyjęła nazwę lasu. W 1479 r., w czasie wojny króla z biskupem Mikołajem Tungenem, Giławy zniszczono doszczętnie. Kościół zbudowano w 1898 r. z inicjatywy miejscowej ludności polskiej, a parafię erygowano w 1921 r.",
   pytanie:"Gdzie znajduje się kościół pw. św. Jana Chrzciciela?",
   odp:["Purda","Giławy","Butryny"], dobra:1,
   wyj:"W Giławach — neogotycki kościół konsekrowano w 1903 roku.",
-  zobacz:"Strzelisty neogotycki kościół malowniczo wtopiony w skraj lasu. We wsi stała też tablica upamiętniająca dawną polską szkołę z lat 30. XX wieku.",
-  foto:"media/gilawy.jpg", podpis:"Kościół w Giławach", autor:"Fot. J. Laskowski",
+  zobacz:"Neogotycki kościół św. Jana Chrzciciela (konsekrowany w 1903 r.) na skraju lasu, między jeziorami Serwent i Giławy. W latach 1931–1939 działała tu osobna szkoła polska; uczyli w niej Edward Turowski, Franciszek Sznarbach i Paweł Trzciński.",
   lore:{
     typ:"bestia", szkic:"leszy",
     nazwa:"Leszy z giławskiego boru",
@@ -1276,12 +2280,11 @@ const MIEJSCA = [
 {
   /* przesunięte o 1–2% w stronę Purdy, żeby pin nie zachodził na Patrycki Młyn */
   id:'smutna-gora', x:48, y:28, nazwa:"Smutna Góra",
-  ciekawostka:"Tuż obok, w Pajtuńskim Młynie, stoi figura z piaskowca przedstawiająca Chrystusa Sędziego — najstarszy tego typu zabytek na Warmii, ustawiony na jeszcze starszym postumencie.",
+  ciekawostka:"Smutna Góra, zwana też Górą Żal, wznosi się między Purdą a Pajtuńskim Młynem. Młyn nad Kośną istniał tu już w XV w.; spalony na początku wojny szwedzkiej w 1655 r., został odbudowany przez kapitułę w 1660 r. Na dziedzińcu stoi obelisk z 1791 r. z piaskowcową figurą Chrystusa z XVII w. — uznawaną za najstarszy zabytek tego rodzaju na Warmii i Mazurach.",
   pytanie:"Gdzie znajduje się wzgórze zwane Smutną Górą albo Górą Żal?",
   odp:["między Klebarkiem Wlk. a Mł.","między Purdą a Pajtuńskim Młynem","między Nową Wsią a Butrynami"], dobra:1,
   wyj:"Leży między Purdą a Pajtuńskim Młynem — dawniej miejscem przepraw i postojów.",
-  zobacz:"Spacer na wzniesienie najlepiej połączyć z wizytą w Pajtuńskim Młynie nad rzeką Kośną — dziś to gospodarstwo agroturystyczne ze stadniną koni.",
-  foto:"media/smutna-gora.jpg", podpis:"Warmińska kapliczka przydrożna", autor:"Fot. J. Laskowski",
+  zobacz:"Spacer na wzniesienie połącz z wizytą w Pajtuńskim Młynie nad Kośną — dziś to prywatne gospodarstwo agroturystyczne ze stadniną koni.",
   lore:{
     typ:"bestia", szkic:"poludnica",
     nazwa:"Południca ze Smutnej Góry",
@@ -1299,12 +2302,11 @@ const MIEJSCA = [
 },
 {
   id:'nowa-wies', x:35, y:48, nazwa:"Nowa Wieś / jeziora",
-  ciekawostka:"Na dawnym rozlewisku młyńskim powstał użytek ekologiczny Dzika Korsakówka — wspaniałe miejsce lęgowe ptaków wodnych. Najstarsze ślady ludzi sięgają tu aż VII tysiąclecia p.n.e.",
+  ciekawostka:"Nowa Wieś to jedna z najmłodszych miejscowości gminy: założyła ją królewska administracja leśna na leśnej polanie, na podstawie umów z osadnikami z lat 1801–1802. W 1820 r. stało tu 35 domów i mieszkało 178 osób, a w 1928 r. — już 418. We wsi stoi zabytkowy kościół św. Józefa.",
   pytanie:"Na terenie gminy Purda znajdują się jeziora:",
   odp:["Kośno, Mamry, Serwent","Gim, Kośno, Serwent","Serwent, Skanda, Gim"], dobra:1,
   wyj:"Gim, Kośno i Serwent. Mamry leżą na Mazurach, a Skanda w Olsztynie.",
-  zobacz:"Dzika Korsakówka — cicha ostoja ptactwa wodno-błotnego, rzadko odwiedzana przez ludzi ze względu na odległość od dróg. Najlepiej z lornetką.",
-  foto:"media/nowa-wies.jpg", podpis:"Krzyżówki na rozlewisku Dzika Korsakówka", autor:"Fot. P. Czułowski",
+  zobacz:"Jeziora i rozlewiska: rezerwat „Jezioro Kośno” (1247,84 ha, od 1982 r.) to ostoja ptactwa wodnego i drapieżnego, a na rozlewisku Dzika Korsakówka gniazdują kaczki krzyżówki. Najlepiej z lornetką.",
   lore:{
     typ:"miejsce", szkic:"bagna", dobra:2,
     nazwa:"Szare Bagna — Dzika Korsakówka",
@@ -1327,12 +2329,11 @@ const MIEJSCA = [
      na siebie i dolny był nie do trafienia. Rozsunięte wzdłuż tej samej osi,
      więc wzajemne położenie wsi zostaje zachowane. */
   id:'butryny', x:28, y:59, nazwa:"Butryny",
-  ciekawostka:"Ks. Barczewski określił parafię butryńską jako najrozleglejszą na całej Warmii. Najstarszy dokument poświadczający kościół pochodzi z 1516 roku, a po pożarze w 1886 roku świątynię odbudowano w zaledwie kilka miesięcy.",
+  ciekawostka:"Butryny kapituła lokowała 3 listopada 1412 r. jako ostatnią z większych wsi komornictwa olsztyńskiego; pod koniec XV w. dotarli tu osadnicy z Mazowsza. Kościół wzmiankowano już w 1516 r., a po pożarze w 1886 r. odbudowano go w stylu neogotyckim. To tutaj witano nowych biskupów warmińskich przybywających z Korony; w 1767 i 1779 r. bywał tu Ignacy Krasicki.",
   pytanie:"Gdzie znajduje się największy w gminie park rozrywki?",
   odp:["Butryny","Klewki","Prejłowo"], dobra:0,
   wyj:"W Butrynach — wsi z jedną z najstarszych parafii w regionie.",
-  zobacz:"Neogotycki kościół św. Jakuba Apostoła z wieżą ukończoną w 1934 roku oraz dwie zabytkowe kapliczki przydrożne.",
-  foto:"media/butryny.jpg", podpis:"Dawny budynek GRN w Butrynach", autor:"Fot. J. Laskowski",
+  zobacz:"Neogotycki kościół św. Jakuba Apostoła i dwie zabytkowe warmińskie kapliczki: klasycystyczna przy kościele i neoklasycystyczna. Polska biblioteka działała tu od 1883 r., a w 1928 r. — polskie przedszkole.",
   lore:{
     typ:"bestia", szkic:"wilkolak",
     nazwa:"Wilkołak z butryńskiej parafii",
@@ -1350,12 +2351,11 @@ const MIEJSCA = [
 },
 {
   id:'baldy', x:33, y:66, nazwa:"Bałdy",
-  ciekawostka:"Bałdy lokowano w 1418 roku — to zamknęło 70-letni okres zakładania wsi w okolicy. Tędy biegł stary Trakt Biskupi, którym podróżował m.in. biskup Jan Stefan Wydżga w drodze z Lidzbarka do Warszawy.",
+  ciekawostka:"Pierwsza wzmianka o Bałdach pochodzi z 1418 r., gdy wielki mistrz krzyżacki Michał Küchmeister nadał tutejsze dobra rycerzowi Hartmanowi — Bałdy leżały więc po drugiej stronie granicy biskupiej Warmii. Tędy biegł trakt z Warszawy do Lidzbarka: w latach 1523–1767 każdy nowy biskup warmiński przekraczał tu bramę zwaną Wrotami Warmii i był witany przez przedstawicieli wszystkich stanów.",
   pytanie:"Gdzie znajduje się Trakt Biskupi?",
   odp:["Nowa Kaletka","Bałdy","Trękusek"], dobra:1,
-  wyj:"Przez Bałdy — jednym z trzech traktów warszawskich przecinających Warmię.",
-  zobacz:"Zachowany fragment dawnego traktu — dziś niepozorna, leśna droga gruntowa, którą wieki temu przemierzali biskupi i kupcy.",
-  foto:"media/baldy.jpg", podpis:"Leśna droga w okolicy", autor:"Fot. J. Laskowski",
+  wyj:"W Bałdach — tu biskupi jadący z Warszawy wjeżdżali na Warmię przez Wrota Warmii.",
+  zobacz:"Odtworzony w 2006 r. Trakt Biskupi z Aleją Biskupów — głazami poświęconymi biskupom warmińskim — oraz brama Wrota Warmii. Z Bałd zaczyna się Szlak Świętej Warmii, który łączy 16 obiektów sakralnych regionu.",
   lore:{
     typ:"miejsce", szkic:"trakt", dobra:1,
     nazwa:"Zarosły Trakt Biskupi",
@@ -1375,12 +2375,11 @@ const MIEJSCA = [
 },
 {
   id:'zgnilocha', x:17, y:77, nazwa:"Zgniłocha",
-  ciekawostka:"Zgniłocha to najdalej na południe wysunięty kraniec gminy, leżący na historycznej granicy Warmii i Mazur — dwóch krain o odmiennej tradycji i wyznaniu.",
+  ciekawostka:"Zgniłocha to najdalej na południe wysunięty kraniec gminy. Wieś założyła w 1696 r. książęca administracja leśna na leśnych gruntach — po mazurskiej stronie granicy. Dopiero w 1954 r. przeniesiono ją z powiatu nidzickiego do olsztyńskiego, „o tradycjach zupełnie odmiennych”: Warmia była katolicka, a Mazury — ewangelickie.",
   pytanie:"Która miejscowość jest najbardziej wysunięta na południe?",
   odp:["Marcinkowo","Zgniłocha","Giławy"], dobra:1,
   wyj:"Zgniłocha — gdzie kończy się gmina i zaczynają Mazury.",
-  zobacz:"Cicha wieś na pograniczu kulturowym. Stąd blisko do rezerwatów i lasów Nadleśnictwa Nowe Ramuki.",
-  foto:"media/zgnilocha.jpg", podpis:"Mapa Hennenberga (XVII w.)", autor:"domena publiczna",
+  zobacz:"Cicha wieś na pograniczu kulturowym. Przy warmińskich drogach stoją murowane kapliczki ze świętymi patronami, a na Mazurach częściej proste krzyże — tu widać, gdzie kończy się jedna kraina, a zaczyna druga. Blisko stąd do lasów Puszczy Napiwodzko-Ramuckiej.",
   lore:{
     typ:"miejsce", szkic:"rozdroze", dobra:0,
     nazwa:"Rozdroże na Pograniczu",
@@ -1410,10 +2409,13 @@ const SUMA = MIEJSCA.length;
 const stan = {
   xp:0,
   seria:0,
-  tryb:'wedrowka',          // 'wedrowka' | 'bestiariusz'
   zaliczone:new Set(),      // id miejsc z poprawną odpowiedzią
-  poznane:new Set(),        // id miejsc z odsłuchanym lore
+  poznane:new Set(),        // id zapisanych stworów i zakończonych opowieści
+  trasa:'wedrowca',         // id aktywnego traktu (TRASY)
+  ukonczoneTrasy:new Set(), // id traktów, za które wypłacono bonus
+  naMiejscu:new Set(),      // id miejsc odwiedzonych w terenie (kod QR z tabliczki)
   dzwiek:true,
+  muzyka:true,              // osobny przełącznik muzyki; pamiętany między wizytami
 };
 
 function zapisz(){
@@ -1422,7 +2424,9 @@ function zapisz(){
       xp:stan.xp,
       zaliczone:[...stan.zaliczone],
       poznane:[...stan.poznane],
-      tryb:stan.tryb,
+      trasa:stan.trasa,
+      ukonczoneTrasy:[...stan.ukonczoneTrasy],
+      naMiejscu:[...stan.naMiejscu],
       // `dzwiek` celowo NIE trafia do zapisu — patrz wczytaj()
     }));
   }catch(e){ /* tryb prywatny lub brak miejsca — gra działa dalej */ }
@@ -1434,11 +2438,19 @@ function wczytaj(){
     stan.xp = Number(s.xp) || 0;
     stan.zaliczone = new Set(Array.isArray(s.zaliczone) ? s.zaliczone : []);
     stan.poznane   = new Set(Array.isArray(s.poznane)   ? s.poznane   : []);
-    stan.tryb      = s.tryb === 'bestiariusz' ? 'bestiariusz' : 'wedrowka';
+    // pola dodane później — stare zapisy (v1 bez traktów) wczytują się z domyślnymi
+    stan.trasa     = TRASY_WG_ID.has(s.trasa) ? s.trasa : 'wedrowca';
+    stan.ukonczoneTrasy = new Set(Array.isArray(s.ukonczoneTrasy) ? s.ukonczoneTrasy : []);
+    stan.naMiejscu = new Set(Array.isArray(s.naMiejscu) ? s.naMiejscu.filter(id=> MIEJSCA.some(m=> m.id === id)) : []);
+    // Dawniej quiz i wpis zbierało się osobno. Zaliczone quizy odblokowują
+    // brakujące bestie z jednorazową nagrodą; poznanych wpisów nie cofamy.
+    MIEJSCA.forEach(m=> zbadajBestie(m));
+    zapisz();
     /* Wyciszenie NIE jest pamiętane między wizytami. Zapisane raz `false`
        sprawiało, że przy każdym kolejnym wejściu intro startowało nieme
        i trzeba je było odciszać ręcznie. Każde wejście zaczyna z dźwiękiem. */
     stan.dzwiek = true;
+    stan.muzyka = localStorage.getItem(KLUCZ_MUZYKA) !== '0';
   }catch(e){ /* uszkodzony wpis — startujemy od zera */ }
 }
 
@@ -1475,6 +2487,459 @@ function dzwiekBlad(){ ton(180, 0.22, 'sawtooth', 0.12, 0); }
 function dzwiekOtwarcie(){ ton(320, 0.09, 'sine', 0.10, 0); }
 
 /* ============================================================
+   MUZYKA MAPY — kompozycja własna, pętla bez szwu (Web Audio)
+   Plik ma po 1 s zakładki z obu stron pętli, więc każde okno jej
+   długości jest pełnym okresem: styk brzmi gładko bez względu na to,
+   ile ciszy dekoder MP3 dołoży na początku.
+   ============================================================ */
+const MUZYKA = { src:'media/muzyka/wieczor-na-warmii.mp3', start:1.0, dlugosc:116.36362811791383, glosnosc:0.5 };
+const KLUCZ_MUZYKA = 'purda-muzyka';
+let graTrwa = false;              // true od chwili pokazania mapy (po intro albo z linku)
+let muzykaBufor = null, muzykaLadowanie = null, muzykaCisza = false;
+let muzykaGlowny = null;   // wspólne wzmocnienie: głośność i ściszanie pod film
+let muzykaGra = null;      // { zr, g } — bieżące źródło z własnym narastaniem i wygaszaniem
+
+function zaladujMuzyke(){
+  if(muzykaBufor) return Promise.resolve(muzykaBufor);
+  if(muzykaLadowanie) return muzykaLadowanie;
+  const a = ctx();
+  if(!a) return Promise.reject(new Error('brak WebAudio'));
+  muzykaLadowanie = fetch(MUZYKA.src)
+    .then(r=>{ if(!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); })
+    .then(b=> new Promise((ok, blad)=> a.decodeAudioData(b, ok, blad)))
+    .then(buf=>{ muzykaBufor = buf; return buf; })
+    .catch(e=>{ muzykaLadowanie = null; throw e; });
+  return muzykaLadowanie;
+}
+
+function celGlosnosci(){ return MUZYKA.glosnosc * (muzykaCisza ? 0.22 : 1); }
+
+function rampa(param, cel, czas){
+  const t = audioCtx.currentTime;
+  param.cancelScheduledValues(t);
+  param.setValueAtTime(Math.max(param.value, 0.0001), t);
+  param.linearRampToValueAtTime(cel, t + czas);
+}
+
+function grajMuzyke(wejscie=4){
+  const a = ctx();
+  if(!a || !stan.dzwiek || !stan.muzyka) return;
+  if(a.state === 'suspended') a.resume().catch(()=>{});
+  zaladujMuzyke().then(buf=>{
+    if(muzykaGra || !stan.dzwiek || !stan.muzyka) return;
+    if(!muzykaGlowny){
+      muzykaGlowny = a.createGain();
+      muzykaGlowny.gain.value = celGlosnosci();
+      muzykaGlowny.connect(a.destination);
+    }
+    const zr = a.createBufferSource(), g = a.createGain();
+    zr.buffer = buf;
+    zr.loop = true;
+    zr.loopStart = MUZYKA.start;
+    zr.loopEnd = Math.min(MUZYKA.start + MUZYKA.dlugosc, buf.duration);
+    zr.connect(g);
+    g.connect(muzykaGlowny);
+    g.gain.value = 0.0001;
+    rampa(g.gain, 1, wejscie);
+    zr.start(a.currentTime, MUZYKA.start);
+    muzykaGra = { zr, g };
+  }).catch(()=>{ /* brak pliku albo dekodera — gra działa dalej bez muzyki */ });
+}
+
+function zatrzymajMuzyke(wyjscie=1.2){
+  const gra = muzykaGra;
+  if(!audioCtx || !gra) return;
+  muzykaGra = null;
+  rampa(gra.g.gain, 0.0001, wyjscie);
+  try{ gra.zr.stop(audioCtx.currentTime + wyjscie + 0.05); }catch(e){}
+  gra.zr.onended = ()=> gra.g.disconnect();
+}
+
+/** Ściszenie pod film z dźwiękiem — muzyka nie znika, tylko schodzi w tło. */
+function przyciszMuzyke(tak){
+  muzykaCisza = tak;
+  if(audioCtx && muzykaGlowny) rampa(muzykaGlowny.gain, celGlosnosci(), 0.8);
+}
+
+function ustawMuzyke(wl){
+  stan.muzyka = wl;
+  try{ localStorage.setItem(KLUCZ_MUZYKA, wl ? '1' : '0'); }catch(e){}
+  if(wl) grajMuzyke(2); else zatrzymajMuzyke();
+  odswiezPrzyciskiDzwieku();
+}
+
+/** Wejście z linku nie ma gestu użytkownika — muzyka rusza przy pierwszym kliknięciu. */
+function muzykaPoPierwszymGescie(){
+  const start = ()=>{
+    window.removeEventListener('pointerdown', start, true);
+    window.removeEventListener('keydown', start, true);
+    grajMuzyke(3);
+  };
+  window.addEventListener('pointerdown', start, true);
+  window.addEventListener('keydown', start, true);
+}
+
+/* ============================================================
+   LICZNIK ODWIEDZIN — GoatCounter (bez ciasteczek)
+   Wyłączony, dopóki `LICZNIK.kod` jest pusty. Po założeniu darmowego
+   konta na goatcounter.com wystarczy wpisać tu jego kod, np. 'purda'.
+   Zliczane są wejścia oraz zdarzenia: otwarte miejsca, poprawne
+   odpowiedzi, ukończone trakty, skany kodów QR, pobrania GPX.
+   ============================================================ */
+const LICZNIK = { kod:'' };
+const kolejkaLicznika = [];
+
+function licznikStart(){
+  if(!LICZNIK.kod) return;
+  const sk = document.createElement('script');
+  sk.async = true;
+  sk.src = 'https://gc.zgo.at/count.js';
+  sk.dataset.goatcounter = `https://${LICZNIK.kod}.goatcounter.com/count`;
+  sk.addEventListener('load', ()=>{ while(kolejkaLicznika.length) zlicz(...kolejkaLicznika.shift()); });
+  document.head.appendChild(sk);
+}
+
+function zlicz(sciezka, tytul){
+  if(!LICZNIK.kod) return;
+  const gc = window.goatcounter;
+  if(!gc || typeof gc.count !== 'function'){ kolejkaLicznika.push([sciezka, tytul]); return; }
+  try{ gc.count({ path:sciezka, title:tytul || sciezka, event:true }); }catch(e){ /* licznik nie może zatrzymać gry */ }
+}
+
+/* ============================================================
+   ZDJĘCIA MIEJSC — kadr 3:2, przełączanie, powiększenie
+   ============================================================ */
+function zdjeciaMiejsca(m){
+  const d = DANE_TERENOWE[m.id];
+  return d && Array.isArray(d.zdjecia) ? d.zdjecia : [];
+}
+
+/** Ilustracja karty miejsca: zdjęcie, a gdy go brak — tło areny z uczciwym podpisem. */
+function mediaMiejsca(m){
+  const z = zdjeciaMiejsca(m);
+  if(z.length) return blokObraz(z[0].src, `${z[0].podpis}.`, `${z[0].podpis} · ${z[0].autor}`);
+  return blokObraz(`media/tlo-${m.id}.webp`, `Ilustracja: ${m.nazwa}.`, 'Ilustracja wygenerowana z pomocą AI · fotografia do uzupełnienia');
+}
+
+function fotoAreny(m, nr=0){
+  const z = zdjeciaMiejsca(m), d = DANE_TERENOWE[m.id] || {};
+  if(!z.length){
+    return `<figure class="foto foto--brak"><div class="foto__brak">
+        <span class="foto__brak-znak" aria-hidden="true">◇</span><span>${txt(d.brakZdjecia || 'Fotografia do uzupełnienia')}</span>
+      </div></figure>`;
+  }
+  const i = nr % z.length, f = z[i];
+  return `<figure class="foto" data-foto-nr="${i}">
+      <button class="foto__ramka" type="button" data-foto-powieksz aria-label="Powiększ zdjęcie: ${txt(f.podpis)}">
+        <img src="${txt(f.src)}" alt="${txt(f.podpis)}" loading="lazy" style="object-position:${txt(f.kadr || '50% 50%')}">
+        <span class="foto__lupa" aria-hidden="true">⤢</span>
+      </button>
+      <figcaption><span>${txt(f.podpis)} · ${txt(f.autor)}</span>${z.length > 1
+        ? `<button class="foto__nast" type="button" data-foto-nast aria-label="Następne zdjęcie, ${i + 1} z ${z.length}">${i + 1}/${z.length} ›</button>` : ''}</figcaption>
+    </figure>`;
+}
+
+function pokazPowiekszenie(src, podpis){
+  const p = $('#powiekszenie');
+  const img = $('#powiekszenie-img');
+  img.src = src;
+  img.alt = podpis;
+  $('#powiekszenie-podpis').textContent = podpis;
+  p.classList.remove('is-hidden');
+  $('[data-powiekszenie-zamknij]', p).focus();
+}
+
+/** Zwraca true, jeśli było co zamknąć — Escape zamyka najpierw powiększenie, potem kartę. */
+function zamknijPowiekszenie(){
+  const p = $('#powiekszenie');
+  if(!p || p.classList.contains('is-hidden')) return false;
+  p.classList.add('is-hidden');
+  const b = $('.arena [data-foto-powieksz]');
+  if(b) b.focus({preventScroll:true});
+  return true;
+}
+
+/* ============================================================
+   INFORMACJE PRAKTYCZNE — dojazd do miejsca i trasy traktów
+   ============================================================ */
+function wspPrzystanku(id){
+  const d = DANE_TERENOWE[id];
+  return d ? (d.nawigacja || d.wsp) : null;
+}
+
+function praktycznieMiejsca(m){
+  const d = DANE_TERENOWE[m.id];
+  if(!d) return '';
+  const c = wspPrzystanku(m.id);
+  const url = `https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}`;
+  return `<p class="praktycznie">
+      <a class="btn btn--maly" href="${url}" target="_blank" rel="noopener" data-licznik="dojazd/${txt(m.id)}">Dojazd — Mapy Google <span aria-hidden="true">↗</span><span class="sr-only"> (nowa karta)</span></a>
+      ${d.dawna ? `<span class="praktycznie__dawna">Dawna nazwa: ${txt(d.dawna)}</span>` : ''}
+    </p>`;
+}
+
+/** Link do Map Google z całą trasą traktu (start, przystanki pośrednie, meta). */
+function linkMapTraktu(t){
+  const pkt = t.przystanki.map(wspPrzystanku).filter(Boolean).map(c=> `${c[0].toFixed(4)},${c[1].toFixed(4)}`);
+  const posrednie = pkt.slice(1, -1).join('|');
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + pkt[0]
+    + '&destination=' + pkt[pkt.length - 1]
+    + (posrednie ? '&waypoints=' + encodeURIComponent(posrednie) : '')
+    + '&travelmode=driving';
+}
+
+function odmiana(n, jeden, kilka, wiele){
+  if(n === 1) return jeden;
+  const r10 = n % 10, r100 = n % 100;
+  return (r10 >= 2 && r10 <= 4 && (r100 < 12 || r100 > 14)) ? kilka : wiele;
+}
+
+function metkaTraktu(t){
+  const p = t.praktycznie || {};
+  const n = t.przystanki.length;
+  return `${n} ${odmiana(n, 'przystanek', 'przystanki', 'przystanków')} · ${p.km} · samochodem ${p.auto}`;
+}
+
+/* ============================================================
+   HISTORIA TRAKTU — opowieść, przystanki, praktyczne wskazówki
+   ============================================================ */
+/** Zdjęcie, które otwiera historię traktu: [id miejsca, numer zdjęcia]. */
+const ZDJECIE_TRAKTU = { wedrowca:['zgnilocha',0], kapitula:['klewki',1], dzwony:['purda',0], wody:['patrycki-mlyn',0], biskupi:['baldy',0] };
+
+function mediaTraktu(t){
+  const [mid, nr] = ZDJECIE_TRAKTU[t.id] || [t.przystanki[0], 0];
+  const z = zdjeciaMiejsca({ id:mid })[nr];
+  return z ? blokObraz(z.src, `${z.podpis}.`, `${z.podpis} · ${z.autor}`) : '';
+}
+
+function otworzOpowiescTraktu(id){
+  const t = TRASY_WG_ID.get(id);
+  if(!t) return;
+  zlicz('trakt-opowiesc/' + t.id, 'Historia traktu: ' + t.nazwa);
+  const p = t.praktycznie || {};
+  const media = mediaTraktu(t);
+  const przystanki = t.przystanki.map((pid, i)=>{
+    const m = MIEJSCA_WG_ID.get(pid);
+    if(!m) return '';
+    const ok = stan.zaliczone.has(pid);
+    return `<li><button type="button" class="przystanek${ok ? ' odkryty' : ''}" data-opowiesc-przystanek="${pid}">
+        <span class="przystanek__nr" aria-hidden="true">${ok ? '✓' : i + 1}</span>
+        <span><span class="przystanek__nazwa">${txt(m.nazwa)}</span>${t.notatki[pid] ? `<span class="przystanek__notka">${txt(t.notatki[pid])}</span>` : ''}</span>
+      </button></li>`;
+  }).join('');
+  const html = `
+    <p class="modal__nadtytul">Trakt</p>
+    <h2 class="modal__tytul" id="modal-tytul">${txt(t.nazwa)}</h2>
+    <p class="cytat">„${txt(t.cytat)}”</p>
+    ${t.opowiesc.map(a=> `<p class="tresc-tekst">${txt(a)}</p>`).join('')}
+    <h3 class="sekcja-tytul">Przystanki</h3>
+    <ol class="przystanki przystanki--karta" aria-label="Przystanki: ${txt(t.nazwa)}">${przystanki}</ol>
+    <h3 class="sekcja-tytul">Praktycznie</h3>
+    <div class="blok praktyczny">
+      <p><strong>Długość:</strong> ${txt(p.km)} drogami (orientacyjnie) · <strong>samochodem:</strong> ${txt(p.auto)} · <strong>rowerem:</strong> ${txt(p.rower)}${p.pieszo ? ` · <strong>pieszo:</strong> ${txt(p.pieszo)}` : ''}</p>
+      <ul class="lista-cech">${t.oficjalne.map(o=> `<li>${txt(o)}</li>`).join('')}</ul>
+    </div>
+    <p class="zrodla"><strong>Źródła:</strong> ${t.zrodla.map(txt).join(' · ')}</p>
+    <div class="modal__stopka">
+      <a class="btn" href="${linkMapTraktu(t)}" target="_blank" rel="noopener" data-licznik="mapy-google/${t.id}">Mapy Google <span aria-hidden="true">↗</span><span class="sr-only"> (nowa karta)</span></a>
+      <a class="btn" href="media/gpx/${t.id}.gpx" download data-licznik="gpx/${t.id}">Plik GPX <span aria-hidden="true">↓</span></a>
+      <button class="btn btn--primary" type="button" data-pokaz-trakt="${t.id}">Pokaż na mapie</button>
+    </div>`;
+  otworzModal(media, html);
+  modalTresc.onclick = e=>{
+    const b = e.target.closest('button');
+    if(!b) return;
+    if(b.dataset.opowiescPrzystanek){
+      const m = MIEJSCA_WG_ID.get(b.dataset.opowiescPrzystanek);
+      if(m){ ustawTrase(t.id); otworzKarte(m); }
+    }
+    if(b.dataset.pokazTrakt){ ustawTrase(b.dataset.pokazTrakt); zamknijModal(); }
+  };
+}
+
+/* ============================================================
+   GMINA PURDA W LICZBACH — kafle, wykresy, oś czasu (dane z LICZBY)
+   ============================================================ */
+function sciezkaSlupka(x, y, w, h, r){
+  r = Math.min(r, w / 2, h);
+  return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
+}
+
+function liczbaPl(v){ return v.toLocaleString('pl-PL'); }
+
+function wykresSlupkowy(d){
+  const W = 360, H = 196, gora = 26, dol = 32, bok = 8;
+  const maks = Math.max(...d.dane.map(x=> x.v));
+  const wys = v=> (H - gora - dol) * v / (maks * 1.08);
+  const kolumna = (W - 2 * bok) / d.dane.length;
+  const szer = Math.min(54, kolumna * 0.42);
+  const slupki = d.dane.map((x, i)=>{
+    const h = wys(x.v), cx = bok + kolumna * (i + 0.5), y = H - dol - h;
+    const opis = `${x.r}: ${liczbaPl(x.v)} ${d.jednostka}`;
+    return `<g class="slupek" tabindex="0" role="listitem" aria-label="${txt(opis)} (źródło: ${txt(x.z)})" data-tip="${txt(opis)}" data-tip-zrodlo="${txt('Źródło: ' + x.z)}">
+        <rect x="${(cx - kolumna / 2).toFixed(1)}" y="${gora}" width="${kolumna.toFixed(1)}" height="${H - gora - dol}" fill="transparent"></rect>
+        <path class="slupek__znak" d="${sciezkaSlupka(cx - szer / 2, y, szer, h, 4)}"></path>
+        <text class="slupek__wartosc" x="${cx.toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle">${liczbaPl(x.v)}</text>
+        <text class="slupek__etykieta" x="${cx.toFixed(1)}" y="${H - dol + 19}" text-anchor="middle">${txt(x.r)}</text>
+      </g>`;
+  }).join('');
+  return `<figure class="wykres">
+      <figcaption class="sekcja-tytul">${txt(d.tytul)}</figcaption>
+      <svg viewBox="0 0 ${W} ${H}" role="list" aria-label="${txt(d.tytul)}">
+        <line class="wykres__os" x1="${bok}" x2="${W - bok}" y1="${H - dol}" y2="${H - dol}"></line>${slupki}
+      </svg>
+      <details class="wykres__tabela"><summary>Dane w tabeli</summary>
+        <table><thead><tr><th>Rok</th><th>Liczba (${txt(d.jednostka)})</th><th>Źródło</th></tr></thead>
+        <tbody>${d.dane.map(x=> `<tr><td>${txt(x.r)}</td><td>${liczbaPl(x.v)}</td><td>${txt(x.z)}</td></tr>`).join('')}</tbody></table>
+      </details>
+    </figure>`;
+}
+
+function podepnijWykresy(){
+  let dymek = $('#dymek');
+  if(!dymek){
+    dymek = document.createElement('div');
+    dymek.id = 'dymek';
+    dymek.className = 'dymek is-hidden';
+    document.body.appendChild(dymek);
+  }
+  const pokaz = (g, x, y)=>{
+    dymek.innerHTML = `<strong>${txt(g.dataset.tip)}</strong><br><span>${txt(g.dataset.tipZrodlo)}</span>`;
+    dymek.classList.remove('is-hidden');
+    const r = dymek.getBoundingClientRect();
+    dymek.style.left = Math.min(window.innerWidth - r.width - 8, Math.max(8, x - r.width / 2)) + 'px';
+    dymek.style.top = Math.max(8, y - r.height - 14) + 'px';
+  };
+  const ukryj = ()=> dymek.classList.add('is-hidden');
+  $$('.slupek', modalTresc).forEach(g=>{
+    g.addEventListener('pointerenter', e=> pokaz(g, e.clientX, e.clientY));
+    g.addEventListener('pointermove', e=> pokaz(g, e.clientX, e.clientY));
+    g.addEventListener('pointerleave', ukryj);
+    g.addEventListener('focus', ()=>{ const r = g.getBoundingClientRect(); pokaz(g, r.left + r.width / 2, r.top + 20); });
+    g.addEventListener('blur', ukryj);
+  });
+  const panel = $('.modal__tresc');
+  if(panel) panel.addEventListener('scroll', ukryj, {passive:true});
+}
+
+/** Liczby całkowite odliczają się od zera — reszta (np. „ok. 9”) stoi od razu. */
+function animujKafle(){
+  if(mqMniejRuchu.matches) return;
+  $$('[data-do]', modalTresc).forEach(el=>{
+    const cel = Number(el.dataset.do);
+    if(!Number.isInteger(cel) || String(cel) !== el.textContent.trim()) return;
+    const t0 = performance.now(), czas = 900;
+    const krok = teraz=>{
+      const p = Math.min(1, (teraz - t0) / czas);
+      el.textContent = liczbaPl(Math.round(cel * (1 - Math.pow(1 - p, 3))));
+      if(p < 1 && el.isConnected) requestAnimationFrame(krok);
+    };
+    requestAnimationFrame(krok);
+  });
+}
+
+function otworzLiczby(){
+  zlicz('gmina-w-liczbach', 'Gmina Purda w liczbach');
+  const L = LICZBY;
+  const kafle = L.kafelki.map(k=> `<div class="kafel">
+      <p class="kafel__liczba"><span data-do="${k.w}">${txt(k.f)}</span>${k.j ? ` <small>${txt(k.j)}</small>` : ''}</p>
+      <p class="kafel__opis">${txt(k.o)}</p>
+      <p class="kafel__zrodlo">${txt(k.z)}</p>
+    </div>`).join('');
+  const html = `<div class="liczby">
+    <p class="modal__nadtytul">Dane gminy i GUS</p>
+    <h2 class="modal__tytul" id="modal-tytul">Gmina Purda w liczbach</h2>
+    <div class="kafle">${kafle}</div>
+    <div class="wykresy">
+      <div>${wykresSlupkowy(L.ludnosc)}<p class="wykres__komentarz">${txt(L.ludnosc.komentarz)}</p></div>
+      <div>${wykresSlupkowy(L.purda)}</div>
+    </div>
+    <h3 class="sekcja-tytul">Lokacje wsi — oś czasu</h3>
+    <ol class="os-czasu">${L.os.map(e=> `<li><span class="os-czasu__rok">${txt(e.r)}</span><span class="os-czasu__kropka" aria-hidden="true"></span><span><strong>${txt(e.w)}</strong> — ${txt(e.o)}</span></li>`).join('')}</ol>
+    <p class="zrodla"><strong>Źródła:</strong> ${L.zrodla.map(txt).join(' · ')}</p>
+    <div class="modal__stopka"><button class="btn" type="button" data-zamknij>Wróć na mapę</button></div>
+  </div>`;
+  otworzModal('', html);
+  animujKafle();
+  podepnijWykresy();
+}
+
+/* ============================================================
+   TEREN — kody QR z tabliczek, odznaki i krótkie komunikaty
+   ============================================================ */
+const XP_ZA_TEREN = 50;
+
+/** Po której stronie pinu stoi nazwa (domyślnie pod spodem). */
+const ETYKIETY_PINOW = { 'klebark-wielki':'gora', klewki:'prawo', 'patrycki-mlyn':'lewo', 'smutna-gora':'dol-lewo', 'nowa-wies':'prawo', butryny:'lewo' };
+
+function komunikat(tekst){
+  let k = $('#komunikat');
+  if(!k){
+    k = document.createElement('div');
+    k.id = 'komunikat';
+    k.className = 'komunikat';
+    k.setAttribute('role', 'status');
+    document.body.appendChild(k);
+  }
+  k.textContent = tekst;
+  k.classList.remove('widoczny');
+  void k.offsetWidth;
+  k.classList.add('widoczny');
+  clearTimeout(k._zegar);
+  k._zegar = setTimeout(()=> k.classList.remove('widoczny'), 5600);
+}
+
+function odznakaTerenowa(m){
+  if(stan.naMiejscu.has(m.id)){
+    komunikat(`Jesteś na miejscu: ${m.nazwa}. Ta odznaka terenowa jest już w Twojej kolekcji.`);
+    return;
+  }
+  stan.naMiejscu.add(m.id);
+  stan.xp += XP_ZA_TEREN;
+  zapisz();
+  odswiezHud();
+  rysujTrakty();
+  komunikat(`Jesteś na miejscu: ${m.nazwa}. Odznaka terenowa +${XP_ZA_TEREN} XP (${stan.naMiejscu.size}/${SUMA}).`);
+}
+
+/** Wejście z kodu QR albo linku: bez filmu, od razu mapa i wskazany cel.
+    Działa też, gdy strona jest już otwarta i zmienia się tylko końcówka adresu (#…). */
+function wejdzZAdresu(cel){
+  if(!graTrwa){
+    const v = $('#intro-video');
+    if(v){ v.pause(); v.removeAttribute('src'); v.load(); }
+    $('#intro').classList.add('is-hidden');
+    startGry();
+    muzykaPoPierwszymGescie();
+  }
+  obsluzAdres(cel);
+}
+
+/** Obsługiwane adresy: #qr=purda (tabliczka), #miejsce=purda, #trakt=biskupi, #liczby. */
+function odczytajAdres(){
+  const q = new URLSearchParams(location.search);
+  const h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  const z = k=> q.get(k) || h.get(k);
+  if(z('qr') && MIEJSCA.some(m=> m.id === z('qr'))) return { rodzaj:'qr', id:z('qr') };
+  if(z('miejsce') && MIEJSCA.some(m=> m.id === z('miejsce'))) return { rodzaj:'miejsce', id:z('miejsce') };
+  if(z('trakt') && TRASY_WG_ID.has(z('trakt'))) return { rodzaj:'trakt', id:z('trakt') };
+  if(q.has('liczby') || h.has('liczby')) return { rodzaj:'liczby' };
+  return null;
+}
+
+function obsluzAdres(cel){
+  if(cel.rodzaj === 'liczby') otworzLiczby();
+  else if(cel.rodzaj === 'trakt'){ ustawTrase(cel.id); otworzOpowiescTraktu(cel.id); }
+  else {
+    const m = MIEJSCA_WG_ID.get(cel.id);
+    if(cel.rodzaj === 'qr'){ zlicz('qr/' + m.id, 'Kod QR: ' + m.nazwa); odznakaTerenowa(m); }
+    otworzKarte(m);
+  }
+  // czyścimy adres, żeby odświeżenie strony nie przyznawało odznaki drugi raz
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+}
+
+/* ============================================================
    NARZĘDZIA
    ============================================================ */
 const $  = (sel, root=document) => root.querySelector(sel);
@@ -1494,9 +2959,9 @@ function gwiazdki(n, max=5){
 }
 
 /* ============================================================
-   ŚCIEŻKA DŹWIĘKOWA — wyłącznie intro. Mapa jest cicha: słychać na niej
-   tylko krótkie efekty quizu i film odsłuchany z karty miejsca.
-   Jeden przełącznik (`stan.dzwiek`) rządzi efektami i filmem intro.
+   ŚCIEŻKA DŹWIĘKOWA — film intro, a na mapie muzyka w pętli (sekcja MUZYKA MAPY).
+   Przełącznik `stan.dzwiek` rządzi wszystkim: efektami, filmem intro i muzyką.
+   `stan.muzyka` wycisza samą muzykę, efekty zostają.
    ============================================================ */
 
 /* Ścisza element w tym samym tempie, w jakim gaśnie obraz. Bez tego dźwięk
@@ -1518,7 +2983,8 @@ function wyciszStopniowo(el, ms){
 function ustawDzwiek(wl){
   stan.dzwiek = wl;
   zapisz();
-  if(wl) ctx();
+  if(wl){ ctx(); if(graTrwa) grajMuzyke(2); }
+  else zatrzymajMuzyke(0.6);
   odswiezPrzyciskiDzwieku();
 }
 
@@ -1530,6 +2996,21 @@ function odswiezPrzyciskiDzwieku(){
     hud.setAttribute('aria-pressed', String(wl));
     hud.setAttribute('aria-label', wl ? 'Wycisz dźwięki gry' : 'Włącz dźwięki gry');
     hud.innerHTML = `<span aria-hidden="true">${wl ? '🔊' : '🔇'}</span>`;
+  }
+  const arena = $('[data-arena-dzwiek]');
+  if(arena){
+    arena.setAttribute('aria-pressed', String(wl));
+    arena.setAttribute('aria-label', wl ? 'Wycisz dźwięki gry' : 'Włącz dźwięki gry');
+    arena.innerHTML = `<span aria-hidden="true">${wl ? '🔊' : '🔇'}</span>`;
+  }
+
+  const muz = $('#btn-muzyka');
+  if(muz){
+    const gra = wl && stan.muzyka;
+    muz.setAttribute('aria-pressed', String(gra));
+    muz.setAttribute('aria-label', gra ? 'Wycisz muzykę' : 'Włącz muzykę');
+    muz.classList.toggle('wyl', !gra);
+    muz.disabled = !wl;
   }
 
   const intro = $('#intro-dzwiek');
@@ -1546,11 +3027,23 @@ function odswiezPrzyciskiDzwieku(){
    HUD
    ============================================================ */
 function odswiezHud(){
-  const maks = SUMA * XP_ZA_PIN * 2;   // teoretyczne maksimum z serią
+  // Prawdziwe maksimum: pierwsza dobra odpowiedź ×1, każda kolejna w serii ×2,
+  // do tego automatyczne wpisy stworów, trafne wybory w opowieściach i trakty.
+  const bestie = MIEJSCA.filter(m=> m.lore.typ === 'bestia').length;
+  const opowiesci = MIEJSCA.filter(m=> m.lore.typ === 'miejsce').length;
+  const maks = XP_ZA_PIN + (SUMA - 1) * XP_ZA_PIN * 2
+             + bestie * XP_ZA_PIN + opowiesci * XP_ZA_PIN
+             + TRASY.reduce((s,t)=> s + (t.bonus || 0), 0);
   const proc = Math.min(100, Math.round(stan.xp / maks * 100));
   $('#xp-liczba').textContent = stan.xp;
   $('#xp-wypelnienie').style.width = proc + '%';
   $('#xp-tor').setAttribute('aria-valuenow', String(proc));
+  const arenaXp = $('[data-arena-xp]');
+  if(arenaXp) arenaXp.textContent = stan.xp;
+  const arenaSeria = $('[data-arena-seria]');
+  if(arenaSeria) arenaSeria.textContent = stan.seria >= 2 ? `SERIA ${stan.seria} · ×2 XP` : '';
+  const poznaneBestie = MIEJSCA.filter(m=> m.lore.typ === 'bestia' && stan.poznane.has(m.id));
+  $('#btn-notatnik').textContent = `Notatnik łowcy (${poznaneBestie.length}/${bestie})`;
 
   const combo = $('#combo');
   if(stan.seria >= 2){
@@ -1564,9 +3057,10 @@ function odswiezHud(){
 function odswiezPiny(){
   $$('.pin').forEach(p=>{
     const id = p.dataset.id;
-    const gotowe = stan.tryb === 'wedrowka' ? stan.zaliczone.has(id) : stan.poznane.has(id);
+    const gotowe = stan.zaliczone.has(id);
     p.classList.toggle('zaliczony', gotowe);
   });
+  rysujTrakty();
 }
 
 /* ============================================================
@@ -1581,24 +3075,126 @@ function zbudujMape(){
     b.type = 'button';
     b.className = 'pin';
     b.dataset.id = m.id;
+    b.dataset.etykieta = ETYKIETY_PINOW[m.id] || 'dol';
     b.style.left = m.x + '%';
     b.style.top  = m.y + '%';
-    b.setAttribute('aria-label', `${m.nazwa} — otwórz kartę miejsca`);
+    b.setAttribute('aria-label', `${m.nazwa} — wejdź na arenę`);
     b.innerHTML =
-      `<span class="pin__znak"><span class="pin__puls" aria-hidden="true"></span>${i+1}</span>` +
+      `<span class="pin__znak"><span class="pin__puls" aria-hidden="true"></span><span class="pin__nr">${i+1}</span></span>` +
       `<span class="pin__etykieta">${txt(m.nazwa)}</span>`;
     b.addEventListener('click', ()=> otworzKarte(m));
     warstwa.appendChild(b);
   });
 
-  // trasa łącząca miejscowości w kolejności wędrówki
-  const wg = new Map(MIEJSCA.map(m=>[m.id, m]));
-  const punkty = TRASA.map(id=>wg.get(id)).filter(Boolean)
-                      .map(m=>`${m.x},${m.y}`).join(' ');
-  $('#trasa-linia').setAttribute('points', punkty);
-
+  rysujTrase();
   odswiezPiny();
   dopasujMape();
+}
+
+/* ============================================================
+   TRAKTY — linia na mapie, numery pinów, panel z przystankami
+   ============================================================ */
+function aktywnaTrasa(){ return TRASY_WG_ID.get(stan.trasa) || TRASY[0]; }
+const MIEJSCA_WG_ID = new Map(MIEJSCA.map(m=>[m.id, m]));
+
+function rysujTrase(){
+  const t = aktywnaTrasa();
+  const punkty = t.przystanki.map(id=>MIEJSCA_WG_ID.get(id)).filter(Boolean)
+                  .map(m=>`${m.x},${m.y}`).join(' ');
+  $('#trasa-linia').setAttribute('points', punkty);
+  $('#trasa-poswiata').setAttribute('points', punkty);
+
+  const svg = $('.mapa__trasa');
+  svg.classList.toggle('tematyczna', t.id !== TRASY[0].id);
+  svg.classList.remove('rysuj');
+  void svg.getBoundingClientRect();     // restart animacji pojawienia się
+  svg.classList.add('rysuj');
+
+  $$('.pin').forEach(p=>{
+    const nr = t.przystanki.indexOf(p.dataset.id);
+    p.classList.toggle('poza-trasa', nr < 0);
+    const el = p.querySelector('.pin__nr');
+    if(el) el.textContent = nr >= 0 ? String(nr + 1) : '·';
+  });
+  const leg = $('#legenda-trasa');
+  if(leg) leg.textContent = t.nazwa;
+}
+
+function postepTrasy(t){
+  return t.przystanki.filter(id=> stan.zaliczone.has(id)).length;
+}
+
+function rysujTrakty(){
+  const lista = $('#trakty-lista');
+  const karta = $('#trakty-karta');
+  if(!lista || !karta) return;
+  const akt = aktywnaTrasa();
+
+  lista.innerHTML = TRASY.map(t=>{
+    const zrob = postepTrasy(t), wsz = t.przystanki.length;
+    const czyAkt = t.id === akt.id;
+    return `<button type="button" class="trakt${zrob === wsz ? ' ukonczony' : ''}"
+              data-trasa="${t.id}" aria-pressed="${czyAkt}">
+        <span class="trakt__znak" aria-hidden="true">${txt(t.znak)}</span>
+        <span><span class="trakt__nazwa">${txt(t.nazwa)}</span><span class="trakt__temat">${txt(t.temat)}</span></span>
+        <span class="trakt__licznik" aria-label="odkryte ${zrob} z ${wsz}">${zrob}/${wsz}</span>
+      </button>`;
+  }).join('');
+
+  const przystanki = akt.przystanki.map((id, i)=>{
+    const m = MIEJSCA_WG_ID.get(id);
+    if(!m) return '';
+    const ok = stan.zaliczone.has(id);
+    const teren = stan.naMiejscu.has(id);
+    const notka = akt.notatki && akt.notatki[id];
+    return `<li><button type="button" class="przystanek${ok ? ' odkryty' : ''}" data-przystanek="${id}">
+        <span class="przystanek__nr" aria-hidden="true">${ok ? '✓' : i + 1}</span>
+        <span><span class="przystanek__nazwa">${txt(m.nazwa)}${teren ? '<span class="przystanek__teren" aria-hidden="true">◉</span>' : ''}</span>${notka ? `<span class="przystanek__notka">${txt(notka)}</span>` : ''}</span>
+        <span class="sr-only">${ok ? '— odkryte' : '— do odkrycia'}${teren ? ', odwiedzone na miejscu' : ''}</span>
+      </button></li>`;
+  }).join('');
+
+  let nagroda = '';
+  if(akt.bonus){
+    nagroda = stan.ukonczoneTrasy.has(akt.id)
+      ? `<p class="trakty__nagroda zdobyta">✦ Szlak ukończony · +${akt.bonus} XP</p>`
+      : `<p class="trakty__nagroda">Odkryj wszystkie przystanki: +${akt.bonus} XP</p>`;
+  }
+  karta.innerHTML = `<p class="trakty__cytat">„${txt(akt.cytat)}”</p>
+    <p class="trakty__metka">${txt(metkaTraktu(akt))}</p>
+    <div class="trakty__akcje">
+      <button class="btn btn--maly btn--zloty" type="button" data-trakt-opowiesc="${akt.id}">Historia traktu</button>
+      <a class="btn btn--maly" href="${linkMapTraktu(akt)}" target="_blank" rel="noopener" data-licznik="mapy-google/${akt.id}">Mapy Google <span aria-hidden="true">↗</span><span class="sr-only"> (nowa karta)</span></a>
+      <a class="btn btn--maly" href="media/gpx/${akt.id}.gpx" download data-licznik="gpx/${akt.id}">GPX <span aria-hidden="true">↓</span><span class="sr-only"> — plik trasy do nawigacji</span></a>
+    </div>
+    <ol class="przystanki" aria-label="Przystanki: ${txt(akt.nazwa)}">${przystanki}</ol>${nagroda}`;
+}
+
+function ustawTrase(id){
+  if(!TRASY_WG_ID.has(id)) return;
+  const zmiana = stan.trasa !== id;
+  stan.trasa = id;
+  zapisz();
+  if(zmiana) rysujTrase();
+  rysujTrakty();
+  // przerysowanie listy gubi fokus — oddajemy go temu samemu przyciskowi
+  const b = $(`#trakty-lista [data-trasa="${id}"]`);
+  if(b) b.focus();
+  if(zmiana) dzwiekOtwarcie();
+}
+
+/** Wypłaca bonusy za trakty, których wszystkie przystanki są już odkryte. */
+function sprawdzTrasy(){
+  const nowe = [];
+  TRASY.forEach(t=>{
+    if(!t.bonus || stan.ukonczoneTrasy.has(t.id)) return;
+    if(postepTrasy(t) === t.przystanki.length){
+      stan.ukonczoneTrasy.add(t.id);
+      stan.xp += t.bonus;
+      nowe.push(t);
+    }
+  });
+  return nowe;
 }
 
 /* Największy kwadrat, jaki mieści się w wolnym miejscu obok panelu postaci.
@@ -1650,41 +3246,57 @@ const modalMedia = $('#modal-media');
 const modalTresc = $('#modal-tresc');
 let ostatniFokus = null;
 
-function otworzModal(mediaHtml, trescHtml){
-  // Karta bywa przerysowywana przy otwartym oknie (np. po „zapisz w glosariuszu").
+function otworzModal(mediaHtml, trescHtml, arena=false){
+  posprzatajArene();
+  modal.classList.toggle('modal--arena', arena);
+  // Karta bywa przerysowywana przy otwartym oknie (np. po wybraniu wpisu z notatnika).
   // Punkt powrotu fokusa zapamiętujemy tylko przy pierwszym otwarciu — inaczej
   // zapisalibyśmy przycisk, który za chwilę zniknie, i fokus nie wróciłby na pin.
   const bylZamkniety = modal.classList.contains('is-hidden');
   if(bylZamkniety) ostatniFokus = document.activeElement;
-  modalMedia.innerHTML = mediaHtml;
-  // karty bez grafiki (finisz) mają w układzie poziomym jedną kolumnę zamiast dwóch
-  $('#modal-panel').classList.toggle('bez-media', !mediaHtml);
+  ustawMediaKarty(mediaHtml);
   modalTresc.innerHTML = trescHtml;
   modal.classList.remove('is-hidden');
   document.body.style.overflow = 'hidden';
+  $('#gra').inert = true;
+  // Fokus na kontenerze zapobiega przewinięciu długiej karty do przycisków.
+  const panel = $('#modal-panel');
+  panel.focus({preventScroll:true});
+  // Ukryta kolumna nie ma wymiarów, więc zerujemy przewijanie dopiero po pokazaniu.
+  modalTresc.scrollTop = 0;
+  panel.scrollTop = 0;
+  if(bylZamkniety && !arena) dzwiekOtwarcie();
+}
+
+function ustawMediaKarty(mediaHtml){
+  const poprzedni = modalMedia.querySelector('video');
+  if(poprzedni){ poprzedni.pause(); poprzedni.removeAttribute('src'); poprzedni.load(); przyciszMuzyke(false); }
+  modalMedia.innerHTML = mediaHtml;
+  // karty bez grafiki (finisz) mają w układzie poziomym jedną kolumnę zamiast dwóch
+  $('#modal-panel').classList.toggle('bez-media', !mediaHtml);
   const v = modalMedia.querySelector('video');
   if(v){
     // autoodtwarzanie WYŁĄCZNIE bez dźwięku — nigdy z dźwiękiem
     v.muted = true;
-    const p = v.play();
-    if(p && p.catch) p.catch(()=>{ /* przeglądarka wstrzymała — zostaje poster */ });
+    if(!mqMniejRuchu.matches){
+      const p = v.play();
+      if(p && p.catch) p.catch(()=>{ /* przeglądarka wstrzymała — zostaje poster */ });
+    }
   }
-  // Fokus na kontener okna, nie na pierwszy przycisk treści:
-  // przy długich kartach (bestiariusz) fokus na przycisku przewijał panel
-  // na sam dół i użytkownik nie widział ani tytułu, ani filmu.
-  const panel = $('#modal-panel');
-  panel.scrollTop = 0;
-  panel.focus();
-  if(bylZamkniety) dzwiekOtwarcie();
 }
 
 function zamknijModal(){
+  posprzatajArene();
+  przyciszMuzyke(false);
+  const dymek = $('#dymek'); if(dymek) dymek.classList.add('is-hidden');
   const v = modalMedia.querySelector('video');
   if(v){ v.pause(); v.removeAttribute('src'); v.load(); }
   modal.classList.add('is-hidden');
+  modal.classList.remove('modal--arena');
   modalMedia.innerHTML = '';
   modalTresc.innerHTML = '';
   document.body.style.overflow = '';
+  $('#gra').inert = false;
   if(ostatniFokus && ostatniFokus.isConnected) ostatniFokus.focus();
   ostatniFokus = null;
 }
@@ -1704,21 +3316,212 @@ function blokWideo(zrodlo, poster, opis, idOpisu){
     </div>`;
 }
 
+/* Zdjęcie na rozmytej kopii samego siebie — poziome kadry nie zostawiają pustych pasów. */
 function blokObraz(zrodlo, alt, podpis){
   return `
-    <div class="media">
-      <img src="${txt(zrodlo)}" alt="${txt(alt)}" loading="lazy">
+    <div class="media media--foto">
+      <img class="media__tlo" src="${txt(zrodlo)}" alt="" aria-hidden="true">
+      <img class="media__obraz" src="${txt(zrodlo)}" alt="${txt(alt)}" loading="lazy">
       ${podpis ? `<p class="media__podpis">${txt(podpis)}</p>` : ''}
     </div>`;
 }
 
 /* ============================================================
-   KARTA MIEJSCA — tryb WĘDRÓWKA (quiz, dane z A/B)
+   ARENA — wyłącznie prezentacja; nagrody nadal przyznaje obsługa quizu
    ============================================================ */
-function kartaWedrowka(m){
-  const juz = stan.zaliczone.has(m.id);
+function krajobrazAreny(m){
+  // Gradient pod obrazem pozostaje widoczny także bez pliku ilustracji.
+  return `<div class="arena__krajobraz" aria-hidden="true"><img class="arena__tlo" src="${txt('media/tlo-'+m.id+'.webp')}" alt="" decoding="sync" fetchpriority="high"></div>
+    <div class="arena__mgla" aria-hidden="true"></div>
+    ${[[18,47],[79,54],[34,64],[65,41],[13,70],[87,73],[48,33],[60,79],[22,34],[71,65],[43,74],[89,39]].map(([x,y],i)=>`<i class="arena__swietlik" aria-hidden="true" style="--x:${x}%;--y:${y}%;--delay:-${i*.7}s"></i>`).join('')}`;
+}
 
-  const media = blokObraz(m.foto, `${m.podpis}.`, `${m.podpis} · ${m.autor}`);
+const BOKI_GAJU = '<div class="arena__boki" aria-hidden="true"></div>';
+
+const mqMniejRuchu = window.matchMedia('(prefers-reduced-motion: reduce)');
+let timerAreny = null;
+let iskraAreny = null;
+
+function posprzatajArene(){
+  if(timerAreny) clearTimeout(timerAreny);
+  timerAreny = null;
+  if(iskraAreny){iskraAreny.cancel();iskraAreny=null;}
+  modalTresc.onclick=null;
+  $$('video',modalTresc).forEach(v=>{v.pause();v.removeAttribute('src');v.load();});
+}
+
+function pominWejscieAreny(){
+  if(timerAreny) clearTimeout(timerAreny);
+  timerAreny=null;
+  const arena=$('.arena');if(!arena) return;
+  arena.classList.remove('arena--wejscie');
+  const b=$('[data-arena-pomin]');
+  if(b){if(document.activeElement===b) $('#modal-panel').focus({preventScroll:true});b.classList.add('is-hidden');}
+}
+
+function zastosujRuchAreny(){
+  if(mqMniejRuchu.matches && iskraAreny) iskraAreny.cancel();
+  if(!$('.arena')){const film=modalMedia.querySelector('video');if(film && mqMniejRuchu.matches) film.pause();return;}
+  if(mqMniejRuchu.matches) pominWejscieAreny();
+  const video=$('#arena-video');if(!video) return;
+  const obraz=$('[data-arena-poster]');
+  const nieruchomy=mqMniejRuchu.matches || video.dataset.blad==='true';
+  video.classList.toggle('is-hidden',nieruchomy);obraz.classList.toggle('is-hidden',!nieruchomy);
+  if(nieruchomy){video.pause();return;}
+  if(!video.getAttribute('src')) video.src=video.dataset.zrodlo;
+  video.muted=true;
+  const p=video.play();if(p && p.catch) p.catch(()=>{if(video.isConnected){video.classList.add('is-hidden');obraz.classList.remove('is-hidden');}});
+}
+
+function polecXpAreny(){
+  if(mqMniejRuchu.matches) return;
+  const cel=$('[data-arena-xp]'),zrodlo=$('.arena__stwor:not(.is-hidden)');
+  if(!cel || !zrodlo || !Element.prototype.animate) return;
+  if(iskraAreny) iskraAreny.cancel();
+  const a=zrodlo.getBoundingClientRect(),b=cel.getBoundingClientRect();
+  const x=a.left+a.width/2,y=a.top+a.height/2,dx=b.left+b.width/2,dy=b.top+b.height/2;
+  const iskra=document.createElement('i');iskra.className='arena__iskra';iskra.setAttribute('aria-hidden','true');$('.arena').appendChild(iskra);
+  const lot=iskra.animate([
+    {transform:`translate(${x}px,${y}px) scale(1)`,opacity:1},
+    {transform:`translate(${(x+dx)/2}px,${Math.min(y,dy)-20}px) scale(.7)`,opacity:1,offset:.6},
+    {transform:`translate(${dx}px,${dy}px) scale(.1)`,opacity:0}
+  ],{duration:850,easing:'ease-in',fill:'forwards'});
+  iskraAreny=lot;lot.onfinish=lot.oncancel=()=>{iskra.remove();if(iskraAreny===lot) iskraAreny=null;};
+}
+
+function kartaStworaAreny(m){
+  const l=m.lore, znane=stan.poznane.has(m.id);
+  return `<h3 class="modal__tytul">${txt(l.nazwa)}</h3>
+    ${l.rodzaj ? `<p class="tresc-tekst" style="color:var(--gold-hi)">${txt(l.rodzaj)}</p>` : ''}
+    <p class="cytat">„${txt(l.cytat)}”</p><p class="tresc-tekst">${txt(l.opis)}</p>
+    ${znane ? `<div class="arena__runy" id="arena-runy">${runyAreny(m)}</div>
+      <div class="blok blok--ostrzezenie"><strong>Czym groźna:</strong> ${txt(l.groznaBo)}</div>
+      ${l.demonologia ? `<div class="blok"><strong>W wierzeniach słowiańskich:</strong> ${txt(l.demonologia)}</div>` : ''}
+      <p class="reakcja reakcja--ok">Wpis jest dostępny w Notatniku łowcy.</p>`
+      : '<p class="blok">Odpowiedz poprawnie na pytanie o miejsce, aby odsłonić statystyki, wrażliwości, odporności i demonologię.</p>'}`;
+}
+
+function otworzArene(m){
+  zlicz('miejsce/' + m.id, 'Miejsce: ' + m.nazwa);
+  const l=m.lore,bestia=l.typ==='bestia',zaliczone=stan.zaliczone.has(m.id),znane=stan.poznane.has(m.id);
+  const nastroje={utopiec:'woda',topielica:'woda',strzyga:'ksiezyc',wilkolak:'ksiezyc',leszy:'lesny',poludnica:'poludnie'};
+  const nastroj=bestia ? nastroje[l.szkic] || 'lesny' : 'zmierzch';
+  const wejscie=bestia && !znane && !zaliczone && !mqMniejRuchu.matches;
+  const opis=l.wideoOpis || l.obrazAlt || l.nazwa;
+  const stwor=l.wideo ? `<video id="arena-video" class="arena__stwor" data-zrodlo="${txt(l.wideo)}" poster="${txt(l.poster)}" muted loop playsinline preload="metadata" aria-describedby="arena-media-opis"></video><img class="arena__stwor is-hidden" data-arena-poster src="${txt(l.poster)}" alt="${txt(opis)}">` : `<img class="arena__stwor" src="${txt(l.obraz)}" alt="${txt(opis)}">`;
+  const trakty=TRASY.filter(t=>t.przystanki.includes(m.id));
+  const html=`<div class="arena arena--${nastroj}${bestia ? '' : ' arena--miejsce'}${wejscie ? ' arena--wejscie' : ''}" data-miejsce="${txt(m.id)}">
+    ${BOKI_GAJU}
+    <div class="arena__rama">
+      <header class="arena__hud">
+        <button class="arena__powrot" type="button" data-zamknij>Wróć na mapę</button>
+        <div class="arena__liczniki"><b data-arena-xp>${stan.xp}</b> XP<small class="arena__seria" data-arena-seria></small></div>
+        <button class="btn btn--icon" type="button" data-arena-dzwiek aria-label="Dźwięki gry"></button>
+      </header>
+      <div class="arena__przewijanie"><div class="arena__wnetrze">
+        <section class="arena__spotkanie" aria-label="${bestia ? 'Scena spotkania ze stworem' : 'Scena z drogi'}">
+          ${krajobrazAreny(m)}
+          <div class="arena__naglowek"><p class="arena__etykieta">${bestia ? 'Spotkanie na trakcie' : 'Scena z drogi'}</p><h3 class="arena__nazwa">${txt(l.nazwa)}</h3></div>
+          <div class="arena__scena">${bestia ? '<div class="arena__cien"></div><div class="arena__krag" aria-hidden="true"><span>ᚱ</span><span>ᛉ</span><span>ᛟ</span></div>' : ''}<div class="arena__materializacja"><div class="arena__widmo">${stwor}</div></div></div>
+          <button class="arena__pomin${wejscie ? '' : ' is-hidden'}" type="button" data-arena-pomin>Pomiń wejście</button>
+          <p class="sr-only" id="arena-media-opis">${txt(opis)}</p>
+        </section>
+        <div class="arena__dzialania" aria-label="Karta miejsca i wpis">
+          <section class="arena__sekcja" aria-labelledby="arena-miejsce-tytul">
+            <h3 class="arena__sekcja-tytul" id="arena-miejsce-tytul">Miejsce</h3>
+            <h2 class="arena__miejscowosc" id="modal-tytul">${txt(m.nazwa)}</h2>
+            ${stan.naMiejscu.has(m.id) ? '<p class="odznaka-teren">◉ Odwiedzone na miejscu</p>' : ''}
+            <p class="tresc-tekst">${txt(m.ciekawostka)}</p>
+            <div class="blok"><strong>Warto zobaczyć:</strong> ${txt(m.zobacz)}</div>
+            ${praktycznieMiejsca(m)}
+            ${fotoAreny(m)}
+            <p class="arena__sekcja-tytul">Na tych traktach</p><ul class="arena__trakty">${trakty.map(t=>`<li><button type="button" data-trakt-opowiesc="${t.id}">${txt(t.nazwa)}</button></li>`).join('')}</ul>
+            <div class="arena__quiz">${zaliczone ? `<p class="reakcja reakcja--ok"><strong>Miejsce odkryte.</strong> ${txt(m.wyj)}</p>` : quizMiejsca(m)}</div>
+          </section>
+          <section class="arena__sekcja" aria-labelledby="arena-wpis-tytul">
+            <h3 class="arena__sekcja-tytul${bestia ? '' : ' sr-only'}" id="arena-wpis-tytul">${bestia ? 'Stwór' : 'Opowieść z drogi'}</h3>
+            ${bestia ? `<div id="arena-wpis-stwora">${kartaStworaAreny(m)}</div>` : `<div id="arena-opowiesc"${zaliczone || znane ? '' : ' class="is-hidden"'}>${zaliczone || znane ? kartaLore(m).html : ''}</div><p id="arena-opowiesc-blokada"${zaliczone || znane ? ' class="is-hidden"' : ''}>Odpowiedz poprawnie na pytanie, aby poznać opowieść i podjąć decyzję.</p>`}
+          </section>
+          <div class="arena__akcje"><button class="btn${stan.zaliczone.size===SUMA ? '' : ' is-hidden'}" type="button" data-finisz>Podsumowanie wędrówki</button><button class="btn" type="button" data-zamknij>Wróć na mapę</button></div>
+        </div>
+      </div></div>
+      <p class="sr-only" id="arena-komunikat" aria-live="polite"></p>
+    </div>
+  </div>`;
+  otworzModal('',html,true);odswiezHud();odswiezPrzyciskiDzwieku();
+  const arena=$('.arena');
+  const tlo=$('.arena__tlo');
+  tlo.addEventListener('error',()=>tlo.classList.add('is-hidden'),{once:true});
+  modalTresc.onclick=e=>{
+    const b=e.target.closest('button');if(!b || b.disabled) return;
+    if(b.matches('[data-arena-pomin]')) pominWejscieAreny();
+    if(b.matches('[data-arena-dzwiek]')) ustawDzwiek(!stan.dzwiek);
+    if(b.matches('[data-odp]')) obsluzOdpowiedz(m,Number(b.dataset.odp),b);
+    if(b.matches('[data-wybor]')) obsluzWybor(m,Number(b.dataset.wybor));
+    if(b.matches('[data-finisz]')) pokazFinisz();
+    if(b.matches('[data-foto-powieksz]')){
+      const fig=b.closest('.foto'), z=zdjeciaMiejsca(m)[Number(fig.dataset.fotoNr)||0];
+      if(z) pokazPowiekszenie(z.src, `${z.podpis} · ${z.autor}`);
+    }
+    if(b.matches('[data-foto-nast]')){
+      const fig=b.closest('.foto');
+      fig.outerHTML=fotoAreny(m,(Number(fig.dataset.fotoNr)||0)+1);
+      const nb=$('.arena [data-foto-nast]');if(nb) nb.focus();
+    }
+    if(b.matches('[data-trakt-opowiesc]')) otworzOpowiescTraktu(b.dataset.traktOpowiesc);
+  };
+  const video=$('#arena-video');if(video) video.addEventListener('error',()=>{if(video.getAttribute('src') && video.isConnected){video.dataset.blad='true';zastosujRuchAreny();}});
+  zastosujRuchAreny();
+  if(wejscie) timerAreny=setTimeout(()=>{timerAreny=null;if(arena.isConnected) pominWejscieAreny();},1500);
+  if(bestia && !znane && stan.dzwiek){ton(72,.5,'sine',.12);ton(108,.35,'triangle',.045,.08);}
+}
+
+function odslonArene(m){
+  const arena=$('.arena');pominWejscieAreny();
+  arena.classList.remove('arena--blad','arena--sukces');void arena.offsetWidth;arena.classList.add('arena--sukces');
+  if(m.lore.typ==='bestia') $('#arena-wpis-stwora').innerHTML=kartaStworaAreny(m);
+  else {$('#arena-opowiesc').innerHTML=kartaLore(m).html;$('#arena-opowiesc').classList.remove('is-hidden');$('#arena-opowiesc-blokada').classList.add('is-hidden');}
+  const reakcja=$('#reakcja');reakcja.tabIndex=-1;reakcja.focus();
+  $('#arena-komunikat').textContent=m.lore.typ==='bestia' ? 'Cechy stwora odsłonięte. Wpis jest w Notatniku łowcy.' : 'Opowieść z wyborami jest odblokowana.';
+  polecXpAreny();
+}
+
+
+function quizMiejsca(m){
+  return `<div class="quiz">
+    <p class="quiz__pytanie" id="quiz-pytanie">${txt(m.pytanie)}</p>
+    <div class="quiz__opcje" id="quiz-opcje" role="group" aria-labelledby="quiz-pytanie">
+      ${m.odp.map((o,i)=>`<button class="btn" type="button" data-odp="${i}">${txt(o)}</button>`).join('')}
+    </div>
+    <div id="reakcja" aria-live="polite"></div>
+  </div>`;
+}
+
+function runyAreny(m){
+  const l = m.lore;
+  const znane = stan.poznane.has(m.id);
+  const grupy = [
+    ['ᚨ', 'Statystyki', znane ? l.statystyki.map(([n,w])=>`${txt(n)} — ${gwiazdki(w)}`) : [], ''],
+    ['ᚱ', 'Wrażliwości', znane ? l.wrazliwosci.map(txt) : [], ''],
+    ['ᛉ', 'Odporności', znane ? l.odpornosci.map(txt) : [], ' arena__runa--odpornosc'],
+  ];
+  return grupy.map(([znak,nazwa,lista,klasa])=>`<section class="arena__runa${klasa}">
+    <h3><span aria-hidden="true">${znak}</span>${nazwa}</h3>
+    ${znane ? `<ul class="lista-cech">${lista.map(w=>`<li>${w}</li>`).join('')}</ul>` : '<p aria-label="Niepoznane">???</p>'}
+  </section>`).join('');
+}
+
+
+
+/* ============================================================
+   JEDNA WIZYTA — miejsce, quiz i odsłaniany wpis
+   ============================================================ */
+function kartaWizyty(m){
+  const juz = stan.zaliczone.has(m.id);
+  // Wpisy z dawnych zapisów pozostają dostępne także przed zaliczeniem quizu.
+  const odblokowane = juz || stan.poznane.has(m.id);
+  const lore = odblokowane ? kartaLore(m) : null;
+  const media = lore ? lore.media : mediaMiejsca(m);
 
   let html = `
     <p class="modal__nadtytul">Miejscowość</p>
@@ -1730,50 +3533,76 @@ function kartaWedrowka(m){
   if(juz){
     html += `<div class="reakcja reakcja--ok"><strong>Odkryte.</strong> ${txt(m.wyj)}</div>`;
   } else {
-    html += `
-      <div class="quiz">
-        <p class="quiz__pytanie">${txt(m.pytanie)}</p>
-        <div class="quiz__opcje" id="quiz-opcje" role="group" aria-label="Odpowiedzi">
-          ${m.odp.map((o,i)=>`<button class="btn" type="button" data-odp="${i}">${txt(o)}</button>`).join('')}
-        </div>
-        <div id="reakcja" aria-live="polite"></div>
-      </div>`;
+    html += quizMiejsca(m);
   }
 
-  html += `<div class="modal__stopka"><button class="btn" type="button" data-zamknij>Wróć na mapę</button></div>`;
+  html += `<section id="wpis-lore" aria-labelledby="wpis-tytul"${odblokowane ? '' : ' class="is-hidden"'}>${lore ? lore.html : ''}</section>`;
+  html += `<div class="modal__stopka">
+    <button class="btn btn--primary${stan.zaliczone.size === SUMA ? '' : ' is-hidden'}" type="button" data-finisz>Podsumowanie wędrówki</button>
+    <button class="btn" type="button" data-zamknij>Wróć na mapę</button>
+  </div>`;
   return { media, html };
 }
 
 function obsluzOdpowiedz(m, wybor, przycisk){
   const opcje = $('#quiz-opcje');
   const reakcja = $('#reakcja');
-  if(!opcje || !reakcja) return;
+  if(!opcje || !reakcja || stan.zaliczone.has(m.id)) return;
 
   if(wybor === m.dobra){
     stan.seria += 1;
     const mnoznik = stan.seria >= 2 ? 2 : 1;
     stan.xp += XP_ZA_PIN * mnoznik;
     stan.zaliczone.add(m.id);
+    const xpWpisu = zbadajBestie(m);
+    const ukonczone = sprawdzTrasy();
     zapisz();
     dzwiekOk(stan.seria);
+    zlicz('quiz/' + m.id, 'Poprawna odpowiedź: ' + m.nazwa);
+    ukonczone.forEach(t=> zlicz('trakt-ukonczony/' + t.id, 'Ukończony trakt: ' + t.nazwa));
 
     $$('button', opcje).forEach((b,i)=>{
       b.disabled = true;
       if(i === m.dobra) b.classList.add('dobra');
     });
     reakcja.className = 'reakcja reakcja--ok';
-    reakcja.innerHTML = `<strong>Dobrze! +${XP_ZA_PIN * mnoznik} XP</strong><br>${txt(m.wyj)}`;
+    reakcja.innerHTML = `<strong>Dobrze! +${XP_ZA_PIN * mnoznik} XP</strong><br>${txt(m.wyj)}`
+      + (xpWpisu ? `<br><strong>Wpis w Notatniku łowcy: +${xpWpisu} XP.</strong>` : '')
+      + `<br>${m.lore.typ === 'bestia' ? 'Wpis o stworze jest odblokowany.' : 'Opowieść z wyborami jest dostępna poniżej.'}`
+      + ukonczone.map(t=>`<br><strong>✦ ${txt(t.nazwa)} ukończony! +${t.bonus} XP</strong>`).join('');
+
+    if($('.arena')) odslonArene(m);
+    else {
+      const lore = kartaLore(m);
+      const wpis = $('#wpis-lore');
+      wpis.innerHTML = lore.html;
+      wpis.classList.remove('is-hidden');
+      ustawMediaKarty(lore.media);
+      // Odsłonięty nagłówek prowadzi klawiaturę i przewija tylko właściwy panel.
+      const naglowek = $('#wpis-tytul');
+      naglowek.focus({preventScroll:true});
+      naglowek.scrollIntoView({block:'start'});
+    }
 
     odswiezHud();
     odswiezPiny();
 
-    if(stan.zaliczone.size === SUMA) setTimeout(pokazFinisz, 900);
+    // Finisz nie zasłania ostatniego wpisu ani niezakończonej opowieści.
+    modalTresc.querySelector('[data-finisz]').classList.toggle('is-hidden', stan.zaliczone.size !== SUMA);
   } else {
     stan.seria = 0;
     zapisz();
     dzwiekBlad();
+    const arena = $('.arena');
+    if(arena){
+      arena.classList.remove('arena--blad');
+      void arena.offsetWidth;
+      arena.classList.add('arena--blad');
+    }
     przycisk.classList.add('zla');
     przycisk.disabled = true;
+    const nastepna = $('button:not([disabled])', opcje);
+    if(nastepna) nastepna.focus({preventScroll:true});
     reakcja.className = 'reakcja reakcja--zle';
     reakcja.textContent = 'Nie tym razem. Spróbuj jeszcze raz.';
     odswiezHud();
@@ -1781,12 +3610,11 @@ function obsluzOdpowiedz(m, wybor, przycisk){
 }
 
 /* ============================================================
-   KARTA LORE — tryb BESTIARIUSZ (dane z A, filmy z B)
+   WPIS — część wspólnej karty, dane i filmy bez zmian
    ============================================================ */
 function kartaLore(m){
   const l = m.lore;
   const idOpisu = `wideo-opis-${m.id}`;
-  let akcje = '';   // przyciski akcji lądują we wspólnej stopce na końcu karty
 
   const media = l.wideo
     ? blokWideo(l.wideo, l.poster, l.wideoOpis, idOpisu)
@@ -1797,7 +3625,7 @@ function kartaLore(m){
       <div class="szkic" aria-hidden="true">${SZKICE[l.szkic] || ''}</div>
       <div>
         <p class="modal__nadtytul">${l.typ === 'bestia' ? 'Bestiariusz' : 'Opowieść z drogi'}</p>
-        <h2 class="modal__tytul" id="modal-tytul">${txt(l.nazwa)}</h2>
+        <h3 class="modal__tytul" id="wpis-tytul" tabindex="-1">${txt(l.nazwa)}</h3>
         ${l.rodzaj ? `<p class="tresc-tekst" style="margin:0;color:var(--ink-mut);font-size:.82rem">${txt(l.rodzaj)}</p>` : ''}
       </div>
     </div>
@@ -1832,14 +3660,7 @@ function kartaLore(m){
       </div>
       <div class="blok blok--ostrzezenie"><strong>Czym groźna:</strong> ${txt(l.groznaBo)}</div>
     `;
-    if(!stan.poznane.has(m.id)){
-      // Trafia do WSPÓLNEJ stopki niżej. Osobna stopka na ten przycisk dokładała
-      // kartom bestii cały dodatkowy rząd i to przez nią najdłuższe wpisy
-      // (te z blokiem o wierzeniach) nie mieściły się w oknie.
-      akcje = `<button class="btn btn--primary" type="button" data-zbadaj>Zapisz w glosariuszu (+${XP_ZA_PIN} XP)</button>`;
-    } else {
-      html += `<div class="reakcja reakcja--ok"><strong>Wpis zapisany w glosariuszu.</strong></div>`;
-    }
+    html += `<div class="reakcja reakcja--ok"><strong>Wpis zapisany w Notatniku łowcy.</strong></div>`;
   } else {
     // miejsce — scenariusz z trzema wyborami
     const juz = stan.poznane.has(m.id);
@@ -1857,7 +3678,6 @@ function kartaLore(m){
     }
   }
 
-  html += `<div class="modal__stopka">${akcje}<button class="btn" type="button" data-zamknij>Wróć na mapę</button></div>`;
   return { media, html };
 }
 
@@ -1865,7 +3685,7 @@ function obsluzWybor(m, i){
   const l = m.lore;
   const opcje = $('#lore-opcje');
   const wynik = $('#lore-wynik');
-  if(!opcje || !wynik) return;
+  if(!opcje || !wynik || !stan.zaliczone.has(m.id) || stan.poznane.has(m.id)) return;
 
   const trafne = (i === l.dobra);
   $$('button', opcje).forEach((b,j)=>{
@@ -1885,27 +3705,42 @@ function obsluzWybor(m, i){
 
   wynik.className = trafne ? 'reakcja reakcja--ok' : 'reakcja reakcja--zle';
   wynik.innerHTML = (trafne ? `<strong>Najlepsze wyjście. +${XP_ZA_PIN} XP</strong><br>` : '') + txt(l.wybory[i].wynik);
+  wynik.tabIndex = -1;
+  wynik.focus();
 
   odswiezHud();
   odswiezPiny();
+  if(trafne && $('.arena')) polecXpAreny();
 }
 
 function zbadajBestie(m){
+  if(m.lore.typ !== 'bestia' || !stan.zaliczone.has(m.id) || stan.poznane.has(m.id)) return 0;
   stan.xp += XP_ZA_PIN;
   stan.poznane.add(m.id);
-  zapisz();
-  dzwiekOk(1);
-  odswiezHud();
-  odswiezPiny();
-  otworzKarte(m);   // przerysuj kartę w stanie „zapisane"
+  return XP_ZA_PIN;
 }
 
 /* ============================================================
    OTWIERANIE KART
    ============================================================ */
 function otworzKarte(m){
-  const { media, html } = (stan.tryb === 'wedrowka') ? kartaWedrowka(m) : kartaLore(m);
-  otworzModal(media, html);
+  otworzArene(m);
+}
+
+function otworzSzczegoly(m, zAreny=false){
+  const { media, html } = kartaWizyty(m);
+  // Zdjęcie miejsca zostaje w szczegółach, a scenografia spotkania jest wyłącznie ilustracją.
+  const ilustracja = zAreny ? mediaMiejsca(m) : media;
+  otworzModal(ilustracja, html);
+  if(zAreny){
+    const powrot = document.createElement('button');
+    powrot.type = 'button';
+    powrot.className = 'btn';
+    powrot.dataset.powrotArena = '';
+    powrot.textContent = 'Wróć na arenę';
+    powrot.addEventListener('click', ()=> otworzArene(m));
+    $('.modal__stopka', modalTresc).prepend(powrot);
+  }
 
   // podpięcie akcji wewnątrz świeżo wygenerowanej treści
   const opcje = $('#quiz-opcje');
@@ -1915,15 +3750,35 @@ function otworzKarte(m){
       if(b && !b.disabled) obsluzOdpowiedz(m, Number(b.dataset.odp), b);
     });
   }
-  const loreOpcje = $('#lore-opcje');
-  if(loreOpcje){
-    loreOpcje.addEventListener('click', e=>{
-      const b = e.target.closest('[data-wybor]');
-      if(b && !b.disabled) obsluzWybor(m, Number(b.dataset.wybor));
-    });
-  }
-  const zbadaj = modalTresc.querySelector('[data-zbadaj]');
-  if(zbadaj) zbadaj.addEventListener('click', ()=> zbadajBestie(m));
+  // Delegacja obejmuje także wybory, które dopiero odsłoni poprawna odpowiedź.
+  $('#wpis-lore').addEventListener('click', e=>{
+    const b = e.target.closest('[data-wybor]');
+    if(b && !b.disabled) obsluzWybor(m, Number(b.dataset.wybor));
+  });
+  modalTresc.querySelector('[data-finisz]').addEventListener('click', pokazFinisz);
+}
+
+function otworzNotatnik(){
+  const bestie = MIEJSCA.filter(m=> m.lore.typ === 'bestia' && stan.poznane.has(m.id));
+  const html = `
+    <p class="modal__nadtytul">Zapiski Borzysława</p>
+    <h2 class="modal__tytul" id="modal-tytul">Notatnik łowcy</h2>
+    ${bestie.length ? bestie.map(m=>`
+      <article class="blok">
+        <h3>${txt(m.lore.nazwa)}</h3>
+        <p class="tresc-tekst">${txt(m.nazwa)}</p>
+        <strong>Wrażliwości</strong>
+        <ul class="lista-cech">${m.lore.wrazliwosci.map(w=>`<li>${txt(w)}</li>`).join('')}</ul>
+        <strong>Odporności</strong>
+        <ul class="lista-cech">${m.lore.odpornosci.map(w=>`<li>${txt(w)}</li>`).join('')}</ul>
+        <button class="btn btn--cichy" type="button" data-wpis="${txt(m.id)}">Otwórz wpis</button>
+      </article>`).join('') : '<p class="tresc-tekst">Notatnik jest jeszcze pusty. Odpowiedz dobrze na pytanie w miejscu ze stworem, aby zapisać jego wrażliwości i odporności.</p>'}
+    <div class="modal__stopka"><button class="btn" type="button" data-zamknij>Wróć na mapę</button></div>`;
+  otworzModal('', html);
+  modalTresc.querySelectorAll('[data-wpis]').forEach(b=> b.addEventListener('click', ()=>{
+    const m = MIEJSCA_WG_ID.get(b.dataset.wpis);
+    if(m) otworzSzczegoly(m);
+  }));
 }
 
 function otworzPostac(){
@@ -1940,14 +3795,15 @@ function otworzPostac(){
       </ul>
     </div>
     <div class="blok">${txt(HERO.ekwipunek)}</div>
-    <div class="modal__stopka"><button class="btn" type="button" data-zamknij>Zamknij</button></div>`;
+    <div class="modal__stopka"><button class="btn" type="button" data-notatnik>Notatnik łowcy</button><button class="btn" type="button" data-zamknij>Zamknij</button></div>`;
   otworzModal(media, html);
+  modalTresc.querySelector('[data-notatnik]').addEventListener('click', otworzNotatnik);
 }
 
 function pokazFinisz(){
   const proc = stan.zaliczone.size / SUMA;
   let tytul, opis;
-  if(proc === 1){ tytul = 'Cała gmina odkryta!'; opis = 'Przeszedłeś wszystkie dziesięć przystanków. Warmia nie ma już przed tobą tajemnic.'; }
+  if(proc === 1){ tytul = 'Cała gmina odkryta!'; opis = 'Wszystkie dziesięć przystanków za tobą. Warmia nie ma już przed tobą tajemnic.'; }
   else if(proc >= .6){ tytul = 'Dobra wędrówka'; opis = 'Sporo już wiesz, ale kilka miejsc wciąż czeka.'; }
   else { tytul = 'Droga dopiero się zaczyna'; opis = 'Wróć na mapę i odkryj resztę przystanków.'; }
 
@@ -1972,26 +3828,12 @@ function restart(){
   stan.seria = 0;
   stan.zaliczone.clear();
   stan.poznane.clear();
+  stan.ukonczoneTrasy.clear();
+  stan.naMiejscu.clear();
   zapisz();
   odswiezHud();
   odswiezPiny();
   zamknijModal();
-}
-
-/* ============================================================
-   TRYBY
-   ============================================================ */
-function ustawTryb(tryb){
-  stan.tryb = tryb;
-  zapisz();
-  $('#tryb-wedrowka').setAttribute('aria-pressed', String(tryb === 'wedrowka'));
-  $('#tryb-bestiariusz').setAttribute('aria-pressed', String(tryb === 'bestiariusz'));
-  $$('.pin').forEach(p=>{
-    const m = MIEJSCA.find(x=>x.id === p.dataset.id);
-    if(m) p.setAttribute('aria-label',
-      `${m.nazwa} — ${tryb === 'wedrowka' ? 'otwórz kartę miejsca' : 'otwórz wpis bestiariusza'}`);
-  });
-  odswiezPiny();
 }
 
 /* ============================================================
@@ -2023,11 +3865,15 @@ function startIntro(gotowe){
       video.removeAttribute('src');
       video.load();
       gotowe();
+      grajMuzyke(4);   // muzyka mapy wchodzi, gdy gaśnie dźwięk filmu
     }, 1200);
   };
 
   skip.addEventListener('click', koniec);
   video.addEventListener('ended', koniec);
+  // Film nie dał się wczytać (brak pliku, zły format, zerwane łącze) —
+  // od razu do gry, zamiast czekać na zapasowy timer 32 s.
+  video.addEventListener('error', ()=>{ if(video.getAttribute('src')) koniec(); });
 
   snd.addEventListener('click', ()=>{
     ustawDzwiek(!stan.dzwiek);
@@ -2038,17 +3884,23 @@ function startIntro(gotowe){
     start.classList.add('is-hidden');
     overlay.classList.add('film');
     sterow.classList.remove('is-hidden');
+    // Ten sam gest odblokowuje WebAudio (Safari na iOS tego wymaga), a muzyka mapy
+    // wczytuje się w tle, zanim film się skończy.
+    const ac = ctx();
+    if(ac && ac.state === 'suspended') ac.resume().catch(()=>{});
+    zaladujMuzyke().catch(()=>{});
 
     // Kliknięcie „Rozpocznij podróż" to gest użytkownika, więc przeglądarka
     // pozwala puścić film od razu z dźwiękiem. Jedyne, co go blokuje, to
     // wcześniejsze wyciszenie gry przez samego użytkownika.
     video.muted = !stan.dzwiek;
-    video.src = 'media/intro.mp4';
+    video.src = 'media/intro-purda.mp4';
     const p = video.play();
     if(p && p.catch) p.catch(err=>{
       // Wyciszamy TYLKO gdy przeglądarka odmówiła zgody na dźwięk. Inne odrzucenia
       // (przerwane ładowanie, zmiana źródła) nie mają z dźwiękiem nic wspólnego,
       // a wyciszanie filmu przy każdym z nich gasiło muzykę bez powodu.
+      if(err && err.name === 'NotSupportedError'){ koniec(); return; }
       if(!err || err.name !== 'NotAllowedError') return;
       stan.dzwiek = false;
       odswiezPrzyciskiDzwieku();
@@ -2058,13 +3910,15 @@ function startIntro(gotowe){
     });
 
     setTimeout(()=> tytul.classList.add('widoczny'), 600);
-    setTimeout(()=> sub.classList.add('widoczny'), 2200);
+    setTimeout(()=> sub.classList.add('widoczny'), 1800);
     setTimeout(()=>{
       tytul.classList.remove('widoczny');
       sub.classList.remove('widoczny');
-    }, 9000);
+    }, 8000);
 
-    timerKoniec = setTimeout(koniec, 32000);
+    // film trwa 11 s — zapasowy zegar na wypadek, gdyby zdarzenie `ended` nie przyszło
+    timerKoniec = setTimeout(koniec, 16000);
+    zlicz('start', 'Rozpoczęcie wędrówki');
   });
 
   // tytuł i podtytuł widoczne od razu na ekranie startowym
@@ -2076,10 +3930,11 @@ function startIntro(gotowe){
    START — jeden punkt wejścia
    ============================================================ */
 function startGry(){
+  if(graTrwa) return;   // drugi raz (np. zapasowy zegar intro po wejściu z linku) nic nie robi
+  graTrwa = true;
   $('#gra').classList.remove('is-hidden');
   zbudujMape();
   zbudujPostac();
-  ustawTryb(stan.tryb);
   odswiezHud();
 }
 
@@ -2088,11 +3943,29 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   odswiezPrzyciskiDzwieku();
 
-  startIntro(startGry);
+  licznikStart();
+  // Wejście z kodu QR albo linku do miejsca/traktu omija film i od razu otwiera cel.
+  const cel = odczytajAdres();
+  if(cel) wejdzZAdresu(cel);
+  else startIntro(startGry);
+  window.addEventListener('hashchange', ()=>{ const c = odczytajAdres(); if(c) wejdzZAdresu(c); });
+  if(mqMniejRuchu.addEventListener) mqMniejRuchu.addEventListener('change', zastosujRuchAreny);
 
   /* --- JEDEN nasłuchiwacz klawiatury na cały serwis --- */
   document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape' && zamknijPowiekszenie()){ e.preventDefault(); return; }
+    // otwarte powiększenie ma jedną kontrolkę — Tab nie ucieka do karty pod spodem
+    if(e.key === 'Tab' && !$('#powiekszenie').classList.contains('is-hidden')){ e.preventDefault(); $('[data-powiekszenie-zamknij]').focus(); return; }
     if(e.key === 'Escape' && !modal.classList.contains('is-hidden')) zamknijModal();
+    // Tab nie wychodzi poza otwarte okno — inaczej fokus wędrował po mapie pod spodem
+    if(e.key === 'Tab' && !modal.classList.contains('is-hidden')){
+      const f = $$('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])', modal)
+                  .filter(el=> el.getClientRects().length > 0);
+      if(!f.length) return;
+      const pierwszy = f[0], ostatni = f[f.length - 1], akt = document.activeElement;
+      if(e.shiftKey && (akt === pierwszy || akt === $('#modal-panel'))){ e.preventDefault(); ostatni.focus(); }
+      else if(!e.shiftKey && akt === ostatni){ e.preventDefault(); pierwszy.focus(); }
+    }
   });
 
   /* --- JEDNA delegacja kliknięć dla zamykania --- */
@@ -2106,13 +3979,13 @@ document.addEventListener('DOMContentLoaded', ()=>{
         d.setAttribute('aria-pressed', String(!v.muted));
         d.innerHTML = `<span aria-hidden="true">${v.muted ? '🔇' : '🔊'}</span>`;
         d.setAttribute('aria-label', v.muted ? 'Włącz dźwięk filmu' : 'Wycisz film');
+        przyciszMuzyke(!v.muted);
       }
     }
   });
 
   /* --- HUD --- */
-  $('#tryb-wedrowka').addEventListener('click', ()=> ustawTryb('wedrowka'));
-  $('#tryb-bestiariusz').addEventListener('click', ()=> ustawTryb('bestiariusz'));
+  $('#btn-notatnik').addEventListener('click', otworzNotatnik);
 
   $('#btn-dzwiek').addEventListener('click', ()=>{
     ustawDzwiek(!stan.dzwiek);
@@ -2125,6 +3998,37 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
 
   $('#postac-avatar').addEventListener('click', otworzPostac);
+
+  $('#btn-liczby').addEventListener('click', otworzLiczby);
+  $('#btn-muzyka').addEventListener('click', ()=> ustawMuzyke(!stan.muzyka));
+
+  $('#powiekszenie').addEventListener('click', e=>{
+    if(!e.target.closest('figcaption')) zamknijPowiekszenie();
+  });
+
+  // linki z atrybutem data-licznik (Mapy Google, GPX, dojazd) trafiają do statystyk
+  document.addEventListener('click', e=>{
+    const a = e.target.closest('[data-licznik]');
+    if(a) zlicz(a.dataset.licznik, a.textContent.trim());
+  });
+
+  // karta w tle nie gra — oszczędza baterię i nie zaskakuje dźwiękiem po powrocie
+  document.addEventListener('visibilitychange', ()=>{
+    if(!audioCtx) return;
+    if(document.hidden) audioCtx.suspend().catch(()=>{});
+    else if(stan.dzwiek) audioCtx.resume().catch(()=>{});
+  });
+
+  /* --- trakty: wybór trasy i skok do przystanku --- */
+  $('#bok').addEventListener('click', e=>{
+    const o = e.target.closest('[data-trakt-opowiesc]');
+    if(o){ otworzOpowiescTraktu(o.dataset.traktOpowiesc); return; }
+    if(e.target.closest('[data-liczby]')){ otworzLiczby(); return; }
+    const t = e.target.closest('[data-trasa]');
+    if(t){ ustawTrase(t.dataset.trasa); return; }
+    const p = e.target.closest('[data-przystanek]');
+    if(p){ const m = MIEJSCA_WG_ID.get(p.dataset.przystanek); if(m) otworzKarte(m); }
+  });
 
   /* --- mapa przelicza swój bok przy każdej zmianie warunków --- */
   let ramka = null;

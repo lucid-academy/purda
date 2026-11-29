@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Lucid Academy — Wędrówki po gminie Purda" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Trakt Wędrowca — Wędrówki po gminie Purda</name><desc>Cała gmina · od Zgniłochy po Klebark. Punkty orientacyjne w centrach miejscowości; trasę wyznacz w aplikacji nawigacyjnej.</desc></metadata>
+<wpt lat="53.56310" lon="20.56280"><name>1. Zgniłocha</name><desc>Osada leśna z 1696 r.; do 1954 r. w powiecie nidzickim — tu zaczynały się Mazury.</desc></wpt>
+<wpt lat="53.60030" lon="20.60390"><name>2. Bałdy</name><desc>Wrota Warmii: tędy wjeżdżali na Warmię biskupi jadący z Warszawy.</desc></wpt>
+<wpt lat="53.60580" lon="20.58280"><name>3. Butryny</name><desc>Lokacja z 1412 r.; w kościele witano nowych biskupów warmińskich.</desc></wpt>
+<wpt lat="53.65000" lon="20.60000"><name>4. Nowa Wieś</name><desc>Osada z lat 1801–1802 na leśnej polanie; nieopodal rezerwat „Jezioro Kośno”.</desc></wpt>
+<wpt lat="53.72200" lon="20.80000"><name>5. Giławy</name><desc>Kościół z 1898 r., zbudowany z inicjatywy miejscowej ludności polskiej.</desc></wpt>
+<wpt lat="53.70830" lon="20.70250"><name>6. Purda</name><desc>Siedziba gminy; wieś lokowana „w głębi puszczy” w 1384 r.</desc></wpt>
+<wpt lat="53.72690" lon="20.67710"><name>7. Smutna Góra / Pajtuński Młyn</name><desc>Wzgórze przy Pajtuńskim Młynie — młyn nad Kośną istnieje od XV w.</desc></wpt>
+<wpt lat="53.74330" lon="20.67060"><name>8. Patrycki Młyn (Patryki)</name><desc>Pięciometrowe koło podsiębierne z ok. 1880 r.</desc></wpt>
+<wpt lat="53.73360" lon="20.58220"><name>9. Klewki</name><desc>Przywilej z 1352 r. — o rok starszy niż lokacja Olsztyna.</desc></wpt>
+<wpt lat="53.76760" lon="20.61210"><name>10. Klebark Wielki</name><desc>Tu Mikołaj Kopernik osadzał polskich kolonistów w 1517 i 1521 r.</desc></wpt>
+<rte><name>Trakt Wędrowca</name>
+<rtept lat="53.56310" lon="20.56280"><name>1. Zgniłocha</name></rtept>
+<rtept lat="53.60030" lon="20.60390"><name>2. Bałdy</name></rtept>
+<rtept lat="53.60580" lon="20.58280"><name>3. Butryny</name></rtept>
+<rtept lat="53.65000" lon="20.60000"><name>4. Nowa Wieś</name></rtept>
+<rtept lat="53.72200" lon="20.80000"><name>5. Giławy</name></rtept>
+<rtept lat="53.70830" lon="20.70250"><name>6. Purda</name></rtept>
+<rtept lat="53.72690" lon="20.67710"><name>7. Smutna Góra / Pajtuński Młyn</name></rtept>
+<rtept lat="53.74330" lon="20.67060"><name>8. Patrycki Młyn (Patryki)</name></rtept>
+<rtept lat="53.73360" lon="20.58220"><name>9. Klewki</name></rtept>
+<rtept lat="53.76760" lon="20.61210"><name>10. Klebark Wielki</name></rtept>
+</rte></gpx>

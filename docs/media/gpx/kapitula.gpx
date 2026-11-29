@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Lucid Academy — Wędrówki po gminie Purda" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Szlak Kapituły — Wędrówki po gminie Purda</name><desc>Najstarsze wsie i ślad Kopernika. Punkty orientacyjne w centrach miejscowości; trasę wyznacz w aplikacji nawigacyjnej.</desc></metadata>
+<wpt lat="53.74330" lon="20.67060"><name>1. Patrycki Młyn (Patryki)</name><desc>Ok. 1350: kapituła nadaje Prusowi Petrikowi 10 łanów za konną służbę przy zamku olsztyńskim.</desc></wpt>
+<wpt lat="53.73360" lon="20.58220"><name>2. Klewki</name><desc>1352: Klauko Hohneberg dostaje 40 łanów na prawie chełmińskim; od jego imienia wieś nazwano Klaukendorf.</desc></wpt>
+<wpt lat="53.76760" lon="20.61210"><name>3. Klebark Wielki</name><desc>1357: zasadźcą jest Prus Johannes; w latach 1517 i 1521 osadników sprowadza Kopernik.</desc></wpt>
+<wpt lat="53.70830" lon="20.70250"><name>4. Purda</name><desc>1384: lokacja „w głębi puszczy”, 70 łanów lasu do wykarczowania; w 1455 r. wieś spłonęła.</desc></wpt>
+<wpt lat="53.72200" lon="20.80000"><name>5. Giławy</name><desc>1407 i ponownie 1441: lokacja w lesie Gillaw; w 1479 r. wieś zniszczono.</desc></wpt>
+<wpt lat="53.60580" lon="20.58280"><name>6. Butryny</name><desc>1412: ostatnia z większych lokacji kapituły w komornictwie olsztyńskim.</desc></wpt>
+<rte><name>Szlak Kapituły</name>
+<rtept lat="53.74330" lon="20.67060"><name>1. Patrycki Młyn (Patryki)</name></rtept>
+<rtept lat="53.73360" lon="20.58220"><name>2. Klewki</name></rtept>
+<rtept lat="53.76760" lon="20.61210"><name>3. Klebark Wielki</name></rtept>
+<rtept lat="53.70830" lon="20.70250"><name>4. Purda</name></rtept>
+<rtept lat="53.72200" lon="20.80000"><name>5. Giławy</name></rtept>
+<rtept lat="53.60580" lon="20.58280"><name>6. Butryny</name></rtept>
+</rte></gpx>

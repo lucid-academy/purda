@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Lucid Academy — Wędrówki po gminie Purda" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Szlak Wód i Młynów — Wędrówki po gminie Purda</name><desc>Jeziora, młyny i kajaki. Punkty orientacyjne w centrach miejscowości; trasę wyznacz w aplikacji nawigacyjnej.</desc></metadata>
+<wpt lat="53.73360" lon="20.58220"><name>1. Klewki</name><desc>Wieś na przesmyku między jeziorami Klebarskim i Linowskim; start szlaku kajakowego Linowskiej Strugi.</desc></wpt>
+<wpt lat="53.74330" lon="20.67060"><name>2. Patrycki Młyn (Patryki)</name><desc>Koło podsiębierne o średnicy 5 m; młyn jest dziś domem prywatnym — oglądaj z drogi.</desc></wpt>
+<wpt lat="53.72690" lon="20.67710"><name>3. Smutna Góra / Pajtuński Młyn</name><desc>Pajtuński Młyn nad Kośną: młyn z XV w., odbudowany po wojnie szwedzkiej w 1660 r.</desc></wpt>
+<wpt lat="53.65000" lon="20.60000"><name>4. Nowa Wieś</name><desc>Rezerwat „Jezioro Kośno” — 1247,84 ha, od 1982 r. ostoja ptactwa wodnego i drapieżnego.</desc></wpt>
+<rte><name>Szlak Wód i Młynów</name>
+<rtept lat="53.73360" lon="20.58220"><name>1. Klewki</name></rtept>
+<rtept lat="53.74330" lon="20.67060"><name>2. Patrycki Młyn (Patryki)</name></rtept>
+<rtept lat="53.72690" lon="20.67710"><name>3. Smutna Góra / Pajtuński Młyn</name></rtept>
+<rtept lat="53.65000" lon="20.60000"><name>4. Nowa Wieś</name></rtept>
+</rte></gpx>

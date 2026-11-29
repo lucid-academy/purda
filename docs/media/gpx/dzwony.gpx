@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Lucid Academy — Wędrówki po gminie Purda" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Szlak Dzwonów — Wędrówki po gminie Purda</name><desc>Kościoły i kapliczki Warmii. Punkty orientacyjne w centrach miejscowości; trasę wyznacz w aplikacji nawigacyjnej.</desc></metadata>
+<wpt lat="53.60580" lon="20.58280"><name>1. Butryny</name><desc>Neogotycki kościół św. Jakuba, odbudowany po pożarze z 1886 r.; obok zabytkowe kapliczki.</desc></wpt>
+<wpt lat="53.73360" lon="20.58220"><name>2. Klewki</name><desc>Kościół z XVI w., konsekrowany w 1581 r.; od 1720 r. pod wezwaniem św. Walentego i Rocha.</desc></wpt>
+<wpt lat="53.76760" lon="20.61210"><name>3. Klebark Wielki</name><desc>Sanktuarium Krzyża Świętego w neogotyckim kościele z końca XIX w.</desc></wpt>
+<wpt lat="53.70830" lon="20.70250"><name>4. Purda</name><desc>Gotycki kościół św. Michała Archanioła z ołtarzem św. Huberta i kolekcją trofeów.</desc></wpt>
+<wpt lat="53.72200" lon="20.80000"><name>5. Giławy</name><desc>Kościół konsekrowany w 1903 r.; parafię erygowano dopiero w 1921 r.</desc></wpt>
+<rte><name>Szlak Dzwonów</name>
+<rtept lat="53.60580" lon="20.58280"><name>1. Butryny</name></rtept>
+<rtept lat="53.73360" lon="20.58220"><name>2. Klewki</name></rtept>
+<rtept lat="53.76760" lon="20.61210"><name>3. Klebark Wielki</name></rtept>
+<rtept lat="53.70830" lon="20.70250"><name>4. Purda</name></rtept>
+<rtept lat="53.72200" lon="20.80000"><name>5. Giławy</name></rtept>
+</rte></gpx>

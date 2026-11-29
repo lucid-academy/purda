@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Lucid Academy — Wędrówki po gminie Purda" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Trakt Biskupi — Wędrówki po gminie Purda</name><desc>Wrota Warmii i pogranicze. Punkty orientacyjne w centrach miejscowości; trasę wyznacz w aplikacji nawigacyjnej.</desc></metadata>
+<wpt lat="53.56310" lon="20.56280"><name>1. Zgniłocha</name><desc>Wieś po mazurskiej stronie granicy; do powiatu olsztyńskiego trafiła w 1954 r.</desc></wpt>
+<wpt lat="53.60030" lon="20.60390"><name>2. Bałdy</name><desc>Wrota Warmii i Aleja Biskupów — trakt odtworzony w 2006 r.; start Szlaku Świętej Warmii.</desc></wpt>
+<wpt lat="53.60580" lon="20.58280"><name>3. Butryny</name><desc>W kościele witano nowych biskupów; w 1767 i 1779 r. gościł tu Ignacy Krasicki.</desc></wpt>
+<rte><name>Trakt Biskupi</name>
+<rtept lat="53.56310" lon="20.56280"><name>1. Zgniłocha</name></rtept>
+<rtept lat="53.60030" lon="20.60390"><name>2. Bałdy</name></rtept>
+<rtept lat="53.60580" lon="20.58280"><name>3. Butryny</name></rtept>
+</rte></gpx>
