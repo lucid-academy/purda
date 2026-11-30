@@ -16,6 +16,9 @@ w Klebarku Wielkim. Stronę złożyła i rozwija Lucid Academy.
   kartę miejsca i przyznaje odznakę „odwiedzone na miejscu”.
 - Zdjęcia miejscowości oczyszczone (perspektywa, marginesy, kolor) i pokazywane
   w stałym kadrze z powiększeniem; mapa bez zniekształconych napisów.
+- Plansza zgodna z terenem: kształt gminy przycięty do granic z rejestru PRG
+  (Geoportal, 2025), Jezioro Kośno w rzeczywistym miejscu, położenie dziesięciu
+  miejscowości sprawdzone ze współrzędnymi (odchyłka do ok. 2 km na planszy).
 - Muzyka pod mapą (kompozycja własna, pętla bez szwu) z osobnym wyłącznikiem.
 - Fonty serwowane z repozytorium — strona nie łączy się z serwerami Google.
 - Kolorystyka „Warmia nocą” (granat, złoto, turkus wody, zieleń lasu, cegła)
