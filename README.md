@@ -5,8 +5,8 @@ bestiariusz warmińskich legend oraz pięć traktów do przejścia i przejechani
 Pomysł gry, plansza i pytania pochodzą od uczennic Szkoły Podstawowej
 w Klebarku Wielkim. Stronę złożyła i rozwija Lucid Academy.
 
-**Strona: https://lucid-academy.github.io/olsztyn/**
-Poprzednie demo (archiwum): https://lucid-academy.github.io/olsztyn/old/
+**Strona: https://lucid-academy.github.io/purda/**
+Poprzednie demo (archiwum): https://lucid-academy.github.io/purda/old/
 
 ## Wersja 1.0 (listopad 2026)
 
@@ -22,10 +22,10 @@ Poprzednie demo (archiwum): https://lucid-academy.github.io/olsztyn/old/
 
 ## Adresy do udostępniania
 
-    /olsztyn/#miejsce=purda    karta miejsca
-    /olsztyn/#trakt=biskupi    historia traktu
-    /olsztyn/#liczby           gmina w liczbach
-    /olsztyn/#qr=purda         wejście z tabliczki (karta + odznaka terenowa)
+    /purda/#miejsce=purda    karta miejsca
+    /purda/#trakt=biskupi    historia traktu
+    /purda/#liczby           gmina w liczbach
+    /purda/#qr=purda         wejście z tabliczki (karta + odznaka terenowa)
 
 Identyfikatory miejsc: zgnilocha, baldy, butryny, nowa-wies, gilawy, purda,
 smutna-gora, patrycki-mlyn, klewki, klebark-wielki. Traktów: wedrowca, kapitula,
