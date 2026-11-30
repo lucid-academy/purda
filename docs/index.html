@@ -1486,7 +1486,7 @@ a.btn{text-decoration:none}
           <polyline class="poswiata" id="trasa-poswiata" points=""></polyline>
           <polyline id="trasa-linia" points=""></polyline>
         </svg>
-        <span class="mapa__napis" style="left:67%;top:60.5%" aria-hidden="true">Jezioro Kośno</span>
+        <span class="mapa__napis" style="left:55.3%;top:57.5%;transform:translate(-50%,-50%) rotate(-90deg)" aria-hidden="true">Jezioro Kośno</span>
         <div class="mapa__piny" id="piny"></div>
       </div>
 
@@ -2323,7 +2323,7 @@ const LICZBY = {
    pole `demonologia` z MONSTERS strony B, filmy ze strony B.        */
 const MIEJSCA = [
 {
-  id:'klewki', x:33, y:17, nazwa:"Klewki",
+  id:'klewki', x:28.8, y:20.6, nazwa:"Klewki",
   ciekawostka:"Klewki należą do najstarszych wsi w okolicy: w 1352 r. kapituła warmińska nadała Prusowi Klaukowi Hohnebergowi 40 łanów na prawie chełmińskim — rok przed lokacją Olsztyna. Od jego imienia wieś nazwano Klaukendorf. Klauko zbudował osadę na przesmyku między jeziorami Klebarskim i Linowskim, a na łączącej je strudze postawił młyn.",
   pytanie:"W jakiej miejscowości odbywały się mistrzostwa Polski w brydżu sportowym, warcabach i wędkarstwie podlodowym?",
   odp:["Klebark Wielki","Klewki","Butryny"], dobra:1,
@@ -2344,7 +2344,7 @@ const MIEJSCA = [
   }
 },
 {
-  id:'klebark-wielki', x:26, y:15, nazwa:"Klebark Wielki",
+  id:'klebark-wielki', x:35, y:13.5, nazwa:"Klebark Wielki",
   ciekawostka:"Wieś lokowała kapituła warmińska 27 maja 1357 r. — zasadźcą był Prus Johannes, a osada miała liczyć 60 łanów. Jako administrator dóbr kapituły Mikołaj Kopernik osadzał tu polskich kolonistów w 1517 i 1521 r. W 1587 r. kapituła podzieliła osadę na dwie wsie: Klebark Wielki i Klebark Mały. Tu urodził się Jan Liszewski (1852–1894), założyciel „Gazety Olsztyńskiej”.",
   pytanie:"Który z wielkich Polaków przebywał w Klebarku Wielkim?",
   odp:["Mikołaj Kopernik","Jan Matejko","Adam Mickiewicz"], dobra:0,
@@ -2368,7 +2368,7 @@ const MIEJSCA = [
   }
 },
 {
-  id:'patrycki-mlyn', x:41, y:25, nazwa:"Patrycki Młyn",
+  id:'patrycki-mlyn', x:45.5, y:21.5, nazwa:"Patrycki Młyn",
   ciekawostka:"Młyn w Patrykach nad Kośną ma obecny kształt od ok. 1880 r. Pracował do 1983 r., a jego koło — do 1967 r. Stalowe koło podsiębierne o średnicy 5 m, na które woda napiera od dołu, to najpewniej ostatnie tak duże koło tego typu w województwie. Samą wieś kapituła nadała ok. 1350 r. Prusowi Petrikowi; od jego imienia pochodzi nazwa.",
   pytanie:"Z czego słynie Patrycki Młyn?",
   odp:["Największe jezioro w gminie","Pięciometrowe koło podsiębierne nad Kośną","Najstarszy kościół"], dobra:1,
@@ -3129,7 +3129,7 @@ function otworzLiczby(){
 const XP_ZA_TEREN = 50;
 
 /** Po której stronie pinu stoi nazwa (domyślnie pod spodem). */
-const ETYKIETY_PINOW = { 'klebark-wielki':'gora', klewki:'prawo', 'patrycki-mlyn':'lewo', 'smutna-gora':'dol-lewo', 'nowa-wies':'prawo', butryny:'lewo' };
+const ETYKIETY_PINOW = { 'klebark-wielki':'prawo', 'patrycki-mlyn':'prawo', 'smutna-gora':'dol-lewo', 'nowa-wies':'prawo', butryny:'lewo' };
 
 function komunikat(tekst){
   let k = $('#komunikat');
