@@ -6,7 +6,6 @@ Pomysł gry, plansza i pytania pochodzą od uczennic Szkoły Podstawowej
 w Klebarku Wielkim. Stronę złożyła i rozwija Lucid Academy.
 
 **Strona: https://lucid-academy.github.io/purda/**
-Poprzednie demo (archiwum): https://lucid-academy.github.io/purda/old/
 
 ## Wersja 1.0 (listopad 2026)
 
@@ -19,6 +18,8 @@ Poprzednie demo (archiwum): https://lucid-academy.github.io/purda/old/
   w stałym kadrze z powiększeniem; mapa bez zniekształconych napisów.
 - Muzyka pod mapą (kompozycja własna, pętla bez szwu) z osobnym wyłącznikiem.
 - Fonty serwowane z repozytorium — strona nie łączy się z serwerami Google.
+- Kolorystyka „Warmia nocą” (granat, złoto, turkus wody, zieleń lasu, cegła)
+  i stopka Lucid Academy.
 
 ## Adresy do udostępniania
 
@@ -46,7 +47,6 @@ odpowiedzi, ukończone trakty, pobrania GPX i otwarcia Map Google.
     docs/media/foto/       zdjęcia miejscowości
     docs/media/gpx/        pliki GPX traktów
     docs/media/druk/       tabliczki z kodami QR do druku (PDF, A5)
-    docs/old/              poprzednie demo, bez zmian (własny zapis postępu)
 
 Bez budowania i bez zależności. GitHub Pages serwuje katalog `docs/`
 z gałęzi `main`.
@@ -58,7 +58,7 @@ z gałęzi `main`.
   Mazursko-Warmińskie 2014, nr 3.
 - Dane liczbowe: purda.pl, GUS (Bank Danych Lokalnych, NSP 2011 i 2021).
 - Fotografie: J. Laskowski, W. Katarzyński, P. Czułowski (z monografii gminy) —
-  przed publikacją poza wersją demonstracyjną potrzebna zgoda autorów lub gminy.
+  przed szerszą publikacją potrzebna zgoda autorów lub gminy.
   Mapa K. Hennenbergera — domena publiczna.
 - Ilustracje, filmy i tła aren wygenerowano z pomocą AI.
 - Muzyka: kompozycja własna Lucid Academy.

@@ -33,25 +33,33 @@
    ============================================================ */
 :root{
   /* --- tła i płaszczyzny --- */
-  --bg:#0a0a0c;
-  --bg-2:#17130f;
-  --panel:rgba(22,19,15,.88);
-  --panel-solid:#16130f;
-  --line:rgba(246,223,176,.18);
-  --line-soft:rgba(246,223,176,.08);
+  --bg:#060c12;
+  --bg-2:#0c1822;
+  --panel:rgba(11,21,30,.88);
+  --panel-solid:#0d1923;
+  --line:rgba(150,205,230,.18);
+  --line-soft:rgba(150,205,230,.08);
 
   /* --- tekst --- */
-  --ink:#f0e6d2;
-  --ink-mut:#b8ad98;
+  --ink:#edf2ee;
+  --ink-mut:#a5b4b8;
 
   /* --- akcenty --- */
-  --gold:#c6a664;
-  --gold-hi:#e2c98d;
-  --cegla:#c25a3f;
-  --mosiadz:#b58a3e;
-  --mech:#7d8f5c;
-  --czerwien:#a8352f;
-  --trasa:#d6b46a;
+  --gold:#dcb55c;
+  --gold-hi:#f3d68b;
+  --cegla:#e2694b;
+  --mosiadz:#c89a45;
+  --mech:#4fb37f;
+  --czerwien:#c8473b;
+  --trasa:#e6c06a;
+  --woda:#3fc1cf;
+  --woda-hi:#8be4ea;
+  --fiolet:#a66cff;
+  --fiolet-hi:#c9a2ff;
+  --zloto-rgb:220,181,92;
+  --woda-rgb:63,193,207;
+  --las-rgb:95,191,139;
+  --cegla-rgb:226,105,75;
 
   /* --- typografia --- */
   --font-nag:'Cinzel',Georgia,'Times New Roman',serif;
@@ -124,7 +132,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   text-align:center;
 }
-.btn:hover{background:rgba(246,223,176,.16);border-color:var(--gold)}
+.btn:hover{background:rgba(150,205,230,.16);border-color:var(--gold)}
 .btn:active{transform:translateY(1px)}
 
 .btn--primary{
@@ -133,7 +141,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   color:#fff;
   font-weight:600;
 }
-.btn--primary:hover{background:#d1684c;border-color:transparent}
+.btn--primary:hover{background:#f07c5d;border-color:transparent}
 
 .btn--icon{
   width:40px;height:40px;padding:0;
@@ -191,7 +199,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   position:absolute;inset:-14% -18%;
   z-index:-1;
   background:radial-gradient(ellipse at center,
-             rgba(4,4,6,.88) 0%,rgba(4,4,6,.55) 52%,rgba(4,4,6,0) 76%);
+             rgba(2,6,10,.88) 0%,rgba(2,6,10,.55) 52%,rgba(2,6,10,0) 76%);
   transition:opacity 1s ease;
 }
 /* po starcie filmu napisy schodzą z drogi */
@@ -244,15 +252,15 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   padding:8px 16px;
   font-size:.76rem;font-weight:500;
   color:var(--ink-mut);
-  background:rgba(8,8,10,.5);
-  border-color:rgba(246,223,176,.12);
+  background:rgba(4,9,14,.5);
+  border-color:rgba(150,205,230,.12);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   opacity:.6;
   transition:opacity var(--t),background var(--t),color var(--t);
 }
 .btn--cichy:hover,.btn--cichy:focus-visible{
   opacity:1;color:var(--ink);
-  background:rgba(8,8,10,.82);
+  background:rgba(4,9,14,.82);
 }
 
 /* ============================================================
@@ -264,7 +272,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:flex;align-items:center;gap:var(--sp-3);
   flex-wrap:wrap;
   padding:var(--sp-2) var(--sp-3);
-  background:rgba(10,10,12,.92);
+  background:rgba(5,11,17,.92);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line-soft);
 }
@@ -285,7 +293,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 .xp-tor{
   width:76px;height:7px;
-  background:rgba(246,223,176,.14);
+  background:rgba(150,205,230,.14);
   border-radius:var(--r-pill);
   overflow:hidden;
 }
@@ -458,7 +466,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-size:.62rem;font-weight:600;
   letter-spacing:.02em;
   color:var(--ink);
-  background:rgba(10,10,12,.88);
+  background:rgba(5,11,17,.88);
   padding:2px 7px;
   border-radius:var(--r-s);
   white-space:nowrap;
@@ -511,7 +519,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 .staty{display:grid;gap:3px}
 .stat{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:var(--sp-2);font-size:.68rem}
-.stat__tor{height:5px;background:rgba(246,223,176,.14);border-radius:var(--r-pill);overflow:hidden}
+.stat__tor{height:5px;background:rgba(150,205,230,.14);border-radius:var(--r-pill);overflow:hidden}
 .stat__tor i{display:block;height:100%;background:linear-gradient(90deg,var(--mosiadz),var(--gold-hi))}
 
 .postac__ekwipunek{
@@ -535,7 +543,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .modal__tlo{
   position:absolute;inset:0;
-  background:rgba(4,4,6,.82);
+  background:rgba(2,6,10,.82);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
 .modal__panel{
@@ -563,7 +571,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   position:absolute;top:var(--sp-3);right:var(--sp-3);z-index:3;
   width:36px;height:36px;
   border-radius:50%;
-  background:rgba(10,10,12,.7);
+  background:rgba(5,11,17,.7);
   border:1px solid var(--line);
   font-size:1.2rem;line-height:1;
   display:grid;place-items:center;
@@ -576,7 +584,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .media img,.media video{width:100%;height:auto;max-height:52vh;object-fit:cover}
 .media::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,transparent 55%,rgba(22,19,15,.95) 100%);
+  background:linear-gradient(to bottom,transparent 55%,rgba(11,21,30,.95) 100%);
 }
 .media__podpis{
   position:absolute;left:var(--sp-3);right:var(--sp-3);bottom:var(--sp-2);z-index:2;
@@ -586,11 +594,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .media__dzwiek{
   position:absolute;top:var(--sp-3);left:var(--sp-3);z-index:3;
   width:36px;height:36px;border-radius:50%;
-  background:rgba(10,10,12,.7);
+  background:rgba(5,11,17,.7);
   border:1px solid var(--line);
   display:grid;place-items:center;font-size:.9rem;
 }
-.media__dzwiek:hover{background:rgba(246,223,176,.2)}
+.media__dzwiek:hover{background:rgba(150,205,230,.2)}
 
 /* --- treść modalu --- */
 .modal__tresc{padding:var(--sp-4)}
@@ -638,7 +646,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
      przy `contain` kadr nie sięga krawędzi, więc gradient tylko brudzi */
   .media::after{display:none}
   .media__podpis{
-    background:rgba(4,4,6,.72);
+    background:rgba(2,6,10,.72);
     padding:3px 8px;border-radius:var(--r-s);
     left:var(--sp-2);right:var(--sp-2);
   }
@@ -710,7 +718,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-size:.86rem;
 }
 .blok strong{color:var(--gold);font-weight:600}
-.blok--ostrzezenie{border-color:rgba(168,53,47,.4);background:rgba(168,53,47,.1)}
+.blok--ostrzezenie{border-color:rgba(200,71,59,.4);background:rgba(200,71,59,.1)}
 
 /* Statystyki + wrażliwości + odporności. W pionie jeden pod drugim,
    w poziomie obok siebie — patrz reguła w sekcji karty dwukolumnowej. */
@@ -759,8 +767,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-size:.9rem;
   line-height:1.4;
 }
-.quiz__opcje .btn.dobra{background:rgba(125,143,92,.3);border-color:var(--mech)}
-.quiz__opcje .btn.zla{background:rgba(168,53,47,.25);border-color:var(--czerwien)}
+.quiz__opcje .btn.dobra{background:rgba(79,179,127,.3);border-color:var(--mech)}
+.quiz__opcje .btn.zla{background:rgba(200,71,59,.25);border-color:var(--czerwien)}
 .quiz__opcje .btn:disabled{cursor:default;opacity:.75}
 
 .reakcja{
@@ -770,8 +778,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-size:.88rem;
   border:1px solid transparent;
 }
-.reakcja--ok{background:rgba(125,143,92,.18);border-color:var(--mech)}
-.reakcja--zle{background:rgba(168,53,47,.16);border-color:var(--czerwien)}
+.reakcja--ok{background:rgba(79,179,127,.18);border-color:var(--mech)}
+.reakcja--zle{background:rgba(200,71,59,.16);border-color:var(--czerwien)}
 
 .modal__stopka{
   display:flex;flex-wrap:wrap;gap:var(--sp-2);
@@ -855,7 +863,7 @@ p.finisz__wynik{
   text-align:left;
   border-radius:var(--r-s);
   border:1px solid var(--line-soft);
-  background:rgba(246,223,176,.03);
+  background:rgba(150,205,230,.03);
   transition:background var(--t),border-color var(--t),box-shadow var(--t);
 }
 .trakt:hover{border-color:var(--line);background:var(--line-soft)}
@@ -872,7 +880,7 @@ p.finisz__wynik{
 .trakt__licznik{font-size:.68rem;font-weight:600;color:var(--ink-mut);font-variant-numeric:tabular-nums}
 .trakt[aria-pressed="true"]{
   border-color:var(--gold);
-  background:rgba(198,166,100,.12);
+  background:rgba(220,181,92,.12);
   box-shadow:inset 3px 0 0 var(--gold);
 }
 .trakt[aria-pressed="true"] .trakt__znak{background:var(--gold);color:#1a1408;border-color:var(--gold)}
@@ -1012,7 +1020,7 @@ p.finisz__wynik{
 .arena--sukces .arena__materializacja{animation:arena-rozblysk .6s ease-out}
 @keyframes arena-rozblysk{0%,100%{filter:brightness(1)}35%{filter:brightness(1.7) drop-shadow(0 0 18px var(--blask))}}
 .arena__pomin{position:absolute;z-index:5;bottom:8px;left:50%;transform:translateX(-50%);padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#071317db;font-size:.68rem;color:var(--ink-mut)}
-.arena__dzialania{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px;border:1px solid var(--line);border-radius:20px;background:repeating-linear-gradient(94deg,#0000 0 5px,#e4c28504 6px 7px),linear-gradient(#17251ff2,#101b18fa);scrollbar-width:thin}
+.arena__dzialania{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px;border:1px solid var(--line);border-radius:20px;background:repeating-linear-gradient(94deg,#0000 0 5px,#96cde604 6px 7px),linear-gradient(#0f1d27f2,#0a151dfa);scrollbar-width:thin}
 .arena__sekcja + .arena__sekcja{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
 .arena__sekcja-tytul{font-family:var(--font-txt);font-size:.67rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:10px}
 .arena__miejscowosc{font-size:1.4rem;margin-bottom:12px}
@@ -1025,7 +1033,7 @@ p.finisz__wynik{
 .arena__trakty li{font-size:.68rem;color:var(--gold-hi);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
 .arena__quiz{margin-top:18px}
 .arena__dzialania .quiz__pytanie{font-size:.95rem}
-.arena__dzialania .quiz__opcje .btn{padding:11px 14px;background:#081713d9;font-size:.84rem;border-color:#a58b5855}
+.arena__dzialania .quiz__opcje .btn{padding:11px 14px;background:#07131bd9;font-size:.84rem;border-color:#8fb8c855}
 .arena__dzialania .quiz__opcje .btn.dobra{background:#54734b66}.arena__dzialania .quiz__opcje .btn.zla{background:#8f382e55}
 .arena__dzialania .btn:disabled{cursor:default;opacity:.65}
 .arena__dzialania .naglowek-lore{margin-bottom:12px}.arena__dzialania .szkic{display:none}
@@ -1078,7 +1086,7 @@ p.finisz__wynik{
 /* --- przyciski --- */
 a.btn{text-decoration:none}
 .btn--maly{padding:7px 13px;font-size:.74rem;gap:6px}
-.btn--zloty{border-color:rgba(198,166,100,.55);color:var(--gold-hi)}
+.btn--zloty{border-color:rgba(220,181,92,.55);color:var(--gold-hi)}
 .btn--hud{height:40px;padding:0 14px;font-size:.78rem;gap:8px;flex:0 0 auto}
 .ikona{width:16px;height:16px;fill:currentColor;flex:0 0 auto}
 .btn--hud .ikona{color:var(--gold)}
@@ -1121,7 +1129,7 @@ a.btn{text-decoration:none}
 .foto__lupa{
   position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;
   display:grid;place-items:center;font-size:.9rem;color:var(--ink);
-  background:rgba(10,10,12,.66);border:1px solid var(--line);
+  background:rgba(5,11,17,.66);border:1px solid var(--line);
 }
 .foto figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-size:.66rem;color:var(--ink-mut);line-height:1.4}
 .foto__nast{flex:0 0 auto;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:.66rem;font-weight:600;color:var(--gold-hi);font-variant-numeric:tabular-nums}
@@ -1129,7 +1137,7 @@ a.btn{text-decoration:none}
 .foto__brak{
   display:flex;align-items:center;gap:10px;min-height:64px;
   padding:12px 14px;font-size:.74rem;line-height:1.4;color:var(--ink-mut);
-  background:repeating-linear-gradient(45deg,rgba(246,223,176,.035) 0 8px,transparent 8px 16px);
+  background:repeating-linear-gradient(45deg,rgba(150,205,230,.035) 0 8px,transparent 8px 16px);
 }
 .foto__brak-znak{font-size:1.3rem;color:var(--gold)}
 
@@ -1146,7 +1154,7 @@ a.btn{text-decoration:none}
 .powiekszenie{
   position:fixed;inset:0;z-index:300;
   display:grid;place-items:center;padding:60px 16px 24px;
-  background:rgba(4,4,6,.93);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  background:rgba(2,6,10,.93);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   cursor:zoom-out;animation:powieksz-wjazd .25s ease;
 }
 .powiekszenie figure{margin:0;display:grid;justify-items:center;gap:10px;max-width:min(1280px,96vw)}
@@ -1155,7 +1163,7 @@ a.btn{text-decoration:none}
 .powiekszenie__zamknij{
   position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;
   display:grid;place-items:center;font-size:1.1rem;
-  background:rgba(10,10,12,.7);border:1px solid var(--line);
+  background:rgba(5,11,17,.7);border:1px solid var(--line);
 }
 .powiekszenie__zamknij:hover{background:var(--czerwien)}
 @keyframes powieksz-wjazd{from{opacity:0}to{opacity:1}}
@@ -1165,8 +1173,8 @@ a.btn{text-decoration:none}
 .praktycznie__dawna{font-size:.7rem;color:var(--ink-mut)}
 .odznaka-teren{
   display:inline-flex;align-items:center;gap:6px;margin:-4px 0 10px;padding:4px 11px;
-  border:1px solid var(--mech);border-radius:999px;background:rgba(125,143,92,.2);
-  font-size:.7rem;font-weight:600;color:#dbe6c8;
+  border:1px solid var(--mech);border-radius:999px;background:rgba(79,179,127,.2);
+  font-size:.7rem;font-weight:600;color:#c9f0da;
 }
 
 /* --- trakty w panelu bocznym --- */
@@ -1195,64 +1203,155 @@ a.btn{text-decoration:none}
 /* --- skrót danych gminy w panelu bocznym --- */
 .liczby-skrot{padding:var(--sp-3);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m)}
 .liczby-skrot__siatka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
-.liczby-skrot__siatka div{display:grid;gap:2px;padding:8px 4px;border-radius:10px;background:var(--line-soft);text-align:center}
-.liczby-skrot__siatka b{font-family:var(--font-nag);font-size:1.02rem;font-weight:600;line-height:1.15;color:var(--gold-hi)}
+.liczby-skrot__siatka div{
+  --akcent:var(--zloto-rgb);
+  display:grid;gap:2px;padding:9px 4px;border-radius:12px;text-align:center;
+  background:linear-gradient(160deg,rgba(var(--akcent),.16),rgba(var(--akcent),.03));
+  border:1px solid rgba(var(--akcent),.25);
+}
+.liczby-skrot__siatka div:nth-child(2){--akcent:var(--woda-rgb)}
+.liczby-skrot__siatka div:nth-child(3){--akcent:var(--las-rgb)}
+.liczby-skrot__siatka b{font-family:var(--font-txt);font-size:1.08rem;font-weight:700;line-height:1.15;color:rgb(var(--akcent));font-variant-numeric:tabular-nums}
 .liczby-skrot__siatka span{font-size:.6rem;line-height:1.25;color:var(--ink-mut)}
 .liczby-skrot .btn{width:100%;padding:8px 14px;font-size:.76rem}
 
 /* --- panel „Gmina Purda w liczbach” --- */
-.liczby{max-width:940px;margin-inline:auto}
-.kafle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}
-@media (min-width:760px){.kafle{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.kafel{display:grid;align-content:start;gap:3px;padding:12px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(246,223,176,.04)}
-.kafel__liczba{font-family:var(--font-nag);font-size:1.45rem;font-weight:600;line-height:1.1;color:var(--gold-hi);font-variant-numeric:tabular-nums}
-.kafel__liczba small{font-family:var(--font-txt);font-size:.72rem;font-weight:500;color:var(--ink-mut)}
-.kafel__opis{font-size:.76rem;line-height:1.35;color:var(--ink)}
-.kafel__zrodlo{font-size:.6rem;letter-spacing:.04em;color:var(--ink-mut)}
-.wykresy{display:grid;gap:4px 28px}
-@media (min-width:760px){.wykresy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.liczby{max-width:980px;margin-inline:auto}
+.liczby__podtytul{margin:-4px 0 14px;font-size:.8rem;color:var(--ink-mut)}
+.ikona-linia{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+/* wyróżniona liczba: mieszkańcy + wykres zmian w czasie */
+.hero-liczba{
+  position:relative;overflow:hidden;
+  display:grid;gap:10px 28px;align-items:center;
+  padding:18px 20px;border-radius:20px;
+  border:1px solid rgba(var(--zloto-rgb),.28);
+  background:
+    radial-gradient(120% 160% at 0% 0%,rgba(var(--zloto-rgb),.18),transparent 55%),
+    radial-gradient(120% 160% at 100% 100%,rgba(var(--woda-rgb),.16),transparent 55%),
+    rgba(255,255,255,.02);
+  box-shadow:0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+  animation:liczby-wjazd .6s cubic-bezier(.2,.8,.2,1) both;
+}
+@media (min-width:760px){.hero-liczba{grid-template-columns:minmax(220px,.8fr) 1.4fr}}
+.hero-liczba__etykieta{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--zloto-rgb))}
+.hero-liczba__wartosc{
+  margin:2px 0 6px;font-family:var(--font-txt);font-weight:700;line-height:1;
+  font-size:clamp(2.8rem,7vw,4.4rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(120deg,#fff 10%,var(--gold-hi) 55%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(var(--zloto-rgb),.25));
+}
+.hero-liczba__zmiana{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:.76rem;font-weight:600;color:#9fe8c0;
+  background:rgba(var(--las-rgb),.16);border:1px solid rgba(var(--las-rgb),.4);
+}
+.hero-liczba__opis{margin-top:8px;font-size:.7rem;color:var(--ink-mut)}
+.hero-liczba__wykres{margin:0;min-width:0}
+.hero-liczba__wykres .sekcja-tytul{margin-top:0}
+.wykres-pole{display:block;width:100%;height:auto;overflow:visible}
+.wykres-pole__linia{fill:none;stroke:rgb(var(--woda-rgb));stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:100;stroke-dashoffset:0;animation:rysuj-linie 1.4s .2s cubic-bezier(.3,.7,.2,1) both}
+.wykres-pole__pole{animation:liczby-pojaw 1s .5s ease both}
+.punkt__znak{fill:var(--panel-solid);stroke:rgb(var(--woda-rgb));stroke-width:2.5;transition:r var(--t),fill var(--t)}
+.punkt:hover .punkt__znak,.punkt:focus-visible .punkt__znak{fill:rgb(var(--woda-rgb))}
+.punkt__wartosc{font-family:var(--font-txt);font-size:12.5px;font-weight:600;fill:var(--ink)}
+.punkt{cursor:default;animation:liczby-pojaw .5s both;animation-delay:calc(.5s + var(--i) * .12s)}
+.punkt:focus{outline:none}
+.punkt:focus-visible .punkt__znak{stroke:#fff}
+
+/* kafle w siatce „bento” */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media (min-width:760px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kafel{
+  --akcent:var(--zloto-rgb);
+  position:relative;overflow:hidden;
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px;border-radius:16px;
+  border:1px solid rgba(var(--akcent),.24);
+  background:linear-gradient(160deg,rgba(var(--akcent),.15),rgba(var(--akcent),.02) 60%),rgba(255,255,255,.015);
+  transition:transform var(--t),border-color var(--t),box-shadow var(--t);
+  animation:liczby-wjazd .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i) * .06s);
+}
+.kafel:hover{transform:translateY(-3px);border-color:rgba(var(--akcent),.55);box-shadow:0 14px 34px rgba(var(--akcent),.16)}
+.kafel--szeroki{grid-column:span 2;align-items:center}
+.kafel__ikona{
+  display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:12px;
+  color:rgb(var(--akcent));background:rgba(var(--akcent),.14);border:1px solid rgba(var(--akcent),.3);
+}
+.kafel__tresc{min-width:0;flex:1}
+.kafel__liczba{
+  font-family:var(--font-txt);font-weight:700;font-size:1.7rem;line-height:1.05;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;color:#fff;
+}
+.kafel__liczba small{margin-left:4px;font-size:.78rem;font-weight:600;color:rgb(var(--akcent))}
+.kafel__opis{margin-top:4px;font-size:.76rem;line-height:1.35;color:var(--ink)}
+.kafel__zrodlo{margin-top:6px;font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mut)}
+.pierscien{flex:0 0 auto;width:84px;height:84px;transform:rotate(-90deg)}
+.pierscien__tor{fill:none;stroke:rgba(255,255,255,.08);stroke-width:6}
+.pierscien__luk{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--proc));
+  animation:pierscien-luk 1.3s .4s cubic-bezier(.3,.7,.2,1) both;filter:drop-shadow(0 0 6px rgba(var(--las-rgb),.6))}
+
+.liczby__wniosek{
+  display:flex;gap:12px;align-items:flex-start;margin:4px 0 14px;padding:12px 14px;border-radius:14px;
+  font-size:.82rem;line-height:1.5;color:var(--ink);
+  background:rgba(var(--woda-rgb),.08);border:1px solid rgba(var(--woda-rgb),.25);
+}
+.liczby__wniosek .ikona-linia{color:rgb(var(--woda-rgb));margin-top:1px}
+
+.liczby__dol{display:grid;gap:12px}
+@media (min-width:760px){.liczby__dol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.karta-liczb{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.karta-liczb .sekcja-tytul{margin-top:0}
+
 .wykres{margin:0}
 .wykres svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}
 .wykres__os{stroke:var(--line);stroke-width:1}
 .slupek{cursor:default}
-.slupek__znak{fill:var(--gold);transition:fill var(--t)}
-.slupek:hover .slupek__znak,.slupek:focus-visible .slupek__znak{fill:var(--gold-hi)}
+.slupek__znak{transform-box:fill-box;transform-origin:50% 100%;animation:slupek-rosnie .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i) * .1s);transition:filter var(--t)}
+.slupek:hover .slupek__znak,.slupek:focus-visible .slupek__znak{filter:brightness(1.18) drop-shadow(0 0 8px rgba(var(--zloto-rgb),.5))}
 .slupek__wartosc{font-family:var(--font-txt);font-size:12.5px;font-weight:600;fill:var(--ink)}
 .slupek__etykieta{font-family:var(--font-txt);font-size:12px;fill:var(--ink-mut)}
-.wykres__tabela{margin-top:4px;font-size:.74rem}
-.wykres__tabela summary{width:max-content;cursor:pointer;font-size:.72rem;color:var(--gold-hi)}
+.wykres__tabela{margin-top:6px;font-size:.74rem}
+.wykres__tabela summary{width:max-content;cursor:pointer;font-size:.72rem;color:var(--woda-hi)}
 .wykres__tabela table{width:100%;margin-top:6px;border-collapse:collapse}
 .wykres__tabela th,.wykres__tabela td{padding:5px 8px;text-align:left;border-bottom:1px solid var(--line-soft)}
 .wykres__tabela th{font-size:.68rem;font-weight:500;color:var(--ink-mut)}
 .wykres__tabela td:nth-child(2){font-variant-numeric:tabular-nums}
-.wykres__komentarz{margin:8px 0 12px;font-size:.8rem;line-height:1.5;color:var(--ink-mut)}
 .dymek{
-  position:fixed;z-index:260;max-width:260px;padding:7px 10px;pointer-events:none;
-  border:1px solid var(--line);border-radius:8px;background:rgba(10,10,12,.95);box-shadow:var(--cien-s);
+  position:fixed;z-index:260;max-width:260px;padding:8px 11px;pointer-events:none;
+  border:1px solid rgba(var(--woda-rgb),.35);border-radius:10px;background:rgba(5,11,17,.96);box-shadow:var(--cien-s);
   font-size:.76rem;line-height:1.4;color:var(--ink);
 }
 .dymek span{font-size:.66rem;color:var(--ink-mut)}
 
-.os-czasu{list-style:none;margin:4px 0 6px;padding:0}
-.os-czasu li{display:grid;grid-template-columns:78px 14px minmax(0,1fr);gap:10px;align-items:start;padding:5px 0;font-size:.8rem;line-height:1.4}
-.os-czasu__rok{text-align:right;font-family:var(--font-nag);font-size:.78rem;font-weight:600;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.os-czasu{list-style:none;margin:4px 0 0;padding:0}
+.os-czasu li{display:grid;grid-template-columns:74px 14px minmax(0,1fr);gap:10px;align-items:start;padding:5px 0;font-size:.79rem;line-height:1.4;
+  animation:liczby-wjazd .45s both;animation-delay:calc(.4s + var(--i) * .04s)}
+.os-czasu__rok{text-align:right;font-family:var(--font-txt);font-size:.76rem;font-weight:700;color:rgb(var(--cegla-rgb));font-variant-numeric:tabular-nums}
 .os-czasu__kropka{position:relative;align-self:stretch}
-.os-czasu__kropka::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--line);transform:translateX(-50%)}
-.os-czasu__kropka::after{content:"";position:absolute;left:50%;top:.42em;width:9px;height:9px;border-radius:50%;background:var(--panel-solid);border:2px solid var(--gold);transform:translateX(-50%)}
+.os-czasu__kropka::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:linear-gradient(rgb(var(--cegla-rgb)),rgb(var(--zloto-rgb)));opacity:.45;transform:translateX(-50%)}
+.os-czasu__kropka::after{content:"";position:absolute;left:50%;top:.4em;width:9px;height:9px;border-radius:50%;background:var(--panel-solid);border:2px solid rgb(var(--cegla-rgb));box-shadow:0 0 10px rgba(var(--cegla-rgb),.6);transform:translateX(-50%)}
 .os-czasu li:first-child .os-czasu__kropka::before{top:.6em}
 .os-czasu li:last-child .os-czasu__kropka::before{bottom:auto;height:calc(.6em + 5px)}
 .os-czasu strong{font-weight:600;color:var(--ink)}
-@media (min-width:760px){
-  .os-czasu{display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:28px}
-  .os-czasu li:nth-child(6) .os-czasu__kropka::before{bottom:auto;height:calc(.6em + 5px)}
-  .os-czasu li:nth-child(7) .os-czasu__kropka::before{top:.6em}
+
+@keyframes liczby-wjazd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes liczby-pojaw{from{opacity:0}to{opacity:1}}
+@keyframes rysuj-linie{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes slupek-rosnie{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pierscien-luk{from{stroke-dashoffset:100}}
+@media (prefers-reduced-motion:reduce){
+  .hero-liczba,.kafel,.punkt,.os-czasu li,.wykres-pole__linia,.wykres-pole__pole,.slupek__znak,.pierscien__luk{animation:none}
+  .kafel:hover{transform:none}
 }
 
 /* --- krótki komunikat (np. odznaka z kodu QR) --- */
 .komunikat{
   position:fixed;left:50%;bottom:24px;z-index:320;transform:translate(-50%,16px);
   max-width:min(92vw,460px);padding:12px 18px;pointer-events:none;
-  border:1px solid var(--mech);border-radius:14px;background:rgba(22,19,15,.97);box-shadow:var(--cien);
+  border:1px solid var(--mech);border-radius:14px;background:rgba(11,21,30,.97);box-shadow:var(--cien);
   font-size:.84rem;line-height:1.45;color:var(--ink);
   opacity:0;transition:opacity .35s ease,transform .35s ease;
 }
@@ -1263,6 +1362,38 @@ a.btn{text-decoration:none}
   .foto__ramka:hover img{transform:none}
   .powiekszenie{animation:none}
 }
+
+/* --- stopka Lucid Academy --- */
+.stopka__la{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}
+.stopka__marka{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;text-align:left}
+.stopka__marka img{width:30px;height:auto;filter:drop-shadow(0 0 10px rgba(166,108,255,.55))}
+.stopka__marka b{
+  display:block;font-family:var(--font-txt);font-size:.8rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;line-height:1.25;
+  background:linear-gradient(90deg,var(--fiolet-hi),var(--fiolet));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stopka__marka small{display:block;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mut)}
+.stopka__kontakt a{color:var(--fiolet-hi);text-decoration:none}
+.stopka__kontakt a:hover{text-decoration:underline}
+.stopka__info p{margin:0}
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+  #gra .stopka{justify-content:space-between;align-items:center;gap:6px 28px;padding:8px 20px;text-align:left}
+  #gra .stopka__la{margin:0;flex:0 0 auto;justify-content:flex-start}
+  #gra .stopka__info{flex:1 1 560px;text-align:right}
+}
+.stopka__wersja{color:var(--ink)}
+
+/* wykresy na wąskim ekranie: większe podpisy (jednostki układu SVG skalują się w dół) */
+@media (max-width:560px){
+  .punkt__wartosc,.slupek__wartosc{font-size:16px}
+  .slupek__etykieta{font-size:15px}
+}
+
+/* --- akcenty nowej kolorystyki w HUD --- */
+.hud__brand span{background:linear-gradient(90deg,var(--gold-hi),var(--woda-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.xp-wypelnienie,.stat__tor i{background:linear-gradient(90deg,var(--gold),var(--woda))}
+.btn--hud{border-color:transparent;background:linear-gradient(var(--panel-solid),var(--panel-solid)) padding-box,linear-gradient(120deg,var(--gold),var(--woda)) border-box}
+.btn--hud:hover{border-color:transparent;background:linear-gradient(#12273a,#12273a) padding-box,linear-gradient(120deg,var(--gold-hi),var(--woda-hi)) border-box}
+.btn--hud .ikona{color:var(--woda-hi)}
 
 </style>
 </head>
@@ -1396,7 +1527,7 @@ a.btn{text-decoration:none}
       <h2 class="trakty__tytul" id="liczby-skrot-tytul">Gmina w liczbach</h2>
       <div class="liczby-skrot__siatka">
         <div><b>318</b><span>km² powierzchni</span></div>
-        <div><b>9 tys.</b><span>mieszkańców (2024)</span></div>
+        <div><b>9026</b><span>mieszkańców (2024)</span></div>
         <div><b>50%+</b><span>terenu to lasy</span></div>
       </div>
       <button class="btn" type="button" data-liczby>Zobacz dane gminy</button>
@@ -1405,10 +1536,17 @@ a.btn{text-decoration:none}
   </main>
 
   <footer class="stopka">
-    <p>Wędrówki po gminie Purda · wersja demonstracyjna 1.0 (listopad 2026) · Lucid Academy</p>
-    <p>Pomysł gry, plansza i pytania: uczennice Szkoły Podstawowej w Klebarku Wielkim.</p>
-    <p>Fotografie: J. Laskowski, W. Katarzyński, P. Czułowski (z monografii gminy Purda); mapa K. Hennenbergera — domena publiczna. Ilustracje i filmy wygenerowano z pomocą AI. Muzyka: kompozycja własna Lucid Academy.</p>
-    <p>Dane: purda.pl, GUS · <a href="media/druk/tabliczki-qr.pdf">Tabliczki z kodami QR (PDF)</a> · <a href="old/">Poprzednia wersja demo</a></p>
+    <div class="stopka__la">
+      <a class="stopka__marka" href="https://www.lucidacademy.pl" target="_blank" rel="noopener">
+        <img src="media/la-znak.png" alt="" width="30" height="38">
+        <span><b>Lucid Academy</b><small>opracowanie i realizacja</small></span>
+      </a>
+      <span class="stopka__kontakt"><a href="https://www.lucidacademy.pl" target="_blank" rel="noopener">www.lucidacademy.pl</a> · <a href="mailto:piotr.jarczyk.ai@gmail.com">piotr.jarczyk.ai@gmail.com</a></span>
+    </div>
+    <div class="stopka__info">
+      <p class="stopka__wersja">Wędrówki po gminie Purda · v1.0 · listopad 2026 · Dane: purda.pl, GUS · <a href="media/druk/tabliczki-qr.pdf">Tabliczki z kodami QR (PDF)</a></p>
+      <p>Pomysł gry, plansza i pytania: uczennice Szkoły Podstawowej w Klebarku Wielkim · Fotografie: J. Laskowski, W. Katarzyński, P. Czułowski (z monografii gminy Purda) · Mapa K. Hennenbergera — domena publiczna · Ilustracje i filmy wygenerowano z pomocą AI · Muzyka: kompozycja własna Lucid Academy</p>
+    </div>
   </footer>
 </div>
 
@@ -1982,60 +2120,78 @@ const TRASY_WG_ID = new Map(TRASY.map(t=>[t.id, t]));
 const LICZBY = {
  "kafelki": [
   {
-   "w": 318,
-   "f": "318",
-   "j": "km²",
-   "o": "powierzchnia gminy",
-   "z": "purda.pl"
-  },
-  {
    "w": 9026,
    "f": "9026",
    "j": "",
    "o": "mieszkańców (stan na 31.12.2024)",
-   "z": "GUS, Bank Danych Lokalnych"
+   "z": "GUS, Bank Danych Lokalnych",
+   "ikona": "ludzie",
+   "akcent": "zloto",
+   "hero": true
+  },
+  {
+   "w": 318,
+   "f": "318",
+   "j": "km²",
+   "o": "powierzchnia gminy",
+   "z": "purda.pl",
+   "ikona": "obszar",
+   "akcent": "zloto"
   },
   {
    "w": 28,
    "f": "28",
    "j": "os./km²",
    "o": "gęstość zaludnienia (2024)",
-   "z": "GUS"
+   "z": "GUS",
+   "ikona": "gestosc",
+   "akcent": "zloto"
   },
   {
    "w": 24,
    "f": "24",
    "j": "",
    "o": "sołectwa i 45 miejscowości",
-   "z": "purda.pl"
-  },
-  {
-   "w": 50,
-   "f": "ponad 50",
-   "j": "%",
-   "o": "powierzchni gminy zajmują lasy",
-   "z": "purda.pl"
-  },
-  {
-   "w": 1247.84,
-   "f": "1247,84",
-   "j": "ha",
-   "o": "rezerwat „Jezioro Kośno” (od 1982 r.)",
-   "z": "purda.pl"
+   "z": "purda.pl",
+   "ikona": "wies",
+   "akcent": "cegla"
   },
   {
    "w": 47,
    "f": "47",
    "j": "",
    "o": "jezior w promieniu 10 km od Patryk",
-   "z": "purda.pl"
+   "z": "purda.pl",
+   "ikona": "woda",
+   "akcent": "woda"
+  },
+  {
+   "w": 50,
+   "f": "50",
+   "j": "%+",
+   "o": "ponad połowę powierzchni gminy zajmują lasy",
+   "z": "purda.pl",
+   "ikona": "las",
+   "akcent": "las",
+   "pierscien": 50
+  },
+  {
+   "w": 1247.84,
+   "f": "1247,84",
+   "j": "ha",
+   "o": "rezerwat „Jezioro Kośno” (od 1982 r.)",
+   "z": "purda.pl",
+   "ikona": "rezerwat",
+   "akcent": "woda"
   },
   {
    "w": 187.5,
    "f": "187,5",
    "j": "km",
    "o": "łączna długość 10 szlaków rowerowych opisanych przez gminę",
-   "z": "purda.pl"
+   "z": "purda.pl",
+   "ikona": "rower",
+   "akcent": "cegla"
   }
  ],
  "ludnosc": {
@@ -2758,27 +2914,49 @@ function otworzOpowiescTraktu(id){
 }
 
 /* ============================================================
-   GMINA PURDA W LICZBACH — kafle, wykresy, oś czasu (dane z LICZBY)
+   GMINA PURDA W LICZBACH — wyróżniona liczba, kafle, wykresy, oś czasu (dane z LICZBY)
    ============================================================ */
+const AKCENTY = { zloto:'220,181,92', woda:'63,193,207', las:'95,191,139', cegla:'226,105,75' };
+
+/** Proste ikony liniowe 24×24 (kolor z `currentColor`). */
+const IKONY = {
+  ludzie:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.3c3 .3 5.4 2.7 5.4 5.7"/>',
+  obszar:'<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/>',
+  gestosc:'<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>',
+  wies:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  woda:'<path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+  las:'<path d="M12 3l-5 7h3l-4 6h12l-4-6h3z"/><path d="M12 16v5"/>',
+  rezerwat:'<path d="M12 3c5 2 7 3 7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6s2-1 7-3z"/><path d="M9 12l2 2 4-4"/>',
+  rower:'<circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8"/><path d="M10 9l2 8"/><path d="M13.5 5H16l1 4"/>',
+  wniosek:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.3 1.7 1.5 2.5h5c.2-.8.7-1.7 1.5-2.5A6 6 0 0 0 12 3z"/>'
+};
+function ikona(nazwa){
+  return `<svg class="ikona-linia" viewBox="0 0 24 24" aria-hidden="true">${IKONY[nazwa] || ''}</svg>`;
+}
+
 function sciezkaSlupka(x, y, w, h, r){
   r = Math.min(r, w / 2, h);
   return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
 }
 
-function liczbaPl(v){ return v.toLocaleString('pl-PL'); }
+function liczbaPl(v, miejsca=0){
+  return v.toLocaleString('pl-PL', { minimumFractionDigits:miejsca, maximumFractionDigits:miejsca });
+}
+function miejscaPoPrzecinku(v){ const s = String(v); return s.includes('.') ? s.split('.')[1].length : 0; }
 
-function wykresSlupkowy(d){
+/** Słupki (jedna seria): zaokrąglone końce, gradient, wzrost przy otwarciu, podpowiedź i tabela. */
+function wykresSlupkowy(d, klucz){
   const W = 360, H = 196, gora = 26, dol = 32, bok = 8;
   const maks = Math.max(...d.dane.map(x=> x.v));
   const wys = v=> (H - gora - dol) * v / (maks * 1.08);
   const kolumna = (W - 2 * bok) / d.dane.length;
-  const szer = Math.min(54, kolumna * 0.42);
+  const szer = Math.min(54, kolumna * 0.46);
   const slupki = d.dane.map((x, i)=>{
     const h = wys(x.v), cx = bok + kolumna * (i + 0.5), y = H - dol - h;
     const opis = `${x.r}: ${liczbaPl(x.v)} ${d.jednostka}`;
-    return `<g class="slupek" tabindex="0" role="listitem" aria-label="${txt(opis)} (źródło: ${txt(x.z)})" data-tip="${txt(opis)}" data-tip-zrodlo="${txt('Źródło: ' + x.z)}">
+    return `<g class="slupek" tabindex="0" role="listitem" style="--i:${i}" aria-label="${txt(opis)} (źródło: ${txt(x.z)})" data-tip="${txt(opis)}" data-tip-zrodlo="${txt('Źródło: ' + x.z)}">
         <rect x="${(cx - kolumna / 2).toFixed(1)}" y="${gora}" width="${kolumna.toFixed(1)}" height="${H - gora - dol}" fill="transparent"></rect>
-        <path class="slupek__znak" d="${sciezkaSlupka(cx - szer / 2, y, szer, h, 4)}"></path>
+        <path class="slupek__znak" fill="url(#gr-${klucz})" d="${sciezkaSlupka(cx - szer / 2, y, szer, h, 4)}"></path>
         <text class="slupek__wartosc" x="${cx.toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle">${liczbaPl(x.v)}</text>
         <text class="slupek__etykieta" x="${cx.toFixed(1)}" y="${H - dol + 19}" text-anchor="middle">${txt(x.r)}</text>
       </g>`;
@@ -2786,13 +2964,59 @@ function wykresSlupkowy(d){
   return `<figure class="wykres">
       <figcaption class="sekcja-tytul">${txt(d.tytul)}</figcaption>
       <svg viewBox="0 0 ${W} ${H}" role="list" aria-label="${txt(d.tytul)}">
+        <defs><linearGradient id="gr-${klucz}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3d68b"/><stop offset="1" stop-color="#c8913a"/></linearGradient></defs>
         <line class="wykres__os" x1="${bok}" x2="${W - bok}" y1="${H - dol}" y2="${H - dol}"></line>${slupki}
       </svg>
-      <details class="wykres__tabela"><summary>Dane w tabeli</summary>
-        <table><thead><tr><th>Rok</th><th>Liczba (${txt(d.jednostka)})</th><th>Źródło</th></tr></thead>
-        <tbody>${d.dane.map(x=> `<tr><td>${txt(x.r)}</td><td>${liczbaPl(x.v)}</td><td>${txt(x.z)}</td></tr>`).join('')}</tbody></table>
-      </details>
+      ${tabelaWykresu(d)}
     </figure>`;
+}
+
+/** Zmiana w czasie (lata w skali): linia z wypełnieniem od zera, punkty z podpowiedzią. */
+function wykresWarstwowy(d, klucz){
+  const W = 420, H = 190, gora = 30, dol = 28, lewy = 22, prawy = 26;
+  const lata = d.dane.map(x=> Number(x.r));
+  const l0 = Math.min(...lata), l1 = Math.max(...lata);
+  const maks = Math.max(...d.dane.map(x=> x.v)) * 1.12;
+  const X = r=> lewy + (W - lewy - prawy) * (r - l0) / (l1 - l0);
+  const Y = v=> H - dol - (H - gora - dol) * v / maks;
+  const pkt = d.dane.map(x=> [X(Number(x.r)), Y(x.v)]);
+  const linia = pkt.map((p, i)=> `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const pole = `${linia} L${pkt[pkt.length - 1][0].toFixed(1)},${H - dol} L${pkt[0][0].toFixed(1)},${H - dol} Z`;
+  const punkty = d.dane.map((x, i)=>{
+    const [px, py] = pkt[i];
+    const opis = `${x.r}: ${liczbaPl(x.v)} ${d.jednostka}`;
+    const kotwica = i === 0 ? 'start' : i === d.dane.length - 1 ? 'end' : 'middle';
+    return `<g class="punkt" tabindex="0" role="listitem" style="--i:${i}" aria-label="${txt(opis)} (źródło: ${txt(x.z)})" data-tip="${txt(opis)}" data-tip-zrodlo="${txt('Źródło: ' + x.z)}">
+        <rect x="${(px - 22).toFixed(1)}" y="${gora - 10}" width="44" height="${H - gora - dol + 10}" fill="transparent"></rect>
+        <circle class="punkt__znak" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5"></circle>
+        <text class="punkt__wartosc" x="${px.toFixed(1)}" y="${(py - 12).toFixed(1)}" text-anchor="${kotwica}">${liczbaPl(x.v)}</text>
+        <text class="slupek__etykieta" x="${px.toFixed(1)}" y="${H - dol + 18}" text-anchor="${kotwica}">${txt(x.r)}</text>
+      </g>`;
+  }).join('');
+  return `<svg class="wykres-pole" viewBox="0 0 ${W} ${H}" role="list" aria-label="${txt(d.tytul)}">
+      <defs><linearGradient id="gr-${klucz}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgb(${AKCENTY.woda})" stop-opacity=".42"/><stop offset="1" stop-color="rgb(${AKCENTY.woda})" stop-opacity="0"/></linearGradient></defs>
+      <line class="wykres__os" x1="${lewy}" x2="${W - prawy}" y1="${H - dol}" y2="${H - dol}"></line>
+      <path class="wykres-pole__pole" d="${pole}" fill="url(#gr-${klucz})"></path>
+      <path class="wykres-pole__linia" d="${linia}" pathLength="100"></path>
+      ${punkty}
+    </svg>`;
+}
+
+function tabelaWykresu(d){
+  return `<details class="wykres__tabela"><summary>Dane w tabeli</summary>
+      <table><thead><tr><th>Rok</th><th>Liczba (${txt(d.jednostka)})</th><th>Źródło</th></tr></thead>
+      <tbody>${d.dane.map(x=> `<tr><td>${txt(x.r)}</td><td>${liczbaPl(x.v)}</td><td>${txt(x.z)}</td></tr>`).join('')}</tbody></table>
+    </details>`;
+}
+
+/** Pierścień udziału (np. lasy): łuk od zera do wartości, animowany przy otwarciu. */
+function pierscien(proc, akcent){
+  return `<svg class="pierscien" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="pierscien__tor" cx="22" cy="22" r="18"></circle>
+      <circle class="pierscien__luk" cx="22" cy="22" r="18" pathLength="100" style="--proc:${proc};stroke:rgb(${AKCENTY[akcent]})"></circle>
+    </svg>`;
 }
 
 function podepnijWykresy(){
@@ -2811,7 +3035,7 @@ function podepnijWykresy(){
     dymek.style.top = Math.max(8, y - r.height - 14) + 'px';
   };
   const ukryj = ()=> dymek.classList.add('is-hidden');
-  $$('.slupek', modalTresc).forEach(g=>{
+  $$('[data-tip]', modalTresc).forEach(g=>{
     g.addEventListener('pointerenter', e=> pokaz(g, e.clientX, e.clientY));
     g.addEventListener('pointermove', e=> pokaz(g, e.clientX, e.clientY));
     g.addEventListener('pointerleave', ukryj);
@@ -2822,40 +3046,75 @@ function podepnijWykresy(){
   if(panel) panel.addEventListener('scroll', ukryj, {passive:true});
 }
 
-/** Liczby całkowite odliczają się od zera — reszta (np. „ok. 9”) stoi od razu. */
+/** Liczby odliczają się od zera (także z przecinkiem); przy ograniczonym ruchu stoją od razu. */
 function animujKafle(){
   if(mqMniejRuchu.matches) return;
-  $$('[data-do]', modalTresc).forEach(el=>{
-    const cel = Number(el.dataset.do);
-    if(!Number.isInteger(cel) || String(cel) !== el.textContent.trim()) return;
-    const t0 = performance.now(), czas = 900;
+  $$('[data-do]', modalTresc).forEach((el, n)=>{
+    const cel = Number(el.dataset.do), miejsca = Number(el.dataset.miejsca || 0);
+    if(!Number.isFinite(cel)) return;
+    const t0 = performance.now() + n * 60, czas = 1100;
+    el.textContent = liczbaPl(0, miejsca);
     const krok = teraz=>{
-      const p = Math.min(1, (teraz - t0) / czas);
-      el.textContent = liczbaPl(Math.round(cel * (1 - Math.pow(1 - p, 3))));
+      const p = Math.max(0, Math.min(1, (teraz - t0) / czas));
+      el.textContent = liczbaPl(cel * (1 - Math.pow(1 - p, 3)), miejsca);
       if(p < 1 && el.isConnected) requestAnimationFrame(krok);
     };
     requestAnimationFrame(krok);
   });
 }
 
+function kafel(k, i){
+  const miejsca = miejscaPoPrzecinku(k.w);
+  const szeroki = k.pierscien ? ' kafel--szeroki' : '';
+  return `<div class="kafel${szeroki}" style="--akcent:${AKCENTY[k.akcent] || AKCENTY.zloto};--i:${i}">
+      <span class="kafel__ikona">${ikona(k.ikona)}</span>
+      <div class="kafel__tresc">
+        <p class="kafel__liczba"><span data-do="${k.w}" data-miejsca="${miejsca}">${txt(k.f)}</span>${k.j ? `<small>${txt(k.j)}</small>` : ''}</p>
+        <p class="kafel__opis">${txt(k.o)}</p>
+        <p class="kafel__zrodlo">${txt(k.z)}</p>
+      </div>
+      ${k.pierscien ? pierscien(k.pierscien, k.akcent) : ''}
+    </div>`;
+}
+
 function otworzLiczby(){
   zlicz('gmina-w-liczbach', 'Gmina Purda w liczbach');
   const L = LICZBY;
-  const kafle = L.kafelki.map(k=> `<div class="kafel">
-      <p class="kafel__liczba"><span data-do="${k.w}">${txt(k.f)}</span>${k.j ? ` <small>${txt(k.j)}</small>` : ''}</p>
-      <p class="kafel__opis">${txt(k.o)}</p>
-      <p class="kafel__zrodlo">${txt(k.z)}</p>
-    </div>`).join('');
+  const hero = L.kafelki.find(k=> k.hero) || L.kafelki[0];
+  const reszta = L.kafelki.filter(k=> k !== hero);
+  const dl = L.ludnosc.dane, pierwszy = dl[0], ostatni = dl[dl.length - 1];
+  const wzrost = Math.round((ostatni.v - pierwszy.v) / pierwszy.v * 100);
   const html = `<div class="liczby">
     <p class="modal__nadtytul">Dane gminy i GUS</p>
     <h2 class="modal__tytul" id="modal-tytul">Gmina Purda w liczbach</h2>
-    <div class="kafle">${kafle}</div>
-    <div class="wykresy">
-      <div>${wykresSlupkowy(L.ludnosc)}<p class="wykres__komentarz">${txt(L.ludnosc.komentarz)}</p></div>
-      <div>${wykresSlupkowy(L.purda)}</div>
+    <p class="liczby__podtytul">Każda liczba ma podane źródło. Najedź na wykres albo wybierz punkt klawiszem Tab, żeby zobaczyć szczegóły.</p>
+
+    <section class="hero-liczba" aria-label="Liczba mieszkańców gminy">
+      <div class="hero-liczba__tekst">
+        <p class="hero-liczba__etykieta">${ikona('ludzie')}<span>Mieszkańcy gminy</span></p>
+        <p class="hero-liczba__wartosc"><span data-do="${hero.w}">${txt(hero.f)}</span></p>
+        <p class="hero-liczba__zmiana"><span aria-hidden="true">▲</span> ${wzrost}% od ${txt(pierwszy.r)} r.</p>
+        <p class="hero-liczba__opis">${txt(hero.o)} · ${txt(hero.z)}</p>
+      </div>
+      <figure class="hero-liczba__wykres">
+        <figcaption class="sekcja-tytul">${txt(L.ludnosc.tytul)}, ${txt(pierwszy.r)}–${txt(ostatni.r)}</figcaption>
+        ${wykresWarstwowy(L.ludnosc, 'ludnosc')}
+        ${tabelaWykresu(L.ludnosc)}
+      </figure>
+    </section>
+
+    <div class="bento">${reszta.map(kafel).join('')}</div>
+
+    <p class="liczby__wniosek">${ikona('wniosek')}<span>${txt(L.ludnosc.komentarz)}</span></p>
+
+    <div class="liczby__dol">
+      <div class="karta-liczb">${wykresSlupkowy(L.purda, 'purda')}</div>
+      <div class="karta-liczb">
+        <h3 class="sekcja-tytul">Lokacje wsi — oś czasu</h3>
+        <ol class="os-czasu">${L.os.map((e, i)=> `<li style="--i:${i}"><span class="os-czasu__rok">${txt(e.r)}</span><span class="os-czasu__kropka" aria-hidden="true"></span><span><strong>${txt(e.w)}</strong> — ${txt(e.o)}</span></li>`).join('')}</ol>
+      </div>
     </div>
-    <h3 class="sekcja-tytul">Lokacje wsi — oś czasu</h3>
-    <ol class="os-czasu">${L.os.map(e=> `<li><span class="os-czasu__rok">${txt(e.r)}</span><span class="os-czasu__kropka" aria-hidden="true"></span><span><strong>${txt(e.w)}</strong> — ${txt(e.o)}</span></li>`).join('')}</ol>
+
     <p class="zrodla"><strong>Źródła:</strong> ${L.zrodla.map(txt).join(' · ')}</p>
     <div class="modal__stopka"><button class="btn" type="button" data-zamknij>Wróć na mapę</button></div>
   </div>`;
